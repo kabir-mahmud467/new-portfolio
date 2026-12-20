@@ -1,8 +1,10 @@
 # kabirmahmud.xyz
 
 Kabir Mahmud's developer portfolio — a fast, statically pre-rendered site with an
-interactive WebGL galaxy. Every section is its own route and a planet you fly to
-as you navigate; every project is a moon with its own case-study page.
+interactive WebGL galaxy. The home page is a full-screen orbital map: a sun and
+five clean planets, each with its name underneath. Click a planet (or its name)
+and the camera flies to that route; every project is a moon with its own
+case-study page.
 
 Built with **React Router v7** (framework mode, `ssr: false` + prerender),
 **React 19**, **TypeScript**, **Tailwind v4**, **Three.js** and
@@ -53,7 +55,7 @@ placeholders — search for `TODO` in `content.ts`.
 
 | Route | Scene body | Page |
 | --- | --- | --- |
-| `/` | Star + orbital station | Hero, featured work, stats |
+| `/` | Orbital map: sun + five planets, clickable | Planet labels only (no page copy) |
 | `/about` | Terrestrial planet | Story, quick facts, principles |
 | `/projects` | Ringed gas giant | Filterable project grid |
 | `/projects/:slug` | One moon per slug | Case study |
@@ -63,9 +65,14 @@ placeholders — search for `TODO` in `content.ts`.
 | `/terminal` | Hidden shell (also opens with the `` ` `` key) | Interactive terminal |
 | `*` | — | 404 |
 
-On client-side navigation the camera flies to the body for the new route while
-the astronaut shrinks into warp; page content fades in after the warp. Scroll
-drives the astronaut's walk cycle, and the pointer gently tilts the camera.
+On the home page the camera sits in front of the whole system so every planet
+and name tag fits on screen. Hovering a planet highlights its name (and vice
+versa); clicking either starts a flight to that route. Section routes show the
+fully detailed body — with its moons, crystals, comet trail or relay dish — and
+the astronaut, who shrinks into warp during the flight while page content fades
+in after the warp. Scroll drives the astronaut's walk cycle, and the pointer
+gently tilts the camera. The orbital map hides the busy moons/debris and gives
+every planet the same size and an evenly spaced orbit ring so it stays tidy.
 
 ### Terminal
 

@@ -1,0 +1,13 @@
+{
+  "name": "Kabir Mahmud — Creative Developer",
+  "short_name": "Kabir",
+  "description": "Portfolio of Kabir Mahmud — creative developer building fast, expressive, interactive web experiences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060e",
+  "theme_color": "#05060e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

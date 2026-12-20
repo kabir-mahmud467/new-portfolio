@@ -1,0 +1,128 @@
+{
+  "siteUrl": "https://kabirmahmud.xyz",
+  "generatedAt": "2026-12-19",
+  "paths": [
+    "/",
+    "/about",
+    "/projects",
+    "/projects/neon-runner",
+    "/projects/orbit-dashboard",
+    "/projects/inkwell",
+    "/projects/shipyard-cli",
+    "/projects/lumen-ui",
+    "/projects/echo-notes",
+    "/skills",
+    "/experience",
+    "/contact"
+  ],
+  "og": [
+    {
+      "file": "home.png",
+      "label": "DEVELOPER PORTFOLIO",
+      "headline": "Kabir Mahmud",
+      "sub": "Creative Developer — I build interfaces that feel alive.",
+      "accent": "#ffb347",
+      "accent2": "#ff2d95"
+    },
+    {
+      "file": "about.png",
+      "label": "ABOUT",
+      "headline": "Half engineer, half designer.",
+      "sub": "All in on the details.",
+      "accent": "#ff2d95",
+      "accent2": "#8b5cf6"
+    },
+    {
+      "file": "projects.png",
+      "label": "PROJECTS",
+      "headline": "Selected work",
+      "sub": "WebGL, realtime data, developer tools and offline-first apps.",
+      "accent": "#28f0ff",
+      "accent2": "#8b5cf6"
+    },
+    {
+      "file": "projects-neon-runner.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "Neon Runner",
+      "sub": "A 60fps endless racer that runs in a browser tab",
+      "accent": "#ff2d95",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-orbit-dashboard.png",
+      "label": "CASE STUDY · 2024",
+      "headline": "Orbit Analytics",
+      "sub": "Realtime telemetry for fleets of delivery drones",
+      "accent": "#28f0ff",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-inkwell.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "Inkwell",
+      "sub": "Offline-first collaborative markdown that never loses a keystroke",
+      "accent": "#a78bfa",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-shipyard-cli.png",
+      "label": "CASE STUDY · 2023",
+      "headline": "Shipyard CLI",
+      "sub": "Zero-config preview deploys from your terminal",
+      "accent": "#34d399",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-lumen-ui.png",
+      "label": "CASE STUDY · 2022",
+      "headline": "Lumen UI",
+      "sub": "An accessible, motion-aware component library",
+      "accent": "#ffb347",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-echo-notes.png",
+      "label": "CASE STUDY · 2024",
+      "headline": "Echo Notes",
+      "sub": "A field journal PWA for researchers with no signal",
+      "accent": "#f472b6",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "skills.png",
+      "label": "SKILLS & STACK",
+      "headline": "Tools of the trade",
+      "sub": "React · TypeScript · Three.js · WebGL · Performance · Accessibility",
+      "accent": "#ffb347",
+      "accent2": "#ff2d95"
+    },
+    {
+      "file": "experience.png",
+      "label": "EXPERIENCE",
+      "headline": "Six years in orbit",
+      "sub": "Frontend & creative engineering since 2019.",
+      "accent": "#28f0ff",
+      "accent2": "#ff2d95"
+    },
+    {
+      "file": "contact.png",
+      "label": "CONTACT",
+      "headline": "Have a mission in mind?",
+      "sub": "hello@kabirmahmud.xyz",
+      "accent": "#ff2d95",
+      "accent2": "#28f0ff"
+    }
+  ],
+  "name": "Kabir Mahmud",
+  "brand": "KABIR.MAHMUD",
+  "initials": "KM",
+  "titles": {
+    "home": "Kabir Mahmud — Creative Developer",
+    "about": "About — Kabir Mahmud",
+    "projects": "Projects — Kabir Mahmud",
+    "skills": "Skills & Stack — Kabir Mahmud",
+    "experience": "Experience — Kabir Mahmud",
+    "contact": "Contact — Kabir Mahmud"
+  },
+  "aboutEyebrow": "Planet 01 · Biosphere"
+}

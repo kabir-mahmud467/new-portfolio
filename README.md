@@ -1,0 +1,143 @@
+# kabirmahmud.xyz
+
+Kabir Mahmud's developer portfolio — a fast, statically pre-rendered site with an
+interactive WebGL galaxy. Every section is its own route and a planet you fly to
+as you navigate; every project is a moon with its own case-study page.
+
+Built with **React Router v7** (framework mode, `ssr: false` + prerender),
+**React 19**, **TypeScript**, **Tailwind v4**, **Three.js** and
+**React Three Fiber**.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # local dev server
+npm run build      # static build in build/client
+npm run preview    # serve the production build on :4173
+npm run typecheck  # route typegen + tsc
+npm run static     # regenerate OG images, sitemap, robots, icons
+```
+
+## Editing content
+
+Almost everything lives in **`app/data/content.ts`**:
+
+- `profile` — name, role, email, socials, location, resume URL
+- `projects` — title, tagline, summary, stack, highlights, links. The project
+  `slug` is generated from the title and automatically becomes a route,
+  `/projects/:slug`, plus a moon in the 3D scene.
+- `skills`, `experience`, `pages`, `metaSpecs`, `nav`, `terminal` — copy.
+
+After changing projects or meta specs, regenerate the static SEO assets:
+
+```bash
+npm run static
+```
+
+That rewrites `public/og/*.png`, `public/sitemap.xml`, `public/robots.txt`,
+`public/favicon.svg`, `public/apple-touch-icon.png` and
+`public/site.webmanifest` from the content manifest.
+
+### Adding a project
+
+1. Add an entry to `projects` in `app/data/content.ts`.
+2. Run `npm run static` to create its OG image and include it in the sitemap.
+3. Run `npm run build` — the slug is prerendered automatically from
+   `projectSlugs` in `react-router.config.ts`.
+
+Example links (`https://example.com/...`) and the resume (`resumeUrl`) are
+placeholders — search for `TODO` in `content.ts`.
+
+## Routes
+
+| Route | Scene body | Page |
+| --- | --- | --- |
+| `/` | Star + orbital station | Hero, featured work, stats |
+| `/about` | Terrestrial planet | Story, quick facts, principles |
+| `/projects` | Ringed gas giant | Filterable project grid |
+| `/projects/:slug` | One moon per slug | Case study |
+| `/skills` | Asteroid belt / crystals | Stack grouped by domain |
+| `/experience` | Comet + orbital rings | Timeline |
+| `/contact` | Relay outpost | Links, copy-email, availability |
+| `/terminal` | Hidden shell (also opens with the `` ` `` key) | Interactive terminal |
+| `*` | — | 404 |
+
+On client-side navigation the camera flies to the body for the new route while
+the astronaut shrinks into warp; page content fades in after the warp. Scroll
+drives the astronaut's walk cycle, and the pointer gently tilts the camera.
+
+### Terminal
+
+Open with the header button or press `` ` `` anywhere. Commands: `help`, `ls`,
+`open <route>`, `cd <route>`, `cat <file>`, `whoami`, `neofetch`, `socials`,
+`pwd`, `echo`, `date`, `clear`, `exit`, `sudo`. Supports command history
+(ArrowUp/ArrowDown) and Tab completion.
+
+## SEO & performance
+
+- Every known route is **prerendered to real HTML** at build time, including a
+  unique `<title>`, description, canonical URL, Open Graph/Twitter tags and
+  JSON-LD (Person, WebSite, CreativeWork, BreadcrumbList).
+- `sitemap.xml` and `robots.txt` are generated from content.
+- The 3D galaxy is a **client-only enhancement**: it is never rendered during
+  pre-rendering and is fetched after first paint, only when the visit has WebGL
+  and has not requested reduced motion. The Three.js engine (`three`), the
+  React Three Fiber bindings (`react-three`) and the scene (`GalaxyCanvas`) are
+  split into separate chunks that download in parallel and cache independently,
+  so the initial HTML, CSS and app code stay small.
+- `prefers-reduced-motion` and no-WebGL visitors get the full page content with
+  a static gradient backdrop; reveal-on-scroll is disabled and content is shown
+  immediately. Reduced-motion visitors also get an **Enable 3D scene** button to
+  opt in explicitly. A `<noscript>` style makes content visible without JavaScript.
+- No backend, no database, no third-party scripts or analytics.
+
+> Note: `three` (~600 kB uncompressed, ~150 kB gzipped) is only loaded for the
+> interactive scene. Lighthouse on a cold cache will show it as a deferred,
+> post-paint request; it does not block content or fonts.
+
+## Deploying to Vercel
+
+The repo includes `vercel.json` (build command, output directory
+`build/client`, clean URLs, SPA fallback to `__spa-fallback.html` for unknown
+routes). Either:
+
+```bash
+npm i -g vercel
+vercel --prod --env VITE_SITE_URL=https://kabirmahmud.xyz
+```
+
+or import the GitHub repo in the Vercel dashboard and set
+`VITE_SITE_URL=https://kabirmahmud.xyz`. Then add `kabirmahmud.xyz` as the
+production domain in the Vercel project settings.
+
+`VITE_SITE_URL` overrides the default `https://kabirmahmud.xyz` used for
+canonical, Open Graph and sitemap URLs at build time.
+
+## Project structure
+
+```
+app/
+  data/content.ts        ← primary content file
+  root.tsx               layout, route choreography, reveal observer, terminal state
+  routes.ts              route table
+  routes/                one page component per route
+  components/            Header, Footer, Reveal, ProjectCard, Terminal
+  three/
+    GalaxyCanvas.tsx     lazy R3F canvas entry (client-only)
+    GalaxyScene.tsx      camera rig, warp travel, pointer/scroll input
+    Bodies.tsx           six celestial bodies, moons, rings, crystals
+    Astronaut.tsx        procedural low-poly walker
+    Starfield.tsx        layered stars
+    views.ts             route → body mapping and camera offsets
+    store.ts, textures.ts
+  lib/                   seo helpers, hooks, terminal command bus
+  app.css                all styling (galaxy layers, cards, terminal, responsive)
+scripts/
+  export_content.mjs     exports content manifest for Python
+  gen_static.py          generates OG images, sitemap, robots, icons
+public/                  static SEO assets (generated)
+react-router.config.ts   ssr:false + prerender list
+vercel.json              Vercel build + routing config
+```
+# new-portfolio

@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { nav, profile } from "~/data/content";
 import { HOME_STOPS } from "~/three/views";
 import { labelEls, setLabelHighlight } from "~/three/labels";
+import { getScanner, setScanRoute } from "~/lib/scanner";
 
 const NAMES: Record<string, string> = Object.fromEntries(nav.map((item) => [item.key, item.label]));
 
@@ -51,7 +52,10 @@ export function PlanetLabels() {
               <Link
                 to={stop.route}
                 className="planet-label__tag"
-                onPointerEnter={() => setLabelHighlight(stop.route)}
+                onPointerEnter={() => {
+                  setLabelHighlight(stop.route);
+                  if (getScanner().open) setScanRoute(stop.route);
+                }}
                 onPointerLeave={() => setLabelHighlight(null)}
                 onFocus={() => setLabelHighlight(stop.route)}
                 onBlur={() => setLabelHighlight(null)}

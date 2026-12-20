@@ -11,13 +11,17 @@ import {
   skills,
   terminal as terminalCopy,
 } from "~/data/content";
+import { PLANETS, planetForPath, planetForRoute } from "~/data/planets";
+import { getVisited } from "~/lib/explored";
+import { requestPalette } from "~/lib/terminalBus";
 
 type LineKind = "in" | "out" | "dim" | "ok" | "err" | "accent" | "head";
 type Line = { id: number; kind: LineKind; text: string };
 
 const ROUTES = ["/", "/about", "/projects", "/skills", "/experience", "/contact", "/terminal"];
 const COMMANDS = [
-  "help", "ls", "open", "cd", "cat", "whoami", "neofetch", "socials", "clear", "exit", "pwd", "echo", "date", "sudo",
+  "help", "ls", "open", "fly", "cd", "cat", "scan", "explore", "palette", "whoami", "neofetch", "socials",
+  "clear", "exit", "pwd", "echo", "date", "sudo",
 ];
 
 function resolveRoute(input: string): string | null {
@@ -111,7 +115,7 @@ export function Terminal({ onClose }: { onClose: () => void }) {
       mk("dim", "kabir-portfolio shell · v1.0.0"),
       mk("head", terminalCopy.motd[0]),
       mk("out", terminalCopy.motd[1]),
-      mk("accent", "Tip: try `ls`, `open projects`, `cat resume`, or `neofetch`."),
+      mk("accent", "Tip: try `ls`, `fly projects`, `scan about`, `explore`, or `neofetch`."),
     ];
   }, []);
 
@@ -184,6 +188,7 @@ export function Terminal({ onClose }: { onClose: () => void }) {
           return;
         }
         case "open":
+        case "fly":
         case "cd": {
           if (!argument) {
             push([["err", `${command}: missing route — try \`ls\` then \`${command} about\``]]);
@@ -218,6 +223,69 @@ export function Terminal({ onClose }: { onClose: () => void }) {
             return;
           }
           push(text.map((line) => ["out", line] as [LineKind, string]));
+          return;
+        }
+        case "scan": {
+          const planet = argument ? planetForRoute(argument) : planetForPath(location.pathname);
+          if (!planet) {
+            if (argument) {
+              push([
+                [
+                  "err",
+                  `scan: unknown planet '${argument}'. Try: ${PLANETS.map((item) => item.name.toLowerCase()).join(", ")}`,
+                ],
+              ]);
+            } else {
+              push([
+                [
+                  "dim",
+                  "Scan which planet? Try `scan about`, `scan projects`, `scan skills`, `scan experience`, `scan contact`.",
+                ],
+              ]);
+            }
+            return;
+          }
+          const visited = getVisited();
+          push([
+            ["head", `◉ SCAN · ${planet.name.toUpperCase()} · ${planet.index}/${PLANETS.length}`],
+            ["out", `  ${planet.className}`],
+            ["accent", `  ${planet.note}`],
+            ...planet.readings.map(([key, value]) => ["out", `  ${key.padEnd(11)} ${value}`] as [LineKind, string]),
+            [
+              "dim",
+              visited.includes(planet.route)
+                ? "  ✓ logged in explorer log"
+                : `  · not yet visited — \`fly ${planet.name.toLowerCase()}\` to log it`,
+            ],
+          ]);
+          return;
+        }
+        case "explore": {
+          const visited = getVisited();
+          const complete = visited.length >= PLANETS.length;
+          push([
+            ["head", `★ EXPLORER LOG · ${visited.length}/${PLANETS.length} planets`],
+            ...PLANETS.map((planet) => {
+              const done = visited.includes(planet.route);
+              return [
+                "out",
+                `  ${done ? "◉" : "○"} ${String(planet.index).padStart(2, "0")}  ${planet.name.padEnd(11)} ${
+                  done ? "explored" : "uncharted"
+                }`,
+              ] as [LineKind, string];
+            }),
+            complete
+              ? ["ok", "  Badge unlocked: System Explorer — all five planets charted."]
+              : [
+                  "dim",
+                  `  ${PLANETS.length - visited.length} uncharted — use \`fly <planet>\` or click a planet on the home map.`,
+                ],
+          ]);
+          return;
+        }
+        case "palette": {
+          onClose();
+          requestPalette();
           return;
         }
         case "whoami": {
@@ -324,12 +392,19 @@ export function Terminal({ onClose }: { onClose: () => void }) {
         return;
       }
       const [first, ...rest] = value.split(/\s+/);
-      if ((first === "open" || first === "cd") && rest.length === 1) {
+      if ((first === "open" || first === "cd" || first === "fly") && rest.length === 1) {
         const partial = rest[0];
         const options = [...ROUTES, ...projects.map((project) => `projects/${project.slug}`)].filter((candidate) =>
           candidate.replace(/^\//, "").startsWith(partial),
         );
         if (options.length === 1) setInput(`${first} ${options[0].replace(/^\//, "")}`);
+        else if (options.length > 1) push([["dim", options.join("  ")]]);
+      }
+      if (first === "scan" && rest.length === 1) {
+        const options = PLANETS.map((planet) => planet.name.toLowerCase()).filter((name) =>
+          name.startsWith(rest[0]),
+        );
+        if (options.length === 1) setInput(`${first} ${options[0]}`);
         else if (options.length > 1) push([["dim", options.join("  ")]]);
       }
       if (first === "cat" && rest.length === 1) {
@@ -414,7 +489,7 @@ export function Terminal({ onClose }: { onClose: () => void }) {
         </form>
 
         <p className="terminal__hint">
-          ↑↓ history · Tab complete · Esc or `exit` to close
+          ↑↓ history · Tab complete · Esc or `exit` to close · Ctrl/⌘+K ship computer
         </p>
       </div>
     </div>

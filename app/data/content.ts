@@ -493,14 +493,18 @@ export function projectMeta(project: Project): MetaSpec {
 export const terminal = {
   motd: [
     `${profile.name} — ${profile.role}`,
-    "Type `help` to see available commands.",
+    "Type `help` to see available commands · Ctrl/⌘+K opens the ship computer.",
   ],
   help: [
     ["help", "show this list"],
     ["ls", "list routes"],
     ["open <route>", "navigate to a route (e.g. open projects)"],
+    ["fly <route>", "alias for open"],
     ["cd <route>", "alias for open"],
     ["cat <file>", "read a file: about, resume, skills, contact, projects"],
+    ["scan [planet]", "planet dossier (about, projects, skills, experience, contact)"],
+    ["explore", "explorer log, visited planets and badge progress"],
+    ["palette", "open the ship computer (Ctrl/⌘+K)"],
     ["whoami", "short introduction"],
     ["neofetch", "system + profile summary"],
     ["socials", "list social links"],

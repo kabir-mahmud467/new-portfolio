@@ -4,7 +4,8 @@ import * as THREE from "three";
 import { Astronaut } from "./Astronaut";
 import { AboutBody, ContactBody, ExperienceBody, HomeBody, OverviewSystem, ProjectsBody, SkillsBody } from "./Bodies";
 import { Starfield } from "./Starfield";
-import { labelEls, setLabelHighlight } from "./labels";
+import { labelEls, reticleRef, setLabelHighlight } from "./labels";
+import { getScanner, setScanRoute } from "~/lib/scanner";
 import { viewer } from "./store";
 import { getView, HOME_STOPS, isHomePath, routeToBody, stopPosition, type HomeStop, type Vec3 } from "./views";
 
@@ -189,18 +190,38 @@ function LabelTracker() {
   const anchor = useMemo<Vec3>(() => [0, 0, 0], []);
 
   useFrame(({ clock }) => {
-    if (labelEls.size === 0) return;
     const t = clock.elapsedTime;
-    for (const stop of HOME_STOPS) {
-      const element = labelEls.get(stop.route);
-      if (!element) continue;
-      stopPosition(stop, t, anchor);
-      projected.set(anchor[0], anchor[1] - stop.labelGap, anchor[2]).project(camera);
-      const visible = projected.z > -1 && projected.z < 1;
-      const x = (projected.x * 0.5 + 0.5) * size.width;
-      const y = (-projected.y * 0.5 + 0.5) * size.height;
-      element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      element.style.visibility = visible ? "visible" : "hidden";
+
+    if (labelEls.size > 0) {
+      for (const stop of HOME_STOPS) {
+        const element = labelEls.get(stop.route);
+        if (!element) continue;
+        stopPosition(stop, t, anchor);
+        projected.set(anchor[0], anchor[1] - stop.labelGap, anchor[2]).project(camera);
+        const visible = projected.z > -1 && projected.z < 1;
+        const x = (projected.x * 0.5 + 0.5) * size.width;
+        const y = (-projected.y * 0.5 + 0.5) * size.height;
+        element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        element.style.visibility = visible ? "visible" : "hidden";
+      }
+    }
+
+    // Keep the scanner reticle glued to whichever planet is selected.
+    const reticle = reticleRef.el;
+    if (reticle) {
+      const scanner = getScanner();
+      const stop = scanner.open ? HOME_STOPS.find((item) => item.route === scanner.route) : undefined;
+      if (stop) {
+        stopPosition(stop, t, anchor);
+        projected.set(anchor[0], anchor[1], anchor[2]).project(camera);
+        const visible = projected.z > -1 && projected.z < 1;
+        const x = (projected.x * 0.5 + 0.5) * size.width;
+        const y = (-projected.y * 0.5 + 0.5) * size.height;
+        reticle.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        reticle.style.visibility = visible ? "visible" : "hidden";
+      } else {
+        reticle.style.visibility = "hidden";
+      }
     }
   });
 
@@ -235,6 +256,7 @@ function Hotspot({ stop, onOpen }: { stop: HomeStop; onOpen: (to: string) => voi
         event.stopPropagation();
         document.body.style.cursor = "pointer";
         setLabelHighlight(stop.route);
+        if (getScanner().open) setScanRoute(stop.route);
       }}
       onPointerOut={(event) => {
         event.stopPropagation();

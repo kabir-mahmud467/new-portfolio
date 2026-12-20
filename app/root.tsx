@@ -16,9 +16,12 @@ import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { Terminal } from "~/components/Terminal";
 import { PlanetLabels } from "~/components/PlanetLabels";
+import { ScannerHUD } from "~/components/ScannerHUD";
+import { CommandPalette } from "~/components/CommandPalette";
 import { profile } from "~/data/content";
+import { claimBadgeAnnouncement, markVisited } from "~/lib/explored";
 import { cn, normalizePath, prefersReducedMotion, supportsWebGL, useMounted } from "~/lib/hooks";
-import { TERMINAL_OPEN_EVENT } from "~/lib/terminalBus";
+import { PALETTE_OPEN_EVENT, TERMINAL_OPEN_EVENT, requestTerminal } from "~/lib/terminalBus";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
@@ -188,8 +191,29 @@ function SiteShell() {
     return () => window.removeEventListener(TERMINAL_OPEN_EVENT, open);
   }, []);
 
+  // ── Ship-computer command palette (Ctrl/⌘+K) ─────────────────────────────
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const open = () => setPaletteOpen(true);
+    window.addEventListener(PALETTE_OPEN_EVENT, open);
+    return () => window.removeEventListener(PALETTE_OPEN_EVENT, open);
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && paletteOpen) {
+        event.preventDefault();
+        setPaletteOpen(false);
+        return;
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (isEditableTarget(event.target)) return;
+        if (terminalOpen) return;
+        setPaletteOpen((value) => !value);
+        return;
+      }
       if (event.key === "Escape" && terminalOpen) {
         event.preventDefault();
         setTerminalOpen(false);
@@ -209,7 +233,18 @@ function SiteShell() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [terminalOpen, navigate]);
+  }, [terminalOpen, paletteOpen, navigate]);
+
+  // ── Explorer log: remember which planets were visited ────────────────────
+  const [badgeToast, setBadgeToast] = useState(false);
+  useEffect(() => {
+    const firstVisit = markVisited(pathname);
+    if (firstVisit && claimBadgeAnnouncement()) {
+      setBadgeToast(true);
+      const timer = setTimeout(() => setBadgeToast(false), 7000);
+      return () => clearTimeout(timer);
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (!terminalOpen) return;
@@ -232,6 +267,9 @@ function SiteShell() {
       </div>
 
       {isHome && galaxyOn && mounted ? <PlanetLabels /> : null}
+      {isHome && galaxyOn && mounted ? (
+        <ScannerHUD disabled={terminalOpen || paletteOpen} />
+      ) : null}
 
       {reducedMotion && mounted && !galaxyOn ? (
         <button type="button" className="enable-3d" onClick={() => setForce3d(true)}>
@@ -251,7 +289,23 @@ function SiteShell() {
 
       {showVeil ? <div key={pathname} className="warp-veil" aria-hidden="true" /> : null}
 
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+
       {terminalOpen ? <Terminal onClose={closeTerminal} /> : null}
+
+      {badgeToast ? (
+        <button
+          type="button"
+          className="badge-toast"
+          onClick={() => {
+            setBadgeToast(false);
+            requestTerminal();
+          }}
+        >
+          <span aria-hidden="true">★</span> System Explorer badge unlocked — open the terminal and type{" "}
+          <code>explore</code>
+        </button>
+      ) : null}
     </>
   );
 }

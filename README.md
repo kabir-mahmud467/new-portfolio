@@ -74,12 +74,20 @@ in after the warp. Scroll drives the astronaut's walk cycle, and the pointer
 gently tilts the camera. The orbital map hides the busy moons/debris and gives
 every planet the same size and an evenly spaced orbit ring so it stays tidy.
 
-### Terminal
+### Hidden extras
 
-Open with the header button or press `` ` `` anywhere. Commands: `help`, `ls`,
-`open <route>`, `cd <route>`, `cat <file>`, `whoami`, `neofetch`, `socials`,
-`pwd`, `echo`, `date`, `clear`, `exit`, `sudo`. Supports command history
-(ArrowUp/ArrowDown) and Tab completion.
+- **Terminal** — open with the header button or press `` ` `` anywhere. Commands:
+  `help`, `ls`, `open <route>`, `fly <route>`, `cd <route>`, `cat <file>`,
+  `scan [planet]`, `explore`, `palette`, `whoami`, `neofetch`, `socials`, `pwd`,
+  `echo`, `date`, `clear`, `exit`, `sudo`. Supports command history
+  (ArrowUp/ArrowDown) and Tab completion.
+- **Ship-computer command palette** — `Ctrl/⌘+K` (or `palette` in the terminal)
+  opens a fuzzy quick-jump over routes, case studies, links and system actions.
+- **Planet scanner HUD** — on the home map press `S` or tap the reticle button.
+  Hover a planet (or step with ←/→, or hover a name tag) to move the target
+  reticle and read its dossier; `Enter` or "Land" flies there, `Esc` closes.
+- **Explorer log** — visiting all five planets unlocks the *System Explorer*
+  badge: a one-time toast appears and `explore` in the terminal shows progress.
 
 ## SEO & performance
 
@@ -126,10 +134,12 @@ canonical, Open Graph and sitemap URLs at build time.
 ```
 app/
   data/content.ts        ← primary content file
+  data/planets.ts        scanner dossiers (HUD + terminal `scan`)
   root.tsx               layout, route choreography, reveal observer, terminal state
   routes.ts              route table
   routes/                one page component per route
-  components/            Header, Footer, Reveal, ProjectCard, Terminal
+  components/            Header, Footer, Reveal, ProjectCard, Terminal, PlanetLabels,
+                         ScannerHUD, CommandPalette
   three/
     GalaxyCanvas.tsx     lazy R3F canvas entry (client-only)
     GalaxyScene.tsx      camera rig, warp travel, pointer/scroll input
@@ -138,7 +148,8 @@ app/
     Starfield.tsx        layered stars
     views.ts             route → body mapping and camera offsets
     store.ts, textures.ts
-  lib/                   seo helpers, hooks, terminal command bus
+  lib/                   seo helpers, hooks, terminal/palette bus, scanner
+                         store, explorer log
   app.css                all styling (galaxy layers, cards, terminal, responsive)
 scripts/
   export_content.mjs     exports content manifest for Python

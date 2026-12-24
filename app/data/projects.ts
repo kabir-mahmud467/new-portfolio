@@ -7,6 +7,7 @@
 
 export type Project = {
   slug: string;
+  categories: string[];
   title: string;
   tagline: string;
   year: string;
@@ -27,6 +28,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     "slug": "kabir-mahmud-portfolio",
+    "categories": ["Web Development","Full Stack"],
     "title": "Kabir Mahmud Portfolio",
     "tagline": "A full-stack personal brand platform with server-rendered pages, admin panel, blog, and 190+ client-side tools — all deployed on Vercel.",
     "year": "2025",
@@ -70,6 +72,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "period-tracker",
+    "categories": ["Health & Wellness","Web App"],
     "title": "Period Tracker",
     "tagline": "A privacy-first period tracking web app that stores all data locally in the browser — no accounts, no servers, no tracking.",
     "year": "2025",
@@ -111,6 +114,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "focusflow-pomodoro-timer",
+    "categories": ["Productivity","Web App"],
     "title": "FocusFlow Pomodoro Timer",
     "tagline": "A Pomodoro productivity timer with session tracking, customizable intervals, ambient sounds, and daily focus statistics.",
     "year": "2025",
@@ -153,6 +157,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "budgetbite-expense-tracker",
+    "categories": ["Finance","Web App"],
     "title": "BudgetBite Expense Tracker",
     "tagline": "A personal finance tracker with category breakdowns, monthly budgets, visual charts, and CSV export — all data stays in your browser.",
     "year": "2025",
@@ -195,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "markview-markdown-preview",
+    "categories": ["Developer Tools","Writing"],
     "title": "MarkView Markdown Preview",
     "tagline": "A real-time Markdown editor with live preview, syntax highlighting, word count, and export to HTML — runs entirely in the browser.",
     "year": "2025",
@@ -235,6 +241,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "chroma-palette-color-palette-generator",
+    "categories": ["Design","Web App"],
     "title": "Chroma palette Color Palette Generator",
     "tagline": "A color palette generator with harmonious schemes, contrast checking, CSS variable export, and color-blindness simulation.",
     "year": "2025",
@@ -275,6 +282,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "typeracer-typing-speed-test",
+    "categories": ["Productivity","Web App"],
     "title": "TypeRacer Typing Speed Test",
     "tagline": "A typing speed test that measures WPM, accuracy, and consistency with detailed per-character analysis and historical tracking.",
     "year": "2025",
@@ -316,6 +324,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "readshelf-bookshelf-organizer",
+    "categories": ["Lifestyle","Web App"],
     "title": "ReadShelf Bookshelf Organizer",
     "tagline": "A personal book tracking app with reading status, ratings, notes, and reading goal tracking — all stored locally in your browser.",
     "year": "2025",
@@ -357,6 +366,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "streakly-habit-tracker",
+    "categories": ["Health & Wellness","Productivity"],
     "title": "Streakly Habit Tracker",
     "tagline": "A daily habit tracker with streak counting, calendar heatmap, and motivational stats — all stored privately in your browser.",
     "year": "2025",
@@ -398,6 +408,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "nutrilog-calorie-tracker",
+    "categories": ["Health & Wellness","Web App"],
     "title": "NutriLog Calorie Tracker",
     "tagline": "A daily calorie and macronutrient tracker with meal logging, daily targets, and visual progress bars.",
     "year": "2025",
@@ -439,6 +450,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "dreamtime-sleep-calculator",
+    "categories": ["Health & Wellness","Utilities"],
     "title": "DreamTime Sleep Calculator",
     "tagline": "A sleep cycle calculator that determines optimal bedtime or wake-up time based on 90-minute sleep cycles.",
     "year": "2025",
@@ -479,6 +491,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "mindpad-daily-journal",
+    "categories": ["Lifestyle","Web App"],
     "title": "MindPad Daily Journal",
     "tagline": "A private daily journal with mood tracking, gratitude logging, and search — all data stored locally in your browser.",
     "year": "2025",
@@ -520,6 +533,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "hydrotrack-water-intake-tracker",
+    "categories": ["Health & Wellness","Web App"],
     "title": "HydroTrack Water Intake Tracker",
     "tagline": "A daily water intake tracker with visual glass icons, daily goals, and hydration history — stored locally in your browser.",
     "year": "2025",
@@ -561,6 +575,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "vibecheck-mood-tracker",
+    "categories": ["Health & Wellness","Web App"],
     "title": "VibeCheck Mood Tracker",
     "tagline": "A daily mood tracker with visualizations, notes, and patterns — all stored privately in your browser.",
     "year": "2025",
@@ -602,6 +617,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "targetac-goal-tracker",
+    "categories": ["Productivity","Web App"],
     "title": "TargetAc goal Tracker",
     "tagline": "A goal tracking app with progress bars, milestones, and deadline tracking — all stored locally in your browser.",
     "year": "2025",
@@ -643,6 +659,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "splitease-expense-splitter",
+    "categories": ["Finance","Web App"],
     "title": "SplitEase Expense Splitter",
     "tagline": "A group expense splitter that calculates who owes whom after shared meals, trips, and activities — all data stays in your browser.",
     "year": "2025",
@@ -684,6 +701,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "weekforge-weekly-planner",
+    "categories": ["Productivity","Web App"],
     "title": "WeekForge Weekly Planner",
     "tagline": "A weekly planner with task management, priorities, and day organization — all stored locally in your browser.",
     "year": "2025",
@@ -725,6 +743,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "bodylog-body-measurement-tracker",
+    "categories": ["Health & Wellness","Web App"],
     "title": "BodyLog Body Measurement Tracker",
     "tagline": "A body measurement tracker with progress charts, history, and trend analysis — all stored locally in your browser.",
     "year": "2025",

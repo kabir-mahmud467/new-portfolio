@@ -9,8 +9,8 @@ type ProjectCardProps = {
 };
 
 /**
- * Glass card with a pointer-tracked spotlight and a light 3D tilt.
- * Tilt is positional only (no motion sickness), and disabled on touch /
+ * Priority-berth HUD card with a pointer-tracked spotlight and a light 3D
+ * tilt. Tilt is positional only (no motion sickness), and disabled on touch /
  * reduced motion via CSS media queries.
  */
 export function ProjectCard({ project, index }: ProjectCardProps) {
@@ -25,9 +25,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     const y = (event.clientY - rect.top) / rect.height;
     node.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
     node.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-    node.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
-    node.style.setProperty("--rx", `${((0.5 - y) * 7).toFixed(2)}deg`);
-    node.style.setProperty("--lift", "-4px");
+    node.style.setProperty("--ry", `${((x - 0.5) * 5).toFixed(2)}deg`);
+    node.style.setProperty("--rx", `${((0.5 - y) * 5).toFixed(2)}deg`);
+    node.style.setProperty("--lift", "-3px");
   };
 
   const handleLeave = () => {
@@ -44,20 +44,24 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <Link
       ref={ref}
       to={`/projects/${project.slug}`}
-      className="project-card"
+      className="project-card project-card--priority"
       style={{ "--accent": project.accent } as React.CSSProperties}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       aria-label={`${project.title} — ${project.tagline}. View case study`}
     >
-      <div className="project-card__top">
-        <span className="project-card__index">{number}</span>
-        <span>
-          {project.year} · {project.stack[0]}
+      <div className="project-card__bar">
+        <span className="project-card__index">File {number}</span>
+        <span className="project-card__status">
+          <i aria-hidden="true" />
+          Priority berth
         </span>
       </div>
+
+      <p className="project-card__cats">{project.categories.join(" · ")}</p>
       <h3 className="project-card__title">{project.title}</h3>
       <p className="project-card__tagline">{project.tagline}</p>
+
       <div className="project-card__foot">
         <div className="chips">
           {project.stack.slice(0, 3).map((tech) => (
@@ -66,9 +70,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </span>
           ))}
         </div>
-        <span className="project-card__go" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <span className="project-card__go">
+          Case file
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3 8h10M9 4l4 4-4 4"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </span>
       </div>

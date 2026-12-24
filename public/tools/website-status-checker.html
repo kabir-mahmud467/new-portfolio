@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Status Checker - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online website status checker. Check if websites are online and get HTTP status codes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/website-status-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.2rem; border-radius: 50px;
+      font-size: 1.1rem; font-weight: 600;
+    }
+    .status-badge.up { background: rgba(46,213,115,0.15); color: #2ed573; border: 1px solid rgba(46,213,115,0.3); }
+    .status-badge.down { background: rgba(255,71,87,0.15); color: #ff4757; border: 1px solid rgba(255,71,87,0.3); }
+    .status-badge.pending { background: rgba(255,165,2,0.15); color: #ffa502; border: 1px solid rgba(255,165,2,0.3); }
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;
+    }
+    .stat-item {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px; padding: 1rem;
+    }
+    .stat-item .stat-label { font-size: 0.8rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
+    .stat-item .stat-value { font-size: 1.1rem; font-weight: 600; word-break: break-all; }
+    .corner-tag {
+      position: absolute; top: -0.5rem; right: -0.5rem;
+      font-size: 0.65rem; padding: 0.2rem 0.5rem;
+      border-radius: 4px; background: rgba(255,165,2,0.2);
+      border: 1px solid rgba(255,165,2,0.3); color: #ffa502;
+    }
+    .headers-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+    .headers-table th, .headers-table td {
+      padding: 0.6rem 0.8rem; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .headers-table th { background: rgba(255,255,255,0.04); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    @media (max-width: 600px) { .stat-grid { grid-template-columns: 1fr; } }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Website Status Checker - ToolsHub","url":"https://kabirmahmud.xyz/tools/website-status-checker.html","description":"Free online website status checker. Check if websites are online and get HTTP status codes.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Website Status Checker - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online website status checker. Check if websites are online and get HTTP status codes.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/website-status-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Website%20Status%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Status Checker - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online website status checker. Check if websites are online and get HTTP status codes.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Website%20Status%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-globe"></i> Website Status Checker</h1>
+        <p>Check if a website is currently online and responsive. Get status codes and response times.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem;">
+          <input type="url" id="siteUrl" placeholder="https://example.com" style="flex:1;min-width:200px;">
+          <button id="checkBtn" class="btn-primary"><i class="fas fa-search"></i> Check Status</button>
+        </div>
+        <div id="loading" style="display:none;text-align:center;padding:2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+          <p style="margin-top:0.8rem;">Checking website status...</p>
+        </div>
+        <div id="error" style="display:none;padding:1rem;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);border-radius:8px;margin-top:1rem;"></div>
+        <div id="results" style="display:none;">
+          <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:8px;padding:0.8rem;margin-bottom:1rem;font-size:0.85rem;display:flex;gap:0.6rem;align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:#ffa502;margin-top:2px;"></i>
+            <div><strong>CORS Limitation:</strong> Browsers restrict cross-origin requests. Some sites may appear as unreachable due to CORS policies. This tool reports results honestly based on what the browser allows.</div>
+          </div>
+          <div style="text-align:center;margin-bottom:1.5rem;">
+            <div class="status-badge pending" id="statusBadge"><i class="fas fa-circle"></i> Pending</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item" style="position:relative;">
+              <div class="stat-label">HTTP Status Code</div>
+              <div class="stat-value" id="httpCode">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Response Time</div>
+              <div class="stat-value" id="responseTime">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Target URL</div>
+              <div class="stat-value" id="targetUrl" style="font-size:0.95rem;"></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Content Type</div>
+              <div class="stat-value" id="contentType">—</div>
+            </div>
+          </div>
+          <div id="headersSection" style="display:none;">
+            <h3 style="margin-bottom:0.8rem;"><i class="fas fa-list"></i> Response Headers</h3>
+            <table class="headers-table" id="headersTable">
+              <thead><tr><th>Header</th><th>Value</th></tr></thead>
+              <tbody id="headersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    document.getElementById('checkBtn').addEventListener('click', checkStatus);
+    document.getElementById('siteUrl').addEventListener('keydown', e => { if (e.key === 'Enter') checkStatus(); });
+
+    async function checkStatus() {
+      const url = document.getElementById('siteUrl').value.trim();
+      if (!url) { showError('Please enter a URL'); return; }
+      let normalized = url;
+      if (!/^https?:\/\//i.test(normalized)) normalized = 'https://' + normalized;
+
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      const startTime = performance.now();
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'status-badge pending';
+      badge.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Checking...';
+
+      try {
+        const resp = await fetch(normalized, {
+          method: 'HEAD',
+          mode: 'cors',
+          signal: AbortSignal.timeout(10000)
+        });
+        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('targetUrl').textContent = normalized;
+
+        const statusCode = resp.status;
+        document.getElementById('httpCode').textContent = statusCode + ' ' + (resp.statusText || getStatusText(statusCode));
+
+        const ok = statusCode >= 200 && statusCode < 400;
+        badge.className = 'status-badge ' + (ok ? 'up' : 'down');
+        badge.innerHTML = ok ? '<i class="fas fa-check-circle"></i> Online' : '<i class="fas fa-exclamation-circle"></i> Issues Detected';
+
+        document.getElementById('responseTime').textContent = elapsed + 's';
+
+        const ct = resp.headers.get('content-type') || '—';
+        document.getElementById('contentType').textContent = ct;
+
+        const headersSection = document.getElementById('headersSection');
+        const headersBody = document.getElementById('headersBody');
+        headersBody.innerHTML = '';
+        let hasHeaders = false;
+        resp.headers.forEach((value, key) => {
+          hasHeaders = true;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td style="font-weight:600;">${escapeHtml(key)}</td><td style="word-break:break-word;">${escapeHtml(value)}</td>`;
+          headersBody.appendChild(tr);
+        });
+        if (hasHeaders) {
+          headersSection.style.display = 'block';
+        } else {
+          headersSection.style.display = 'block';
+          headersBody.innerHTML = '<tr><td colspan="2" style="text-align:center;opacity:0.6;">No headers available (CORS restrictions)</td></tr>';
+        }
+
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+        document.getElementById('targetUrl').textContent = normalized;
+        document.getElementById('httpCode').textContent = '—';
+        document.getElementById('responseTime').textContent = elapsed + 's';
+        document.getElementById('contentType').textContent = '—';
+        document.getElementById('headersSection').style.display = 'none';
+
+        badge.className = 'status-badge down';
+        badge.innerHTML = '<i class="fas fa-times-circle"></i> Unreachable / Blocked by CORS';
+
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('error').style.display = 'block';
+        document.getElementById('error').innerHTML = '<i class="fas fa-info-circle"></i> Could not reach ' + escapeHtml(normalized) + '. This may be due to the site being down, blocking requests (CORS), or requiring HTTPS. Try visiting the site directly to verify.';
+      }
+    }
+
+    function getStatusText(code) {
+      const texts = { 200: 'OK', 201: 'Created', 301: 'Moved Permanently', 302: 'Found', 304: 'Not Modified', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 429: 'Too Many Requests', 500: 'Internal Server Error', 502: 'Bad Gateway', 503: 'Service Unavailable' };
+      return texts[code] || '';
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      const err = document.getElementById('error');
+      err.innerHTML = '⚠ ' + escapeHtml(msg);
+      err.style.display = 'block';
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>

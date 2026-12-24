@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator - Random Inspirational Quotes | ToolsHub</title>
+  <meta name="description" content="Free online inspirational quote generator. Browse random motivational quotes from famous authors thinkers and leaders. Get daily inspiration.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/quote-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Quote Generator - Random Inspirational Quotes Online","url":"https://kabirmahmud.xyz/tools/quote-generator.html","description":"Free online inspirational quote generator. Browse random motivational quotes from famous authors thinkers and leaders. Get daily inspiration.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quote Generator - Random Inspirational Quotes Online | ToolsHub">
+  <meta property="og:description" content="Free online inspirational quote generator. Browse random motivational quotes from famous authors thinkers and leaders. Get daily inspiration.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/quote-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Quote%20Generator%20-%20Random%20Inspirational%20Quotes%20Online%20%7C%20Tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quote Generator - Random Inspirational Quotes Online | ToolsHub">
+  <meta name="twitter:description" content="Free online inspirational quote generator. Browse random motivational quotes from famous authors thinkers and leaders. Get daily inspiration.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Quote%20Generator%20-%20Random%20Inspirational%20Quotes%20Online%20%7C%20Tools">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-quote-left"></i> Quote Generator</h1>
+        <p>Free online inspirational quote generator. Browse random motivational quotes from famous authors thinkers and leaders. Get daily inspiration.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 1rem;">
+    <div id="quoteText" style="font-size:1.4rem;line-height:1.8;font-style:italic;margin-bottom:1.5rem;min-height:100px;display:flex;align-items:center;justify-content:center;color:var(--text-light);">Click the button for an inspirational quote.</div>
+    <div id="quoteAuthor" style="font-size:1rem;color:var(--primary);margin-bottom:1.5rem;min-height:30px;"></div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <button class="tool-btn" onclick="newQuote()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-quote-right"></i> New Quote</button>
+      <button class="tool-btn-outline" onclick="copyQuote(this)"><i class="fas fa-copy"></i> Copy Quote</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var quotes=[["The only way to do great work is to love what you do.","Steve Jobs"],["In the middle of difficulty lies opportunity.","Albert Einstein"],["Believe you can and you are halfway there.","Theodore Roosevelt"],["The future belongs to those who believe in the beauty of their dreams.","Eleanor Roosevelt"],["It does not matter how slowly you go as long as you do not stop.","Confucius"],["Success is not final failure is not fatal. It is the courage to continue that counts.","Winston Churchill"],["The only impossible journey is the one you never begin.","Tony Robbins"],["What lies behind us and what lies before us are tiny matters compared to what lies within us.","Ralph Waldo Emerson"],["Creativity is intelligence having fun.","Albert Einstein"],["The best time to plant a tree was twenty years ago. The second best time is now.","Chinese Proverb"],["You miss one hundred percent of the shots you do not take.","Wayne Gretzky"],["Whether you think you can or you think you cannot you are right.","Henry Ford"],["The purpose of life is not to be happy. It is to be useful to be honorable to be compassionate.","Ralph Waldo Emerson"],["Life is what happens when you are busy making other plans.","John Lennon"],["Get busy living or get busy dying.","Stephen King"],["Twenty years from now you will be more disappointed by the things you did not do than by the ones you did.","Mark Twain"],["The greatest glory in living lies not in never falling but in rising every time we fall.","Nelson Mandela"],["The way to get started is to quit talking and begin doing.","Walt Disney"],["If you set your goals ridiculously high and it is a failure you will fail above everyone else's success.","James Cameron"],["Life is really simple but we insist on making it complicated.","Confucius"]];
+var _currentQuote="";
+function newQuote(){
+  var q=quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById("quoteText").textContent='\u201C'+q[0]+'\u201D';
+  document.getElementById("quoteAuthor").textContent='\u2014 '+q[1];
+  _currentQuote=q[0]+'\n\u2014 '+q[1];
+}
+function copyQuote(b){if(!_currentQuote)return;window.copyFeedback(b,_currentQuote);}
+  </script>
+</body>
+</html>

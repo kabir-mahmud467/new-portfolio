@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word to Text - Extract Text from Word Files Onl.. | ToolsHub</title>
+  <meta name="description" content="Free online Word to Text converter. Extract text content from .docx files directly in your browser. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/word-to-text.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Word to Text - Extract Text from Word Files Online Free","url":"https://kabirmahmud.xyz/tools/word-to-text.html","description":"Free online Word to Text converter. Extract text content from .docx files directly in your browser. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Word to Text - Extract Text from Word Files Online Free | ToolsHub">
+  <meta property="og:description" content="Free online Word to Text converter. Extract text content from .docx files directly in your browser. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/word-to-text.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Word%20to%20Text%20-%20Extract%20Text%20from%20Word%20Files%20Online%20Free%20%7C%20To">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word to Text - Extract Text from Word Files Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online Word to Text converter. Extract text content from .docx files directly in your browser. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Word%20to%20Text%20-%20Extract%20Text%20from%20Word%20Files%20Online%20Free%20%7C%20To">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-alt"></i> Word to Text</h1>
+        <p>Extract text content from .docx files.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="docxInput"><i class="fas fa-upload"></i> Upload .docx file</label>
+          <input type="file" id="docxInput" accept=".docx" onchange="extractText()">
+        </div>
+        <div id="status" style="margin-top:1rem;"></div>
+        <div id="resultArea" style="display:none;margin-top:1rem;">
+          <div class="form-group">
+            <label for="extractedText"><i class="fas fa-file-alt"></i> Extracted Text</label>
+            <textarea id="extractedText" rows="15" readonly></textarea>
+          </div>
+          <button class="btn primary" onclick="downloadText()"><i class="fas fa-download"></i> Download as .txt</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let extractedContent = '';
+
+    function extractText() {
+      const file = document.getElementById('docxInput').files[0];
+      if (!file) return;
+      document.getElementById('status').innerHTML = '<p>Processing ' + file.name + '...</p>';
+      document.getElementById('resultArea').style.display = 'none';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        JSZip.loadAsync(e.target.result).then(function(zip) {
+          const docFile = zip.file('word/document.xml');
+          if (!docFile) throw new Error('word/document.xml not found in the DOCX file.');
+          return docFile.async('string');
+        }).then(function(xml) {
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xml, 'text/xml');
+          const textElements = xmlDoc.getElementsByTagName('w:t');
+          let text = '';
+          for (let el of textElements) {
+            text += el.textContent;
+          }
+          extractedContent = text;
+          document.getElementById('extractedText').value = extractedContent;
+          document.getElementById('resultArea').style.display = 'block';
+          document.getElementById('status').innerHTML = '<p style="color:var(--accent);"><i class="fas fa-check-circle"></i> Extracted ' + extractedContent.length + ' characters.</p>';
+        }).catch(function(err) {
+          document.getElementById('status').innerHTML = '<p style="color:#e74c3c;">Error: ' + err.message + '</p>';
+        });
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function downloadText() {
+      if (!extractedContent) return;
+      const blob = new Blob([extractedContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'extracted-text.txt';
+      a.click();
+    }
+  </script>
+</body>
+</html>

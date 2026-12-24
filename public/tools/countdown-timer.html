@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer - Online Countdown Timer with A.. | ToolsHub</title>
+  <meta name="description" content="Free online countdown timer. Set hours minutes and seconds and count down to zero with alert sound. Perfect for cooking workouts and timing.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/countdown-timer.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Countdown Timer - Online Countdown Timer with Alarm","url":"https://kabirmahmud.xyz/tools/countdown-timer.html","description":"Free online countdown timer. Set hours minutes and seconds and count down to zero with alert sound. Perfect for cooking workouts and timing.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Countdown Timer - Online Countdown Timer with Alarm | ToolsHub">
+  <meta property="og:description" content="Free online countdown timer. Set hours minutes and seconds and count down to zero with alert sound. Perfect for cooking workouts and timing.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/countdown-timer.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Countdown%20Timer%20-%20Online%20Countdown%20Timer%20with%20Alarm%20%7C%20ToolsH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Countdown Timer - Online Countdown Timer with Alarm | ToolsHub">
+  <meta name="twitter:description" content="Free online countdown timer. Set hours minutes and seconds and count down to zero with alert sound. Perfect for cooking workouts and timing.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Countdown%20Timer%20-%20Online%20Countdown%20Timer%20with%20Alarm%20%7C%20ToolsH">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-hourglass-half"></i> Countdown Timer</h1>
+        <p>Free online countdown timer. Set hours minutes and seconds and count down to zero with alert sound. Perfect for cooking workouts and timing.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;"><label>Hours</label><input type="number" id="cdHours" value="0" min="0" max="99" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);text-align:center;font-size:1.2rem;" /></div>
+    <div class="form-group" style="margin:0;"><label>Minutes</label><input type="number" id="cdMins" value="5" min="0" max="59" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);text-align:center;font-size:1.2rem;" /></div>
+    <div class="form-group" style="margin:0;"><label>Seconds</label><input type="number" id="cdSecs" value="0" min="0" max="59" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);text-align:center;font-size:1.2rem;" /></div>
+  </div>
+  <div id="cdDisplay" style="font-size:4rem;font-weight:700;text-align:center;font-family:monospace;margin-bottom:1rem;color:var(--primary);">05:00</div>
+  <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="startTimer()" id="cdBtnStart"><i class="fas fa-play"></i> Start</button>
+    <button class="tool-btn-outline" onclick="pauseTimer()"><i class="fas fa-pause"></i> Pause</button>
+    <button class="tool-btn-outline" onclick="resetTimer()"><i class="fas fa-undo"></i> Reset</button>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var timerInterval=null,remaining=0,totalTime=0,running=false;
+function updateDisplay(){
+  var h=Math.floor(remaining/3600);var m=Math.floor((remaining%3600)/60);var s=remaining%60;
+  document.getElementById("cdDisplay").textContent=
+    String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function startTimer(){
+  if(running)return;
+  if(remaining<=0){
+    var h=parseInt(document.getElementById("cdHours").value)||0;
+    var m=parseInt(document.getElementById("cdMins").value)||0;
+    var s=parseInt(document.getElementById("cdSecs").value)||0;
+    remaining=h*3600+m*60+s;totalTime=remaining;
+    if(remaining<=0)return;
+  }
+  running=true;document.getElementById("cdBtnStart").innerHTML='<i class="fas fa-play"></i> Running...';
+  timerInterval=setInterval(function(){
+    remaining--;
+    updateDisplay();
+    if(remaining<=0){clearInterval(timerInterval);running=false;document.getElementById("cdBtnStart").innerHTML='<i class="fas fa-play"></i> Start';
+      document.getElementById("cdDisplay").style.color="#e17055";
+      try{var ctx=new(window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;o.start();o.stop(ctx.currentTime+0.5);}catch(e){}
+      setTimeout(function(){document.getElementById("cdDisplay").style.color="";},3000);
+    }
+  },1000);
+}
+function pauseTimer(){if(!running)return;clearInterval(timerInterval);running=false;document.getElementById("cdBtnStart").innerHTML='<i class="fas fa-play"></i> Resume';}
+function resetTimer(){clearInterval(timerInterval);running=false;remaining=0;document.getElementById("cdBtnStart").innerHTML='<i class="fas fa-play"></i> Start';
+  var h=parseInt(document.getElementById("cdHours").value)||0;
+  var m=parseInt(document.getElementById("cdMins").value)||0;
+  var s=parseInt(document.getElementById("cdSecs").value)||0;
+  remaining=h*3600+m*60+s;updateDisplay();document.getElementById("cdDisplay").style.color="";}
+  </script>
+</body>
+</html>

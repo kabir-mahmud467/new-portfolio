@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Extractor - Extract Phone Numbers from Text | ToolsHub</title>
+  <meta name="description" content="Free online phone number extractor. Extract phone numbers from any text content. Find US and international phone numbers instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/phone-extractor.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Phone Extractor - Extract Phone Numbers from Text","url":"https://kabirmahmud.xyz/tools/phone-extractor.html","description":"Free online phone number extractor. Extract phone numbers from any text content. Find US and international phone numbers instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Phone Extractor - Extract Phone Numbers from Text | ToolsHub">
+  <meta property="og:description" content="Free online phone number extractor. Extract phone numbers from any text content. Find US and international phone numbers instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/phone-extractor.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Phone%20Extractor%20-%20Extract%20Phone%20Numbers%20from%20Text%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phone Extractor - Extract Phone Numbers from Text | ToolsHub">
+  <meta name="twitter:description" content="Free online phone number extractor. Extract phone numbers from any text content. Find US and international phone numbers instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Phone%20Extractor%20-%20Extract%20Phone%20Numbers%20from%20Text%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-phone"></i> Phone Extractor</h1>
+        <p>Free online phone number extractor. Extract phone numbers from any text content. Find US and international phone numbers instantly.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="phoneInput"><i class="fas fa-pen"></i> Input Text</label>
+    <textarea id="phoneInput" placeholder="Paste your text here... Phone numbers like +1 (555) 123-4567 or 555-123-4567 will be extracted." rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="extractPhones()"><i class="fas fa-search"></i> Extract Phones</button>
+    <button class="tool-btn-outline" onclick="clearPhones()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-list"></i> Found Numbers (<span id="phoneCount">0</span>)</label>
+    <div id="phoneResult" class="tool-output" style="white-space:pre-wrap;font-family:monospace;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyPhoneResult(this)"><i class="fas fa-copy"></i> Copy Numbers</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+function extractPhones() {
+  var text = document.getElementById("phoneInput").value;
+  var regex = /(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}(?:\s*(?:ext|x|ext.)\s*\d{1,5})?/g;
+  var matches = text.match(regex) || [];
+  var unique = [...new Set(matches.map(function(m){return m.trim();}))];
+  document.getElementById("phoneCount").textContent = unique.length;
+  document.getElementById("phoneResult").textContent = unique.length ? unique.join("\n") : "No phone numbers found.";
+  window._phoneResultText = unique.join("\n");
+}
+function clearPhones() {
+  document.getElementById("phoneInput").value = "";
+  document.getElementById("phoneResult").textContent = "";
+  document.getElementById("phoneCount").textContent = "0";
+  window._phoneResultText = "";
+}
+function copyPhoneResult(btn) {
+  if (!window._phoneResultText) return;
+  window.copyFeedback(btn, window._phoneResultText);
+}
+  </script>
+</body>
+</html>

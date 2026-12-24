@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Graph Preview - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online Open Graph preview tool. See how your webpage appears when shared on Facebook, Twitter, LinkedIn, and WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/og-preview.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .og-card {
+      background: #fff; border-radius: 8px; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .og-card .og-img { width: 100%; aspect-ratio: 1.91/1; background: #e8e8e8; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.8rem; overflow: hidden; }
+    .og-card .og-img img { width: 100%; height: 100%; object-fit: cover; }
+    .og-card .og-body { padding: 0.75rem 1rem; }
+    .og-card .og-domain { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 0.2rem; }
+    .og-card .og-title { font-size: 1rem; font-weight: 700; color: #1a1a1a; line-height: 1.3; margin-bottom: 0.2rem; }
+    .og-card .og-desc { font-size: 0.85rem; color: #555; line-height: 1.4; }
+
+    .fb-card { border: 1px solid #ddd; }
+    .tw-card { border: 1px solid #e1e8ed; }
+    .tw-card .og-img { border: 1px solid #e1e8ed; border-radius: 12px; margin: 0.5rem 0.75rem; }
+    .li-card { border: 1px solid #e0e0e0; }
+    .wa-card { border: 1px solid #e5ddd5; border-radius: 12px; }
+    .wa-card .og-body { background: #e5ddd5; }
+    .wa-card .og-img { border-radius: 8px 8px 0 0; }
+
+    .og-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0;
+    }
+    .og-grid .platform-label {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;
+    }
+    @media (max-width: 700px) { .og-grid { grid-template-columns: 1fr; } }
+
+    .extracted-data {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px; padding: 1rem; margin: 1rem 0;
+    }
+    .extracted-data .ed-row {
+      display: flex; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.85rem;
+    }
+    .extracted-data .ed-row:last-child { border-bottom: none; }
+    .extracted-data .ed-key { font-weight: 600; min-width: 140px; opacity: 0.8; }
+    .extracted-data .ed-val { flex: 1; word-break: break-word; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Open Graph Preview - ToolsHub","url":"https://kabirmahmud.xyz/tools/og-preview.html","description":"Free online Open Graph preview tool. See how your webpage appears when shared on Facebook, Twitter, LinkedIn, and WhatsApp.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-share-nodes"></i> Open Graph Preview</h1>
+        <p>Preview how your website looks when shared on social media platforms like Facebook, Twitter, and LinkedIn.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem;">
+          <input type="url" id="urlInput" placeholder="https://example.com/page" style="flex:1;min-width:200px;">
+          <button id="previewBtn" class="btn-primary"><i class="fas fa-eye"></i> Preview</button>
+        </div>
+        <div id="loading" style="display:none;text-align:center;padding:2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+          <p style="margin-top:0.8rem;">Fetching page metadata...</p>
+        </div>
+        <div id="error" style="display:none;padding:1rem;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);border-radius:8px;margin-top:1rem;"></div>
+        <div id="results" style="display:none;">
+          <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:8px;padding:0.8rem;margin-bottom:1rem;font-size:0.85rem;display:flex;gap:0.6rem;align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:#ffa502;margin-top:2px;"></i>
+            <div><strong>Note:</strong> Previews are simulated based on parsed meta tags. Actual social media cards may look different due to caching, platform-specific rendering, or dynamically fetched content. Preview images are shown if og:image is an absolute URL.</div>
+          </div>
+          <div class="extracted-data" id="extractedData"></div>
+          <div class="og-grid" id="previewGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    document.getElementById('previewBtn').addEventListener('click', fetchPreview);
+    document.getElementById('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') fetchPreview(); });
+
+    async function fetchPreview() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) { showError('Please enter a URL'); return; }
+      let normalized = url;
+      if (!/^https?:\/\//i.test(normalized)) normalized = 'https://' + normalized;
+
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      try {
+        const resp = await fetch(normalized, { mode: 'cors', signal: AbortSignal.timeout(10000) });
+        const html = await resp.text();
+        document.getElementById('loading').style.display = 'none';
+        generatePreview(html, normalized);
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showError('Could not fetch URL: ' + err.message + '. Try a URL that allows cross-origin requests, or use the Meta Tag Analyzer tool to paste HTML.');
+      }
+    }
+
+    function generatePreview(html, pageUrl) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+
+      const ogTitle = (doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || doc.querySelector('title')?.textContent || '').trim();
+      const ogDesc = (doc.querySelector('meta[property="og:description"]')?.getAttribute('content') || doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim();
+      const ogImage = (doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').trim();
+      const ogUrl = (doc.querySelector('meta[property="og:url"]')?.getAttribute('content') || pageUrl || '').trim();
+      const twCard = (doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content') || 'summary').trim();
+      const twTitle = (doc.querySelector('meta[name="twitter:title"]')?.getAttribute('content') || ogTitle || '').trim();
+      const twDesc = (doc.querySelector('meta[name="twitter:description"]')?.getAttribute('content') || ogDesc || '').trim();
+      const twImage = (doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content') || ogImage || '').trim();
+
+      const domain = (() => {
+        try { return new URL(ogUrl || pageUrl).hostname.replace('www.', ''); } catch { return 'example.com'; }
+      })();
+
+      // Resolve image URL
+      const resolveUrl = (imgUrl) => {
+        if (!imgUrl) return '';
+        if (imgUrl.startsWith('http://') || imgUrl.startsWith('https://')) return imgUrl;
+        try { return new URL(imgUrl, pageUrl).href; } catch { return ''; }
+      };
+      const imgUrl = resolveUrl(ogImage);
+
+      // Show extracted data
+      const ed = document.getElementById('extractedData');
+      ed.innerHTML = '<div style="font-weight:600;margin-bottom:0.5rem;"><i class="fas fa-table-list"></i> Extracted Metadata</div>';
+      const rows = [
+        ['og:title', ogTitle || '(Not found)'],
+        ['og:description', ogDesc || '(Not found)'],
+        ['og:image', ogImage || '(Not found)'],
+        ['og:url', ogUrl || '(Not found)'],
+        ['twitter:card', twCard],
+        ['twitter:title', twTitle === ogTitle ? twTitle + ' (same as og:title)' : twTitle],
+        ['twitter:description', twDesc === ogDesc ? twDesc + ' (same as og:desc)' : twDesc],
+        ['twitter:image', twImage === ogImage ? twImage + ' (same as og:image)' : twImage]
+      ];
+      rows.forEach(([k, v]) => {
+        const r = document.createElement('div');
+        r.className = 'ed-row';
+        r.innerHTML = `<span class="ed-key">${escapeHtml(k)}</span><span class="ed-val">${v ? escapeHtml(v) : '<span style="opacity:0.5;">—</span>'}</span>`;
+        ed.appendChild(r);
+      });
+
+      // Generate platform previews
+      const grid = document.getElementById('previewGrid');
+      grid.innerHTML = '';
+
+      function makeImgSection(src, placeholder) {
+        if (src) return `<div class="og-img"><img src="${escapeHtml(src)}" alt="Preview" onerror="this.parentElement.innerHTML='<span>Image not available</span>'"></div>`;
+        return `<div class="og-img"><span>${placeholder}</span></div>`;
+      }
+
+      // Facebook
+      grid.innerHTML += `
+        <div>
+          <div class="platform-label"><i class="fab fa-facebook" style="color:#1877f2;"></i> Facebook</div>
+          <div class="og-card fb-card">
+            ${makeImgSection(imgUrl, 'No Image')}
+            <div class="og-body">
+              <div class="og-domain">${escapeHtml(domain)}</div>
+              <div class="og-title" style="text-transform:none;">${escapeHtml(ogTitle || 'Untitled')}</div>
+              <div class="og-desc">${escapeHtml(ogDesc || '')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Twitter
+      grid.innerHTML += `
+        <div>
+          <div class="platform-label"><i class="fab fa-twitter" style="color:#1da1f2;"></i> Twitter (${twCard} card)</div>
+          <div class="og-card tw-card">
+            ${twCard === 'summary_large_image' ? makeImgSection(resolveUrl(twImage), 'No Image') : ''}
+            <div class="og-body">
+              <div class="og-title">${escapeHtml(twTitle || 'Untitled')}</div>
+              <div class="og-desc">${escapeHtml(twDesc || '')}</div>
+              ${twCard !== 'summary_large_image' ? `<div style="margin-top:0.3rem;">${makeImgSection(resolveUrl(twImage), 'No Image')}</div>` : ''}
+              <div style="font-size:0.7rem;color:#8899a6;margin-top:0.3rem;">${escapeHtml(domain)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // LinkedIn
+      grid.innerHTML += `
+        <div>
+          <div class="platform-label"><i class="fab fa-linkedin" style="color:#0a66c2;"></i> LinkedIn</div>
+          <div class="og-card li-card">
+            ${makeImgSection(imgUrl, 'No Image')}
+            <div class="og-body">
+              <div class="og-title">${escapeHtml(ogTitle || 'Untitled')}</div>
+              <div class="og-desc">${escapeHtml(ogDesc || '')}</div>
+              <div style="font-size:0.7rem;color:#888;margin-top:0.4rem;">${escapeHtml(domain)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // WhatsApp
+      grid.innerHTML += `
+        <div>
+          <div class="platform-label"><i class="fab fa-whatsapp" style="color:#25d366;"></i> WhatsApp</div>
+          <div class="og-card wa-card">
+            ${makeImgSection(imgUrl, 'No Image')}
+            <div class="og-body">
+              <div class="og-domain">${escapeHtml(domain)}</div>
+              <div class="og-title">${escapeHtml(ogTitle || 'Untitled')}</div>
+              <div class="og-desc">${escapeHtml(ogDesc || '')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      const err = document.getElementById('error');
+      err.textContent = '⚠ ' + msg;
+      err.style.display = 'block';
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>

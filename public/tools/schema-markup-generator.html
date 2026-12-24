@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schema Markup Generator - Generate JSON-LD Stru.. | ToolsHub</title>
+  <meta name="description" content="Free online schema markup generator. Generate JSON-LD structured data for Article, Product, LocalBusiness, FAQPage, Recipe, Event, Person, and Organization schemas.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/schema-markup-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .schema-fields { margin-top: 1rem; }
+    .schema-fields .form-group { margin-bottom: 0.8rem; }
+    .json-pre { background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; color: var(--text-light); border: 1px solid rgba(255,255,255,0.1); margin-top: 1rem; max-height: 400px; overflow-y: auto; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Schema Markup Generator - Generate JSON-LD Structured Data","url":"https://kabirmahmud.xyz/tools/schema-markup-generator.html","description":"Free online schema markup generator. Generate JSON-LD structured data for Article, Product, LocalBusiness, FAQPage, Recipe, Event, Person, and Organization schemas.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Schema Markup Generator - Generate JSON-LD Structured Data | ToolsHub">
+  <meta property="og:description" content="Free online schema markup generator. Generate JSON-LD structured data for Article, Product, LocalBusiness, FAQPage, Recipe, Event, Person, and Organization schemas.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/schema-markup-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Schema%20Markup%20Generator%20-%20Generate%20JSON-LD%20Structured%20Data%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Schema Markup Generator - Generate JSON-LD Structured Data | ToolsHub">
+  <meta name="twitter:description" content="Free online schema markup generator. Generate JSON-LD structured data for Article, Product, LocalBusiness, FAQPage, Recipe, Event, Person, and Organization schemas.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Schema%20Markup%20Generator%20-%20Generate%20JSON-LD%20Structured%20Data%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-code"></i> Schema Markup Generator</h1>
+        <p>Generate JSON-LD structured data for various schema types. Select a type and fill in the fields.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="schemaType"><i class="fas fa-tag"></i> Schema Type</label>
+          <select id="schemaType" onchange="updateSchemaFields()">
+            <option value="Article">Article</option>
+            <option value="Product">Product</option>
+            <option value="LocalBusiness">LocalBusiness</option>
+            <option value="FAQPage">FAQPage</option>
+            <option value="Recipe">Recipe</option>
+            <option value="Event">Event</option>
+            <option value="Person">Person</option>
+            <option value="Organization">Organization</option>
+          </select>
+        </div>
+
+        <div class="schema-fields" id="schemaFields"></div>
+
+        <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;">
+          <button class="btn-primary" onclick="generateSchema()"><i class="fas fa-file-code"></i> Generate</button>
+        </div>
+
+        <div id="schemaOutput" style="display:none;">
+          <div class="json-pre" id="schemaCode"></div>
+          <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;">
+            <button class="btn-primary" onclick="copySchema()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    const schemaConfigs = {
+      Article: ['headline', 'author', 'datePublished', 'dateModified', 'image', 'description'],
+      Product: ['name', 'description', 'brand', 'sku', 'mpn', 'image', 'price', 'priceCurrency', 'availability'],
+      LocalBusiness: ['name', 'description', 'image', 'url', 'telephone', 'email', 'address', 'priceRange'],
+      FAQPage: ['question_0', 'answer_0', 'question_1', 'answer_1'],
+      Recipe: ['name', 'description', 'author', 'datePublished', 'prepTime', 'cookTime', 'totalTime', 'recipeYield', 'recipeIngredient_0', 'recipeInstructions_0'],
+      Event: ['name', 'description', 'startDate', 'endDate', 'location', 'image', 'url', 'offers'],
+      Person: ['name', 'givenName', 'familyName', 'jobTitle', 'image', 'url', 'sameAs', 'email', 'telephone'],
+      Organization: ['name', 'description', 'url', 'logo', 'sameAs', 'contactPoint', 'telephone', 'email', 'address']
+    };
+
+    const fieldLabels = {
+      headline: 'Headline', author: 'Author Name', datePublished: 'Date Published', dateModified: 'Date Modified',
+      image: 'Image URL', description: 'Description', name: 'Name', brand: 'Brand', sku: 'SKU', mpn: 'MPN',
+      price: 'Price', priceCurrency: 'Price Currency (e.g. USD)', availability: 'Availability (e.g. InStock)',
+      url: 'URL', telephone: 'Telephone', email: 'Email', address: 'Address', priceRange: 'Price Range (e.g. $$)',
+      startDate: 'Start Date', endDate: 'End Date', location: 'Location Name', offers: 'Offers URL',
+      givenName: 'Given Name', familyName: 'Family Name', jobTitle: 'Job Title', sameAs: 'Same As (social URL)',
+      logo: 'Logo URL', contactPoint: 'Contact Point', prepTime: 'Prep Time (ISO 8601)', cookTime: 'Cook Time (ISO 8601)',
+      totalTime: 'Total Time (ISO 8601)', recipeYield: 'Recipe Yield', question: 'Question', answer: 'Answer',
+      recipeIngredient: 'Ingredient', recipeInstructions: 'Instructions'
+    };
+
+    let faqCount = 2;
+    let ingredientCount = 1;
+    let instructionCount = 1;
+
+    function updateSchemaFields() {
+      const type = document.getElementById('schemaType').value;
+      const container = document.getElementById('schemaFields');
+      container.innerHTML = '';
+      faqCount = 2;
+      ingredientCount = 1;
+      instructionCount = 1;
+
+      const fields = schemaConfigs[type];
+      if (!fields) return;
+
+      if (type === 'FAQPage') {
+        renderFAQFields(container);
+      } else if (type === 'Recipe') {
+        renderRecipeFields(container);
+      } else {
+        fields.forEach(f => {
+          if (f.endsWith('_0')) return;
+          const label = fieldLabels[f] || f;
+          const div = document.createElement('div');
+          div.className = 'form-group';
+          div.innerHTML = `<label for="sf_${f}">${label}</label><input type="text" id="sf_${f}" placeholder="Enter ${label.toLowerCase()}">`;
+          container.appendChild(div);
+        });
+      }
+    }
+
+    function renderFAQFields(container) {
+      const addQ = document.createElement('div');
+      addQ.innerHTML = `<button class="btn-primary" onclick="addFAQ()" style="margin-bottom:0.5rem;"><i class="fas fa-plus"></i> Add Question</button>`;
+      container.appendChild(addQ);
+      for (let i = 0; i < 2; i++) addFAQRow(container, i);
+    }
+
+    function addFAQ() {
+      const container = document.getElementById('schemaFields');
+      addFAQRow(container, faqCount++);
+    }
+
+    function addFAQRow(container, i) {
+      const div = document.createElement('div');
+      div.className = 'form-group';
+      div.id = `faqRow_${i}`;
+      div.innerHTML = `
+        <label>Question ${i+1}</label>
+        <input type="text" id="sf_question_${i}" placeholder="Enter question" style="margin-bottom:0.3rem;">
+        <input type="text" id="sf_answer_${i}" placeholder="Enter answer">
+      `;
+      container.appendChild(div);
+    }
+
+    function renderRecipeFields(container) {
+      ['name','description','author','datePublished','prepTime','cookTime','totalTime','recipeYield'].forEach(f => {
+        const label = fieldLabels[f] || f;
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.innerHTML = `<label for="sf_${f}">${label}</label><input type="text" id="sf_${f}" placeholder="Enter ${label.toLowerCase()}">`;
+        container.appendChild(div);
+      });
+
+      const ingDiv = document.createElement('div');
+      ingDiv.innerHTML = `<label>Ingredients</label><div id="ingredientFields"></div><button class="btn-primary" onclick="addIngredient()"><i class="fas fa-plus"></i> Add Ingredient</button>`;
+      container.appendChild(ingDiv);
+      addIngredient();
+
+      const instrDiv = document.createElement('div');
+      instrDiv.innerHTML = `<label style="margin-top:1rem;">Instructions</label><div id="instructionFields"></div><button class="btn-primary" onclick="addInstruction()"><i class="fas fa-plus"></i> Add Instruction</button>`;
+      container.appendChild(instrDiv);
+      addInstruction();
+    }
+
+    function addIngredient() {
+      const container = document.getElementById('ingredientFields');
+      const i = ingredientCount++;
+      const div = document.createElement('div');
+      div.className = 'form-group';
+      div.id = `ingRow_${i}`;
+      div.innerHTML = `<input type="text" id="sf_recipeIngredient_${i}" placeholder="e.g. 2 cups flour">`;
+      container.appendChild(div);
+    }
+
+    function addInstruction() {
+      const container = document.getElementById('instructionFields');
+      const i = instructionCount++;
+      const div = document.createElement('div');
+      div.className = 'form-group';
+      div.id = `instrRow_${i}`;
+      div.innerHTML = `<input type="text" id="sf_recipeInstructions_${i}" placeholder="e.g. Mix ingredients">`;
+      container.appendChild(div);
+    }
+
+    function generateSchema() {
+      const type = document.getElementById('schemaType').value;
+      const schema = { '@context': 'https://schema.org', '@type': type };
+
+      if (type === 'FAQPage') {
+        const questions = [];
+        document.querySelectorAll('[id^="faqRow_"]').forEach(row => {
+          const i = row.id.replace('faqRow_', '');
+          const q = document.getElementById(`sf_question_${i}`)?.value.trim();
+          const a = document.getElementById(`sf_answer_${i}`)?.value.trim();
+          if (q && a) questions.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
+        });
+        if (questions.length) schema.mainEntity = questions;
+      } else if (type === 'Recipe') {
+        const fields = schemaConfigs.Recipe.filter(f => !f.startsWith('recipeIngredient') && !f.startsWith('recipeInstructions'));
+        fields.forEach(f => {
+          const val = document.getElementById(`sf_${f}`)?.value.trim();
+          if (val) {
+            if (f === 'author') schema[f] = { '@type': 'Person', name: val };
+            else schema[f] = val;
+          }
+        });
+        const ingredients = [];
+        document.querySelectorAll('[id^="ingRow_"]').forEach(row => {
+          const i = row.id.replace('ingRow_', '');
+          const val = document.getElementById(`sf_recipeIngredient_${i}`)?.value.trim();
+          if (val) ingredients.push(val);
+        });
+        if (ingredients.length) schema.recipeIngredient = ingredients;
+
+        const instructions = [];
+        document.querySelectorAll('[id^="instrRow_"]').forEach(row => {
+          const i = row.id.replace('instrRow_', '');
+          const val = document.getElementById(`sf_recipeInstructions_${i}`)?.value.trim();
+          if (val) instructions.push({ '@type': 'HowToStep', text: val });
+        });
+        if (instructions.length) schema.recipeInstructions = instructions;
+      } else {
+        const fields = schemaConfigs[type];
+        fields.forEach(f => {
+          if (f.endsWith('_0')) return;
+          const val = document.getElementById(`sf_${f}`)?.value.trim();
+          if (val) {
+            if (f === 'author' && type === 'Article') schema[f] = { '@type': 'Person', name: val };
+            else schema[f] = val;
+          }
+        });
+      }
+
+      const json = JSON.stringify(schema, null, 2);
+      document.getElementById('schemaCode').textContent = json;
+      document.getElementById('schemaOutput').style.display = 'block';
+    }
+
+    function copySchema() {
+      const text = document.getElementById('schemaCode').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('#schemaOutput .btn-primary');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy to Clipboard'; }, 2000);
+      });
+    }
+
+    updateSchemaFields();
+  </script>
+</body>
+</html>

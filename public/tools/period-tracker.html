@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Period Tracker - Track Your Cycle Privately | ToolsHub</title>
+  <meta name="description" content="Free private period tracking app. Log your cycle, predict next periods, track symptoms. All data stored locally in your browser — no accounts, no servers.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/period-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Period Tracker - Track Your Cycle Privately","url":"https://kabirmahmud.xyz/tools/period-tracker.html","description":"Free private period tracking app. Log your cycle, predict next periods, track symptoms. All data stored locally.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Period Tracker - Track Your Cycle Privately | ToolsHub">
+  <meta property="og:description" content="Free private period tracking app. Log your cycle, predict next periods, track symptoms. All data stored locally.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/period-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/e91e63/ffffff?text=Period%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Period Tracker - Track Your Cycle Privately | ToolsHub">
+  <meta name="twitter:description" content="Free private period tracking app. Log your cycle, predict next periods, track symptoms. All data stored locally.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/e91e63/ffffff?text=Period%20Tracker%20%7C%20ToolsHub">
+  <style>
+    :root{--pink:#e91e63;--pink-light:#f48fb1;--pink-dark:#c2185b;--lavender:#ce93d8;--lavender-light:#e1bee7;--red:#ef5350;--orange:#ff9800;--blue:#42a5f5;--green:#66bb6a;--gray:#9e9e9e;--bg:var(--bg-dark);--card:var(--card-dark);--text:var(--text-light);--text-muted:var(--text-muted-dark)}
+    .pt-app{max-width:960px;margin:0 auto}
+    .pt-grid{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;margin-top:1.5rem}
+    @media(max-width:768px){.pt-grid{grid-template-columns:1fr}}
+    .pt-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:1rem}
+    .pt-cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+    .pt-cal-header h3{font-size:1.1rem;font-weight:700;color:var(--text)}
+    .pt-cal-header button{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:.75rem;font-size:1.1rem;transition:color .2s;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+    .pt-cal-header button:hover{color:var(--pink)}
+    .pt-day-label{text-align:center;font-size:.7rem;font-weight:700;color:var(--text-muted);padding:.25rem 0;text-transform:uppercase;letter-spacing:.05em}
+    .pt-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;position:relative;color:var(--text)}
+    .pt-day:hover{background:rgba(233,30,99,.1)}
+    .pt-day.empty{cursor:default}
+    .pt-day.empty:hover{background:none}
+    .pt-day.today{box-shadow:inset 0 0 0 2px var(--pink)}
+    .pt-day.period{background:var(--pink);color:#fff}
+    .pt-day.period:hover{background:var(--pink-dark)}
+    .pt-day.predicted{background:rgba(233,30,99,.15);border:1px dashed var(--pink-light)}
+    .pt-day.fertile{background:rgba(66,165,245,.15);border:1px dashed var(--blue)}
+    .pt-day.ovulation{background:rgba(206,147,216,.2);border:1px dashed var(--lavender)}
+    .pt-day.selected{box-shadow:inset 0 0 0 2px var(--lavender)}
+    .pt-day.has-symptom::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--orange)}
+    .pt-legend{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+    .pt-legend-item{display:flex;align-items:center;gap:.35rem;font-size:.75rem;color:var(--text-muted)}
+    .pt-legend-dot{width:10px;height:10px;border-radius:3px}
+    .pt-panel{display:flex;flex-direction:column;gap:1rem}
+    .pt-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .pt-card h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+    .pt-card h4 i{color:var(--pink);font-size:.8rem}
+    .pt-stat{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+    .pt-stat:last-child{border-bottom:none}
+    .pt-stat-label{color:var(--text-muted)}
+    .pt-stat-value{font-weight:700;color:var(--text)}
+    .pt-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border:none;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;width:100%;min-height:44px}
+    .pt-btn-primary{background:var(--pink);color:#fff}
+    .pt-btn-primary:hover{background:var(--pink-dark)}
+    .pt-btn-danger{background:rgba(239,83,80,.15);color:var(--red)}
+    .pt-btn-danger:hover{background:rgba(239,83,80,.25)}
+    .pt-btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-muted)}
+    .pt-btn-outline:hover{border-color:var(--pink);color:var(--pink)}
+    .pt-symptom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.5rem}
+    .pt-symptom-btn{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;min-height:40px}
+    .pt-symptom-btn:hover{border-color:var(--pink);color:var(--pink)}
+    .pt-symptom-btn.active{background:var(--pink);border-color:var(--pink);color:#fff}
+    .pt-notes{width:100%;min-height:60px;padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;resize:vertical;font-family:inherit;margin-top:.5rem}
+    .pt-notes:focus{outline:none;border-color:var(--pink)}
+    .pt-notes::placeholder{color:var(--text-muted)}
+    .pt-export-bar{display:flex;gap:.5rem;margin-top:.5rem}
+    .pt-empty{text-align:center;padding:2rem 1rem;color:var(--text-muted);font-size:.85rem}
+    .pt-empty i{font-size:2rem;display:block;margin-bottom:.75rem;color:var(--pink-light)}
+    .pt-cycle-ring{width:100px;height:100px;border-radius:50%;border:6px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto .75rem;position:relative}
+    .pt-cycle-ring .day-count{font-size:1.8rem;font-weight:800;color:var(--pink)}
+    .pt-cycle-ring .day-label{font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+    .pt-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;padding:.75rem 1.5rem;border-radius:10px;font-size:.85rem;font-weight:600;z-index:1000;opacity:0;transition:opacity .3s;pointer-events:none}
+    .pt-toast.show{opacity:1}
+    .pt-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:none;align-items:center;justify-content:center}
+    .pt-modal-overlay.show{display:flex}
+    .pt-modal{background:var(--card);border-radius:16px;padding:1.5rem;max-width:400px;width:90%;max-height:80vh;overflow-y:auto}
+    .pt-modal h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1rem}
+    .pt-modal-actions{display:flex;gap:.5rem;margin-top:1rem}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-heart"></i> Period Tracker</h1>
+        <p>Track your cycle privately. All data stays in your browser — no accounts, no servers.</p>
+      </div>
+
+      <div class="pt-app">
+        <div class="pt-grid">
+          <div>
+            <div class="glass-card tool-container fade-in fade-in-delay-1" style="padding:1.25rem;">
+              <div class="pt-cal-header">
+                <button onclick="changeMonth(-1)" aria-label="Previous month"><i class="fas fa-chevron-left"></i></button>
+                <h3 id="calMonthYear"></h3>
+                <button onclick="changeMonth(1)" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>
+              </div>
+              <div class="pt-calendar" id="calendar"></div>
+              <div class="pt-legend">
+                <div class="pt-legend-item"><div class="pt-legend-dot" style="background:var(--pink)"></div>Period</div>
+                <div class="pt-legend-item"><div class="pt-legend-dot" style="background:rgba(233,30,99,.15);border:1px dashed var(--pink-light)"></div>Predicted</div>
+                <div class="pt-legend-item"><div class="pt-legend-dot" style="background:rgba(66,165,245,.15);border:1px dashed var(--blue)"></div>Fertile</div>
+                <div class="pt-legend-item"><div class="pt-legend-dot" style="background:rgba(206,147,216,.2);border:1px dashed var(--lavender)"></div>Ovulation</div>
+                <div class="pt-legend-item"><div class="pt-legend-dot" style="background:var(--orange);border-radius:50%;width:6px;height:6px"></div>Symptoms</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-panel">
+            <div class="glass-card tool-container fade-in fade-in-delay-2" style="padding:1.25rem;">
+              <h4><i class="fas fa-circle-info"></i> Cycle Info</h4>
+              <div id="cycleInfo">
+                <div class="pt-cycle-ring">
+                  <span class="day-count" id="cycleDayCount">--</span>
+                  <span class="day-label">Day</span>
+                </div>
+                <div id="cycleStats"></div>
+              </div>
+            </div>
+
+            <div class="glass-card tool-container fade-in fade-in-delay-2" style="padding:1.25rem;">
+              <h4><i class="fas fa-calendar-plus"></i> Log Period</h4>
+              <div style="display:flex;flex-direction:column;gap:.5rem;">
+                <button class="pt-btn pt-btn-primary" onclick="logPeriodStart()">
+                  <i class="fas fa-play"></i> Start Period
+                </button>
+                <button class="pt-btn pt-btn-danger" onclick="logPeriodEnd()">
+                  <i class="fas fa-stop"></i> End Period
+                </button>
+              </div>
+              <div style="margin-top:.75rem;font-size:.78rem;color:var(--text-muted)" id="logStatus"></div>
+            </div>
+
+            <div class="glass-card tool-container fade-in fade-in-delay-3" style="padding:1.25rem;">
+              <h4><i class="fas fa-notes-medical"></i> Symptoms</h4>
+              <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:.5rem;" id="selectedDateLabel">Select a day on the calendar</div>
+              <div class="pt-symptom-grid" id="symptomGrid"></div>
+              <textarea class="pt-notes" id="symptomNotes" placeholder="Add notes..." oninput="saveSymptomNotes()"></textarea>
+            </div>
+
+            <div class="glass-card tool-container fade-in fade-in-delay-3" style="padding:1.25rem;">
+              <h4><i class="fas fa-gear"></i> Settings</h4>
+              <div style="display:flex;flex-direction:column;gap:.5rem;">
+                <label style="font-size:.8rem;color:var(--text-muted)">Default cycle length (days)</label>
+                <input type="number" id="cycleLengthInput" min="20" max="45" value="28" style="width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;" onchange="saveSettings()">
+                <label style="font-size:.8rem;color:var(--text-muted)">Default period length (days)</label>
+                <input type="number" id="periodLengthInput" min="2" max="10" value="5" style="width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;" onchange="saveSettings()">
+              </div>
+              <div class="pt-export-bar">
+                <button class="pt-btn pt-btn-outline" onclick="exportData()"><i class="fas fa-download"></i> Export</button>
+                <button class="pt-btn pt-btn-outline" onclick="document.getElementById('importFile').click()"><i class="fas fa-upload"></i> Import</button>
+                <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+              </div>
+              <button class="pt-btn pt-btn-danger" style="margin-top:.5rem" onclick="clearAllData()"><i class="fas fa-trash"></i> Clear All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <div class="pt-modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="pt-modal" onclick="event.stopPropagation()">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="pt-modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+  <div class="pt-toast" id="toast"></div>
+  <script>
+    const STORAGE_KEY = 'period-tracker-data';
+    const SYMPTOMS = ['Cramps','Headache','Bloating','Fatigue','Mood Swings','Back Pain','Breast Tenderness','Insomnia'];
+    const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    let state = { periods: [], symptoms: {}, settings: { cycleLength: 28, periodLength: 5 } };
+    let viewDate = new Date();
+    let selectedDate = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.periods = parsed.periods || [];
+          state.symptoms = parsed.symptoms || {};
+          state.settings = { ...state.settings, ...parsed.settings };
+        }
+      } catch {}
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function openModal(title, bodyHtml, actions) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('modalActions').innerHTML = actions;
+      document.getElementById('modalOverlay').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('show');
+    }
+
+    function dateStr(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function parseDate(s) {
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function daysBetween(a, b) {
+      const msDay = 86400000;
+      return Math.round((b - a) / msDay);
+    }
+
+    function getAverageCycleLength() {
+      if (state.periods.length < 2) return state.settings.cycleLength;
+      const sorted = [...state.periods].sort((a, b) => new Date(a.start) - new Date(b.start));
+      let total = 0, count = 0;
+      for (let i = 1; i < sorted.length; i++) {
+        const diff = daysBetween(parseDate(sorted[i - 1].start), parseDate(sorted[i].start));
+        if (diff > 15 && diff < 60) { total += diff; count++; }
+      }
+      return count > 0 ? Math.round(total / count) : state.settings.cycleLength;
+    }
+
+    function getAveragePeriodLength() {
+      const withEnd = state.periods.filter(p => p.end);
+      if (withEnd.length === 0) return state.settings.periodLength;
+      let total = 0;
+      withEnd.forEach(p => { total += daysBetween(parseDate(p.start), parseDate(p.end)) + 1; });
+      return Math.round(total / withEnd.length);
+    }
+
+    function getLastPeriodStart() {
+      if (state.periods.length === 0) return null;
+      const sorted = [...state.periods].sort((a, b) => new Date(b.start) - new Date(a.start));
+      return parseDate(sorted[0].start);
+    }
+
+    function getPeriodDays() {
+      const days = new Set();
+      state.periods.forEach(p => {
+        const start = parseDate(p.start);
+        const end = p.end ? parseDate(p.end) : start;
+        const d = new Date(start);
+        while (d <= end) { days.add(dateStr(d)); d.setDate(d.getDate() + 1); }
+      });
+      return days;
+    }
+
+    function getPredictions() {
+      const lastStart = getLastPeriodStart();
+      if (!lastStart) return { predicted: new Set(), fertile: new Set(), ovulation: new Set() };
+      const cycleLen = getAverageCycleLength();
+      const periodLen = getAveragePeriodLength();
+      const predicted = new Set();
+      const fertile = new Set();
+      const ovulation = new Set();
+      for (let i = 1; i <= 6; i++) {
+        const nextStart = new Date(lastStart);
+        nextStart.setDate(nextStart.getDate() + cycleLen * i);
+        for (let j = 0; j < periodLen; j++) {
+          const d = new Date(nextStart);
+          d.setDate(d.getDate() + j);
+          predicted.add(dateStr(d));
+        }
+        const ovDay = new Date(nextStart);
+        ovDay.setDate(ovDay.getDate() - 14);
+        ovulation.add(dateStr(ovDay));
+        for (let j = -2; j <= 2; j++) {
+          const fd = new Date(ovDay);
+          fd.setDate(fd.getDate() + j);
+          fertile.add(dateStr(fd));
+        }
+      }
+      return { predicted, fertile, ovulation };
+    }
+
+    function getSymptomsForDate(ds) {
+      return state.symptoms[ds] || { selected: [], notes: '' };
+    }
+
+    function renderCalendar() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      document.getElementById('calMonthYear').textContent = MONTH_NAMES[month] + ' ' + year;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = dateStr(new Date());
+      const periodDays = getPeriodDays();
+      const predictions = getPredictions();
+
+      let html = '';
+      DAY_NAMES.forEach(d => { html += '<div class="pt-day-label">' + d + '</div>'; });
+      for (let i = 0; i < firstDay; i++) html += '<div class="pt-day empty"></div>';
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = dateStr(new Date(year, month, d));
+        let cls = 'pt-day';
+        if (ds === today) cls += ' today';
+        if (ds === selectedDate) cls += ' selected';
+        if (periodDays.has(ds)) cls += ' period';
+        else if (predictions.predicted.has(ds)) cls += ' predicted';
+        else if (predictions.ovulation.has(ds)) cls += ' ovulation';
+        else if (predictions.fertile.has(ds)) cls += ' fertile';
+        if (state.symptoms[ds] && (state.symptoms[ds].selected.length > 0 || state.symptoms[ds].notes)) cls += ' has-symptom';
+        html += '<div class="' + cls + '" onclick="selectDate(\'' + ds + '\')">' + d + '</div>';
+      }
+      document.getElementById('calendar').innerHTML = html;
+    }
+
+    function changeMonth(delta) {
+      viewDate.setMonth(viewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function selectDate(ds) {
+      selectedDate = ds;
+      const d = parseDate(ds);
+      document.getElementById('selectedDateLabel').textContent = MONTH_NAMES[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+      const sym = getSymptomsForDate(ds);
+      renderSymptomGrid(sym.selected);
+      document.getElementById('symptomNotes').value = sym.notes;
+      renderCalendar();
+    }
+
+    function renderSymptomGrid(active) {
+      let html = '';
+      SYMPTOMS.forEach(s => {
+        const cls = active.includes(s) ? 'pt-symptom-btn active' : 'pt-symptom-btn';
+        html += '<button class="' + cls + '" onclick="toggleSymptom(\'' + s + '\')">' + s + '</button>';
+      });
+      document.getElementById('symptomGrid').innerHTML = html;
+    }
+
+    function toggleSymptom(name) {
+      if (!selectedDate) { showToast('Select a day first'); return; }
+      if (!state.symptoms[selectedDate]) state.symptoms[selectedDate] = { selected: [], notes: '' };
+      const arr = state.symptoms[selectedDate].selected;
+      const idx = arr.indexOf(name);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(name);
+      saveData();
+      renderSymptomGrid(arr);
+      renderCalendar();
+    }
+
+    function saveSymptomNotes() {
+      if (!selectedDate) return;
+      if (!state.symptoms[selectedDate]) state.symptoms[selectedDate] = { selected: [], notes: '' };
+      state.symptoms[selectedDate].notes = document.getElementById('symptomNotes').value;
+      saveData();
+      renderCalendar();
+    }
+
+    function logPeriodStart() {
+      const today = dateStr(new Date());
+      const existing = state.periods.find(p => p.start === today);
+      if (existing) { showToast('Already logged for today'); return; }
+      state.periods.push({ start: today, end: null });
+      saveData();
+      renderAll();
+      showToast('Period started');
+    }
+
+    function logPeriodEnd() {
+      if (state.periods.length === 0) { showToast('No active period to end'); return; }
+      const sorted = [...state.periods].sort((a, b) => new Date(b.start) - new Date(a.start));
+      const last = sorted[0];
+      if (last.end) { showToast('Period already ended'); return; }
+      last.end = dateStr(new Date());
+      saveData();
+      renderAll();
+      showToast('Period ended');
+    }
+
+    function renderCycleInfo() {
+      const lastStart = getLastPeriodStart();
+      const statsEl = document.getElementById('cycleStats');
+      const countEl = document.getElementById('cycleDayCount');
+
+      if (!lastStart) {
+        countEl.textContent = '--';
+        statsEl.innerHTML = '<div class="pt-empty"><i class="fas fa-heart"></i>Log your first period to start tracking</div>';
+        document.getElementById('logStatus').textContent = '';
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const dayInCycle = daysBetween(lastStart, today) + 1;
+      const avgCycle = getAverageCycleLength();
+      const avgPeriod = getAveragePeriodLength();
+      const nextPeriod = new Date(lastStart);
+      nextPeriod.setDate(nextPeriod.getDate() + avgCycle);
+      const daysUntil = daysBetween(today, nextPeriod);
+
+      countEl.textContent = dayInCycle;
+
+      let statusHtml = '';
+      const lastPeriod = state.periods[state.periods.length - 1];
+      if (!lastPeriod.end) {
+        statusHtml = '<div class="pt-stat"><span class="pt-stat-label">Status</span><span class="pt-stat-value" style="color:var(--pink)">Period in progress</span></div>';
+      } else if (daysUntil > 0) {
+        statusHtml = '<div class="pt-stat"><span class="pt-stat-label">Next period in</span><span class="pt-stat-value">' + daysUntil + ' days</span></div>';
+      } else if (daysUntil === 0) {
+        statusHtml = '<div class="pt-stat"><span class="pt-stat-label">Status</span><span class="pt-stat-value" style="color:var(--pink)">Period expected today</span></div>';
+      } else {
+        statusHtml = '<div class="pt-stat"><span class="pt-stat-label">Status</span><span class="pt-stat-value" style="color:var(--orange)">Period ' + Math.abs(daysUntil) + ' days late</span></div>';
+      }
+
+      let statsHtml = statusHtml +
+        '<div class="pt-stat"><span class="pt-stat-label">Avg cycle</span><span class="pt-stat-value">' + avgCycle + ' days</span></div>' +
+        '<div class="pt-stat"><span class="pt-stat-label">Avg period</span><span class="pt-stat-value">' + avgPeriod + ' days</span></div>' +
+        '<div class="pt-stat"><span class="pt-stat-label">Cycles logged</span><span class="pt-stat-value">' + state.periods.length + '</span></div>';
+
+      if (state.periods.length > 0) {
+        const sorted = [...state.periods].sort((a, b) => new Date(b.start) - new Date(a.start));
+        statsHtml += '<div class="pt-stat"><span class="pt-stat-label">Last period</span><span class="pt-stat-value">' + sorted[0].start + '</span></div>';
+      }
+
+      statsEl.innerHTML = statsHtml;
+      document.getElementById('logStatus').textContent = 'Click "Start Period" or "End Period" to log.';
+    }
+
+    function saveSettings() {
+      state.settings.cycleLength = parseInt(document.getElementById('cycleLengthInput').value) || 28;
+      state.settings.periodLength = parseInt(document.getElementById('periodLengthInput').value) || 5;
+      saveData();
+      renderAll();
+      showToast('Settings saved');
+    }
+
+    function loadSettings() {
+      document.getElementById('cycleLengthInput').value = state.settings.cycleLength;
+      document.getElementById('periodLengthInput').value = state.settings.periodLength;
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'period-tracker-backup-' + dateStr(new Date()) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data exported');
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported.periods && imported.settings) {
+            state = imported;
+            saveData();
+            loadSettings();
+            renderAll();
+            showToast('Data imported');
+          } else {
+            showToast('Invalid backup file');
+          }
+        } catch { showToast('Failed to parse file'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function clearAllData() {
+      openModal('Clear All Data', '<p style="font-size:.85rem;color:var(--text-muted)">This will permanently delete all your period logs, symptoms, and settings. This cannot be undone.</p>',
+        '<button class="pt-btn pt-btn-outline" onclick="closeModal()">Cancel</button>' +
+        '<button class="pt-btn pt-btn-danger" onclick="confirmClear()">Delete Everything</button>'
+      );
+    }
+
+    function confirmClear() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { periods: [], symptoms: {}, settings: { cycleLength: 28, periodLength: 5 } };
+      loadSettings();
+      renderAll();
+      closeModal();
+      showToast('All data cleared');
+    }
+
+    function renderAll() {
+      renderCalendar();
+      renderCycleInfo();
+    }
+
+    loadData();
+    loadSettings();
+    renderAll();
+    renderSymptomGrid([]);
+  </script>
+</body>
+</html>

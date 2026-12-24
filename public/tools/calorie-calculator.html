@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie Calculator - Calculate Daily Calorie Ne.. | ToolsHub</title>
+  <meta name="description" content="Free online calorie calculator. Estimate your daily calorie needs based on age gender weight height and activity level using the Mifflin-St Jeor formula.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/calorie-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calorie Calculator - Calculate Daily Calorie Needs Online","url":"https://kabirmahmud.xyz/tools/calorie-calculator.html","description":"Free online calorie calculator. Estimate your daily calorie needs based on age gender weight height and activity level using the Mifflin-St Jeor formula.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calorie Calculator - Calculate Daily Calorie Needs Online | ToolsHub">
+  <meta property="og:description" content="Free online calorie calculator. Estimate your daily calorie needs based on age gender weight height and activity level using the Mifflin-St Jeor formula.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/calorie-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Calorie%20Calculator%20-%20Calculate%20Daily%20Calorie%20Needs%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calorie Calculator - Calculate Daily Calorie Needs Online | ToolsHub">
+  <meta name="twitter:description" content="Free online calorie calculator. Estimate your daily calorie needs based on age gender weight height and activity level using the Mifflin-St Jeor formula.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Calorie%20Calculator%20-%20Calculate%20Daily%20Calorie%20Needs%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-fire"></i> Calorie Calculator</h1>
+        <p>Free online calorie calculator. Estimate your daily calorie needs based on age gender weight height and activity level using the Mifflin-St Jeor formula.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Age</label><input type="number" id="calAge" value="30" min="1" max="120" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Gender</label>
+      <select id="calGender" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="male">Male</option><option value="female">Female</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Weight (kg)</label><input type="number" id="calWeight" value="70" min="1" step="0.1" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Height (cm)</label><input type="number" id="calHeight" value="175" min="1" step="0.1" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Activity Level</label>
+    <select id="calActivity" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+      <option value="1.2">Sedentary (little to no exercise)</option><option value="1.375">Light (1-3 days/week)</option>
+      <option value="1.55" selected>Moderate (3-5 days/week)</option><option value="1.725">Active (6-7 days/week)</option><option value="1.9">Very Active (intense)</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="calcCalories()"><i class="fas fa-calculator"></i> Calculate</button>
+  </div>
+  <div id="calResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copyCal(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function calcCalories(){
+  var age=parseInt(document.getElementById("calAge").value)||30;
+  var gender=document.getElementById("calGender").value;
+  var w=parseFloat(document.getElementById("calWeight").value)||70;
+  var h=parseFloat(document.getElementById("calHeight").value)||175;
+  var act=parseFloat(document.getElementById("calActivity").value)||1.55;
+  var bmr=gender==="male"?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
+  var tdee=bmr*act;
+  var lines=[
+    "BMR (Basal Metabolic Rate):  "+Math.round(bmr)+" cal/day",
+    "TDEE (Total Daily Energy):    "+Math.round(tdee)+" cal/day",
+    "",
+    "For weight loss:  "+Math.round(tdee-500)+" - "+Math.round(tdee-300)+" cal/day",
+    "For maintenance:  "+Math.round(tdee)+" cal/day",
+    "For weight gain:  "+Math.round(tdee+300)+" - "+Math.round(tdee+500)+" cal/day"
+  ];
+  document.getElementById("calResult").textContent=lines.join("\n");window._calText=lines.join("\n");
+}
+function copyCal(b){if(!window._calText)return;window.copyFeedback(b,window._calText);}
+  </script>
+</body>
+</html>

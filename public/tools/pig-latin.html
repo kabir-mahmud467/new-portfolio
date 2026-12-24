@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pig Latin Converter - Convert English to Pig La.. | ToolsHub</title>
+  <meta name="description" content="Free online Pig Latin converter. Convert English words and sentences to Pig Latin instantly. Fun word game tool for learners and entertainment.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pig-latin.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pig Latin Converter - Convert English to Pig Latin Online","url":"https://kabirmahmud.xyz/tools/pig-latin.html","description":"Free online Pig Latin converter. Convert English words and sentences to Pig Latin instantly. Fun word game tool for learners and entertainment.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pig Latin Converter - Convert English to Pig Latin Online | ToolsHub">
+  <meta property="og:description" content="Free online Pig Latin converter. Convert English words and sentences to Pig Latin instantly. Fun word game tool for learners and entertainment.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pig-latin.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Pig%20Latin%20Converter%20-%20Convert%20English%20to%20Pig%20Latin%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pig Latin Converter - Convert English to Pig Latin Online | ToolsHub">
+  <meta name="twitter:description" content="Free online Pig Latin converter. Convert English words and sentences to Pig Latin instantly. Fun word game tool for learners and entertainment.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Pig%20Latin%20Converter%20-%20Convert%20English%20to%20Pig%20Latin%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-language"></i> Pig Latin Converter</h1>
+        <p>Free online Pig Latin converter. Convert English words and sentences to Pig Latin instantly. Fun word game tool for learners and entertainment.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="pigInput"><i class="fas fa-pen"></i> Enter English Text</label>
+    <textarea id="pigInput" placeholder="Enter text to convert to Pig Latin..." rows="4"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="toPigLatin()"><i class="fas fa-arrow-right"></i> Convert</button>
+    <button class="tool-btn-outline" onclick="clearPig()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="pigOutput"><i class="fas fa-file-lines"></i> Pig Latin</label>
+    <textarea id="pigOutput" rows="4" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyPig(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function toPigLatin(){
+  var text=document.getElementById("pigInput").value;
+  if(!text){document.getElementById("pigOutput").value="";window._pigText="";return;}
+  var words=text.split(/(\s+)/);
+  var result=[];
+  for(var i=0;i<words.length;i++){
+    var w=words[i];
+    if(/^[a-zA-Z]+$/.test(w)){
+      var vowels="aeiouAEIOU";
+      var firstVowel=-1;
+      for(var j=0;j<w.length;j++){if(vowels.indexOf(w[j])>-1){firstVowel=j;break;}}
+      if(firstVowel===0) result.push(w+"way");
+      else if(firstVowel>0) result.push(w.substring(firstVowel)+w.substring(0,firstVowel)+"ay");
+      else result.push(w+"ay");
+    } else result.push(w);
+  }
+  var output=result.join("");
+  document.getElementById("pigOutput").value=output;
+  window._pigText=output;
+}
+function clearPig(){document.getElementById("pigInput").value="";document.getElementById("pigOutput").value="";window._pigText="";}
+function copyPig(btn){if(!window._pigText)return;window.copyFeedback(btn,window._pigText);}
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter - Convert Length Mass Temperature | ToolsHub</title>
+  <meta name="description" content="Free online unit converter. Convert between length, mass, temperature, and more units. Fast and accurate.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/unit-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Unit Converter - Convert Length Mass Temperature Online","url":"https://kabirmahmud.xyz/tools/unit-converter.html","description":"Free online unit converter. Convert between length, mass, temperature, and more units. Fast and accurate.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unit Converter - Convert Length Mass Temperature Online | ToolsHub">
+  <meta property="og:description" content="Free online unit converter. Convert between length, mass, temperature, and more units. Fast and accurate.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/unit-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Unit%20Converter%20-%20Convert%20Length%20Mass%20Temperature%20Online%20%7C%20To">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unit Converter - Convert Length Mass Temperature Online | ToolsHub">
+  <meta name="twitter:description" content="Free online unit converter. Convert between length, mass, temperature, and more units. Fast and accurate.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Unit%20Converter%20-%20Convert%20Length%20Mass%20Temperature%20Online%20%7C%20To">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-weight-scale"></i> Unit Converter</h1>
+        <p>Convert between length, mass, temperature, and other units. Fast and accurate.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="categorySelect"><i class="fas fa-list"></i> Category</label>
+          <select id="categorySelect" onchange="updateUnits()">
+            <option value="length">Length</option>
+            <option value="mass">Mass</option>
+            <option value="temperature">Temperature</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label for="fromUnit"><i class="fas fa-arrow-right-from-bracket"></i> From</label>
+            <select id="fromUnit"></select>
+          </div>
+          <div class="form-group">
+            <label for="toUnit"><i class="fas fa-arrow-right-to-bracket"></i> To</label>
+            <select id="toUnit"></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputValue"><i class="fas fa-keyboard"></i> Value</label>
+          <input type="number" id="inputValue" placeholder="Enter value to convert..." oninput="convert()" step="any">
+        </div>
+
+        <div class="tool-output" id="resultDisplay" style="margin-top:1rem;text-align:center;font-size:1.4rem;font-weight:600;color:var(--text-light);">
+          <span id="resultText">Enter a value to convert</span>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <button class="tool-btn" onclick="copyResult(this)"><i class="fas fa-copy"></i> Copy Result</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    const units = {
+      length: {
+        label: 'Length',
+        base: 'm',
+        units: {
+          mm: { label: 'Millimeter', toBase: 0.001 },
+          cm: { label: 'Centimeter', toBase: 0.01 },
+          m: { label: 'Meter', toBase: 1 },
+          km: { label: 'Kilometer', toBase: 1000 },
+          in: { label: 'Inch', toBase: 0.0254 },
+          ft: { label: 'Foot', toBase: 0.3048 },
+          yd: { label: 'Yard', toBase: 0.9144 },
+          mi: { label: 'Mile', toBase: 1609.344 }
+        }
+      },
+      mass: {
+        label: 'Mass',
+        base: 'g',
+        units: {
+          mg: { label: 'Milligram', toBase: 0.001 },
+          g: { label: 'Gram', toBase: 1 },
+          kg: { label: 'Kilogram', toBase: 1000 },
+          oz: { label: 'Ounce', toBase: 28.3495 },
+          lb: { label: 'Pound', toBase: 453.592 }
+        }
+      },
+      temperature: {
+        label: 'Temperature',
+        base: 'C',
+        units: {
+          C: { label: 'Celsius', toBase: function(v) { return v; } },
+          F: { label: 'Fahrenheit', toBase: function(v) { return (v - 32) * 5 / 9; } },
+          K: { label: 'Kelvin', toBase: function(v) { return v - 273.15; } }
+        },
+        fromBase: {
+          C: function(v) { return v; },
+          F: function(v) { return v * 9 / 5 + 32; },
+          K: function(v) { return v + 273.15; }
+        }
+      }
+    };
+
+    function updateUnits() {
+      const cat = document.getElementById('categorySelect').value;
+      const data = units[cat];
+      const fromSelect = document.getElementById('fromUnit');
+      const toSelect = document.getElementById('toUnit');
+      fromSelect.innerHTML = '';
+      toSelect.innerHTML = '';
+      const keys = Object.keys(data.units);
+      keys.forEach(function(key, i) {
+        const opt1 = document.createElement('option');
+        opt1.value = key;
+        opt1.textContent = data.units[key].label + ' (' + key + ')';
+        fromSelect.appendChild(opt1);
+        const opt2 = document.createElement('option');
+        opt2.value = key;
+        opt2.textContent = data.units[key].label + ' (' + key + ')';
+        toSelect.appendChild(opt2);
+      });
+      if (keys.length > 1) toSelect.value = keys[1];
+      convert();
+    }
+
+    function convert() {
+      const cat = document.getElementById('categorySelect').value;
+      const from = document.getElementById('fromUnit').value;
+      const to = document.getElementById('toUnit').value;
+      const input = parseFloat(document.getElementById('inputValue').value);
+      const resultEl = document.getElementById('resultText');
+
+      if (isNaN(input)) {
+        resultEl.textContent = 'Enter a value to convert';
+        return;
+      }
+
+      const data = units[cat];
+      let baseVal;
+
+      if (cat === 'temperature') {
+        baseVal = data.units[from].toBase(input);
+        const result = data.fromBase[to](baseVal);
+        resultEl.textContent = input + ' ' + from + ' = ' + round(result) + ' ' + to;
+      } else {
+        baseVal = input * data.units[from].toBase;
+        const result = baseVal / data.units[to].toBase;
+        resultEl.textContent = input + ' ' + from + ' = ' + round(result) + ' ' + to;
+      }
+    }
+
+    function round(val) {
+      if (Number.isInteger(val)) return val;
+      return parseFloat(val.toFixed(10));
+    }
+
+    function copyResult(btn) {
+      const text = document.getElementById('resultText').textContent;
+      if (!text || text === 'Enter a value to convert') return;
+      window.copyFeedback(btn, text);
+    }
+
+    updateUnits();
+  </script>
+</body>
+</html>

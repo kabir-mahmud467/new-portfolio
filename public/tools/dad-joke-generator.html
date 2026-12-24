@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dad Joke Generator - Random Funny Dad Jokes | ToolsHub</title>
+  <meta name="description" content="Free online dad joke generator. Get a fresh supply of funny punny and groan-worthy dad jokes. Perfect for icebreakers and laughs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/dad-joke-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dad Joke Generator - Random Funny Dad Jokes Online","url":"https://kabirmahmud.xyz/tools/dad-joke-generator.html","description":"Free online dad joke generator. Get a fresh supply of funny punny and groan-worthy dad jokes. Perfect for icebreakers and laughs.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dad Joke Generator - Random Funny Dad Jokes Online | ToolsHub">
+  <meta property="og:description" content="Free online dad joke generator. Get a fresh supply of funny punny and groan-worthy dad jokes. Perfect for icebreakers and laughs.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/dad-joke-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Dad%20Joke%20Generator%20-%20Random%20Funny%20Dad%20Jokes%20Online%20%7C%20ToolsHu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dad Joke Generator - Random Funny Dad Jokes Online | ToolsHub">
+  <meta name="twitter:description" content="Free online dad joke generator. Get a fresh supply of funny punny and groan-worthy dad jokes. Perfect for icebreakers and laughs.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Dad%20Joke%20Generator%20-%20Random%20Funny%20Dad%20Jokes%20Online%20%7C%20ToolsHu">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-face-grin-wink"></i> Dad Joke Generator</h1>
+        <p>Free online dad joke generator. Get a fresh supply of funny punny and groan-worthy dad jokes. Perfect for icebreakers and laughs.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 1rem;">
+    <div id="jokeSetup" class="tool-output" style="font-size:1.2rem;line-height:1.6;min-height:80px;display:flex;align-items:center;justify-content:center;">Click for a dad joke!</div>
+    <div id="jokePunchline" style="font-size:1.3rem;font-weight:600;color:var(--primary);margin:1.5rem 0;min-height:40px;display:none;align-items:center;justify-content:center;"></div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <button class="tool-btn" onclick="newJoke()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-face-grin-wink"></i> New Joke</button>
+      <button class="tool-btn-outline" onclick="revealPunchline()"><i class="fas fa-eye"></i> Reveal Punchline</button>
+      <button class="tool-btn-outline" onclick="copyJoke(this)"><i class="fas fa-copy"></i> Copy Joke</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var jokes=[["Why do not eggs tell jokes?","They would crack each other up."],["I am reading a book on anti-gravity.","It is impossible to put down."],["What do you call fake spaghetti?","An impasta."],["Why do not scientists trust atoms?","Because they make up everything."],["What did the grape do when it got stepped on?","Nothing but it let out a little wine."],["How does a penguin build its house?","Igloos it together."],["Why did the scarecrow win an award?","Because he was outstanding in his field."],["What do you call a fish with no eyes?","A fsh."],["I used to play piano by ear","but now I use my hands."],["Why do not skeletons fight each other?","They do not have the guts."],["What did the ocean say to the beach?","Nothing it just waved."],["Why did the bicycle fall over?","Because it was two tired."],["What do you get when you cross a snowman and a vampire?","Frostbite."],["How do you make holy water?","You boil the hell out of it."],["What do you call a factory that sells passable products?","A satisfactory."],["Why did the math book look so sad?","Because it had too many problems."],["What do you call bears with no ears?","B."],["Why did the golfer bring two pairs of pants?","In case he got a hole in one."],["I told my wife she was drawing her eyebrows too high.","She looked surprised."],["Why do not crabs give to charity?","Because they are shellfish."]];
+var _currentJoke="", _currentPunch="", _revealed=false;
+function newJoke(){
+  var j=jokes[Math.floor(Math.random()*jokes.length)];
+  _currentJoke=j[0];_currentPunch=j[1];_revealed=false;
+  document.getElementById("jokeSetup").textContent=_currentJoke;
+  document.getElementById("jokePunchline").style.display="none";document.getElementById("jokePunchline").textContent="";
+}
+function revealPunchline(){
+  if(!_currentPunch)return;
+  document.getElementById("jokePunchline").textContent=_currentPunch;
+  document.getElementById("jokePunchline").style.display="flex";
+  _revealed=true;
+}
+function copyJoke(b){
+  if(!_currentJoke)return;
+  var t=_currentJoke+"\n"+(_revealed?_currentPunch:"(punchline hidden)");
+  window.copyFeedback(b,t);
+}
+  </script>
+</body>
+</html>

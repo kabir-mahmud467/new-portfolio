@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online percentage calculator. Calculate percentages, percentage change, and more with ease.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/percentage-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator - ToolsHub","url":"https://kabirmahmud.xyz/tools/percentage-calculator.html","description":"Free online percentage calculator. Calculate percentages, percentage change, and more with ease.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percentage Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online percentage calculator. Calculate percentages, percentage change, and more with ease.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/percentage-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Percentage%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Percentage Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online percentage calculator. Calculate percentages, percentage change, and more with ease.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Percentage%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-percent"></i> Percentage Calculator</h1>
+        <p>Calculate percentages easily - find what percent of X is Y, percentage change, and more.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;">
+          <button class="tool-btn" data-mode="whatis" onclick="setMode('whatis')">What is X% of Y?</button>
+          <button class="tool-btn-outline tool-btn" data-mode="iswhat" onclick="setMode('iswhat')">X is what % of Y?</button>
+          <button class="tool-btn-outline tool-btn" data-mode="change" onclick="setMode('change')">% Change</button>
+        </div>
+        <div id="modeWhatis" class="mode-section">
+          <div class="form-row">
+            <div class="form-group">
+              <label>X (Percentage)</label>
+              <input type="number" id="wiPercent" class="glass-input" value="20" placeholder="e.g. 20">
+            </div>
+            <div class="form-group">
+              <label>Y (Number)</label>
+              <input type="number" id="wiNumber" class="glass-input" value="200" placeholder="e.g. 200">
+            </div>
+          </div>
+          <button class="tool-btn" onclick="calcWhatIs()"><i class="fas fa-calculator"></i> Calculate</button>
+        </div>
+        <div id="modeIswhat" class="mode-section" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>X</label>
+              <input type="number" id="iwX" class="glass-input" value="50" placeholder="e.g. 50">
+            </div>
+            <div class="form-group">
+              <label>Y</label>
+              <input type="number" id="iwY" class="glass-input" value="200" placeholder="e.g. 200">
+            </div>
+          </div>
+          <button class="tool-btn" onclick="calcIsWhat()"><i class="fas fa-calculator"></i> Calculate</button>
+        </div>
+        <div id="modeChange" class="mode-section" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Old Value</label>
+              <input type="number" id="chOld" class="glass-input" value="100" placeholder="e.g. 100">
+            </div>
+            <div class="form-group">
+              <label>New Value</label>
+              <input type="number" id="chNew" class="glass-input" value="150" placeholder="e.g. 150">
+            </div>
+          </div>
+          <button class="tool-btn" onclick="calcChange()"><i class="fas fa-calculator"></i> Calculate</button>
+        </div>
+        <div class="tool-output" id="pctResult" style="margin-top:1.5rem;text-align:center;">
+          <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="pctResultValue">20% of 200 = 40</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    let currentMode = 'whatis';
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('[data-mode]').forEach(b => {
+        b.className = 'tool-btn' + (b.dataset.mode === mode ? '' : '-outline');
+      });
+      document.querySelectorAll('.mode-section').forEach(s => s.style.display = 'none');
+      document.getElementById('mode' + mode.charAt(0).toUpperCase() + mode.slice(1)).style.display = 'block';
+      document.getElementById('pctResult').style.display = 'none';
+    }
+    function showResult(text) {
+      document.getElementById('pctResult').style.display = 'block';
+      document.getElementById('pctResultValue').textContent = text;
+    }
+    function calcWhatIs() {
+      const pct = parseFloat(document.getElementById('wiPercent').value);
+      const num = parseFloat(document.getElementById('wiNumber').value);
+      if (isNaN(pct) || isNaN(num)) return;
+      const result = (pct / 100) * num;
+      showResult(`${pct}% of ${num} = ${result.toFixed(2)}`);
+    }
+    function calcIsWhat() {
+      const x = parseFloat(document.getElementById('iwX').value);
+      const y = parseFloat(document.getElementById('iwY').value);
+      if (isNaN(x) || isNaN(y) || y === 0) return;
+      const result = (x / y) * 100;
+      showResult(`${x} is ${result.toFixed(2)}% of ${y}`);
+    }
+    function calcChange() {
+      const oldVal = parseFloat(document.getElementById('chOld').value);
+      const newVal = parseFloat(document.getElementById('chNew').value);
+      if (isNaN(oldVal) || isNaN(newVal) || oldVal === 0) return;
+      const change = ((newVal - oldVal) / oldVal) * 100;
+      const direction = change >= 0 ? 'increase' : 'decrease';
+      showResult(`${Math.abs(change).toFixed(2)}% ${direction} from ${oldVal} to ${newVal}`);
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      calcWhatIs();
+    });
+  </script>
+</body>
+</html>

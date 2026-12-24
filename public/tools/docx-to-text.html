@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOCX to Text - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online DOCX to text extractor. Extract text from Word documents. Client-side only.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/docx-to-text.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .btn-group { display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem; }
+    .tab-btns { display:flex;gap:0.5rem;margin-bottom:0.8rem; }
+    .tab-btn { padding:0.4rem 1rem;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer;font-size:0.85rem; }
+    .tab-btn.active { background:var(--primary);border-color:var(--primary);color:var(--text-light); }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DOCX to Text - ToolsHub","url":"https://kabirmahmud.xyz/tools/docx-to-text.html","description":"Free online DOCX to text extractor. Extract text from Word documents. Client-side only.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DOCX to Text - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online DOCX to text extractor. Extract text from Word documents. Client-side only.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/docx-to-text.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=DOCX%20to%20Text%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DOCX to Text - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online DOCX to text extractor. Extract text from Word documents. Client-side only.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=DOCX%20to%20Text%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-word"></i> DOCX to Text</h1>
+        <p>Extract text content from DOCX files. Client-side only, no uploads.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="docxInput"><i class="fas fa-upload"></i> Select DOCX File</label>
+          <input type="file" id="docxInput" accept=".docx">
+        </div>
+        <button id="extractBtn" class="btn-primary" disabled><i class="fas fa-file-export"></i> Extract Text</button>
+        <div class="tab-btns" style="margin-top:1rem;">
+          <button class="tab-btn active" data-tab="text">Plain Text</button>
+          <button class="tab-btn" data-tab="html">HTML</button>
+        </div>
+        <div class="form-group">
+          <label for="outputText"><i class="fas fa-align-left"></i> Output</label>
+          <textarea id="outputText" readonly placeholder="Extracted text will appear here..." style="min-height:250px;"></textarea>
+          <div id="outputHtml" style="display:none;min-height:250px;padding:1rem;background:rgba(0,0,0,0.3);border-radius:var(--radius-sm);border:1px solid var(--glass-border);overflow:auto;color:var(--text-light);line-height:1.7;"></div>
+        </div>
+        <div class="btn-group">
+          <button id="copyBtn" class="btn-secondary" disabled><i class="fas fa-copy"></i> Copy</button>
+          <button id="downloadBtn" class="btn-secondary" disabled><i class="fas fa-download"></i> Download .txt</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script>
+    let extractedText = '';
+    let extractedHtml = '';
+    let currentTab = 'text';
+    const input = document.getElementById('docxInput');
+    const extractBtn = document.getElementById('extractBtn');
+    const outputText = document.getElementById('outputText');
+    const outputHtml = document.getElementById('outputHtml');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    input.addEventListener('change', function(e) {
+      extractBtn.disabled = !e.target.files[0];
+      outputText.value = '';
+      outputHtml.innerHTML = '';
+      extractedText = '';
+      extractedHtml = '';
+      copyBtn.disabled = true;
+      downloadBtn.disabled = true;
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentTab = this.dataset.tab;
+        if (currentTab === 'text') {
+          outputText.style.display = 'block';
+          outputHtml.style.display = 'none';
+        } else {
+          outputText.style.display = 'none';
+          outputHtml.style.display = 'block';
+        }
+      });
+    });
+
+    extractBtn.addEventListener('click', async function() {
+      const file = input.files[0];
+      if (!file) return;
+      extractBtn.disabled = true;
+      extractBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Extracting...';
+
+      try {
+        const buf = await file.arrayBuffer();
+        const result = await mammoth.extractRawText({ arrayBuffer: buf });
+        extractedText = result.value;
+
+        const htmlResult = await mammoth.convertToHtml({ arrayBuffer: buf });
+        extractedHtml = htmlResult.value;
+
+        outputText.value = extractedText;
+        outputHtml.innerHTML = extractedHtml;
+        copyBtn.disabled = false;
+        downloadBtn.disabled = false;
+      } catch (err) {
+        alert('Error extracting text: ' + err.message);
+      }
+
+      extractBtn.disabled = false;
+      extractBtn.innerHTML = '<i class="fas fa-file-export"></i> Extract Text';
+    });
+
+    copyBtn.addEventListener('click', function() {
+      const text = currentTab === 'text' ? extractedText : extractedHtml;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+        setTimeout(() => copyBtn.innerHTML = orig, 2000);
+      }).catch(() => {
+        if (currentTab === 'text') {
+          outputText.select();
+          document.execCommand('copy');
+        }
+      });
+    });
+
+    downloadBtn.addEventListener('click', function() {
+      const text = currentTab === 'text' ? extractedText : extractedHtml;
+      if (!text) return;
+      const ext = currentTab === 'text' ? '.txt' : '.html';
+      const blob = new Blob([text], { type: currentTab === 'text' ? 'text/plain' : 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'extracted' + ext;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

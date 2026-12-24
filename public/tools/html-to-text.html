@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML to Text Converter - Strip HTML Tags Online | ToolsHub</title>
+  <meta name="description" content="Free online HTML to text converter. Strip all HTML tags and extract plain text. Compare character counts. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/html-to-text.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HTML to Text Converter - Strip HTML Tags Online","url":"https://kabirmahmud.xyz/tools/html-to-text.html","description":"Free online HTML to text converter. Strip all HTML tags and extract plain text. Compare character counts. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HTML to Text Converter - Strip HTML Tags Online | ToolsHub">
+  <meta property="og:description" content="Free online HTML to text converter. Strip all HTML tags and extract plain text. Compare character counts. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/html-to-text.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20to%20Text%20Converter%20-%20Strip%20HTML%20Tags%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML to Text Converter - Strip HTML Tags Online | ToolsHub">
+  <meta name="twitter:description" content="Free online HTML to text converter. Strip all HTML tags and extract plain text. Compare character counts. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20to%20Text%20Converter%20-%20Strip%20HTML%20Tags%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-alt"></i> HTML to Text Converter</h1>
+        <p>Strip all HTML tags and extract clean plain text. Compare character counts.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="htmlInput"><i class="fas fa-code"></i> Enter HTML</label>
+          <textarea id="htmlInput" placeholder="Paste HTML content here..." style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="convertToText()" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Convert to Text</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div id="charCompare" style="display:none;margin-top:1rem;">
+          <div class="tool-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));">
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="htmlChars">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">HTML Characters</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="textChars">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Text Characters</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="savingsPct">0%</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Size Reduction</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="textOutput"><i class="fas fa-output"></i> Plain Text</label>
+          <textarea id="textOutput" readonly style="min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function convertToText() {
+      const html = document.getElementById('htmlInput').value;
+      let text = html
+        .replace(/<head[^>]*>[\s\S]*?<\/head>/gi, '')
+        .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/\n\s*\n\s*\n/g, '\n\n')
+        .replace(/^\s+|\s+$/gm, '')
+        .trim();
+      document.getElementById('textOutput').value = text;
+      const htmlChars = html.length;
+      const textChars = text.length;
+      const saving = htmlChars ? (((htmlChars - textChars) / htmlChars) * 100).toFixed(1) : 0;
+      document.getElementById('htmlChars').textContent = htmlChars.toLocaleString();
+      document.getElementById('textChars').textContent = textChars.toLocaleString();
+      document.getElementById('savingsPct').textContent = saving + '%';
+      document.getElementById('charCompare').style.display = 'block';
+    }
+
+    function clearAll() {
+      document.getElementById('htmlInput').value = '';
+      document.getElementById('textOutput').value = '';
+      document.getElementById('charCompare').style.display = 'none';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('textOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

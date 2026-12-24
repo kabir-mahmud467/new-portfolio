@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Preview - Preview and Compare Google Fonts | ToolsHub</title>
+  <meta name="description" content="Free online font preview tool. Preview and compare Google Fonts with custom text size weight and style. Find the perfect font for your project.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/font-preview.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Font Preview - Preview and Compare Google Fonts Online","url":"https://kabirmahmud.xyz/tools/font-preview.html","description":"Free online font preview tool. Preview and compare Google Fonts with custom text size weight and style. Find the perfect font for your project.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Font Preview - Preview and Compare Google Fonts Online | ToolsHub">
+  <meta property="og:description" content="Free online font preview tool. Preview and compare Google Fonts with custom text size weight and style. Find the perfect font for your project.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/font-preview.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Font%20Preview%20-%20Preview%20and%20Compare%20Google%20Fonts%20Online%20%7C%20Too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Font Preview - Preview and Compare Google Fonts Online | ToolsHub">
+  <meta name="twitter:description" content="Free online font preview tool. Preview and compare Google Fonts with custom text size weight and style. Find the perfect font for your project.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Font%20Preview%20-%20Preview%20and%20Compare%20Google%20Fonts%20Online%20%7C%20Too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-text-height"></i> Font Preview</h1>
+        <p>Free online font preview tool. Preview and compare Google Fonts with custom text size weight and style. Find the perfect font for your project.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label><i class="fas fa-pen"></i> Preview Text</label>
+    <input type="text" id="fpText" value="The quick brown fox jumps over the lazy dog" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;"><label>Font Family</label>
+      <select id="fpFont" onchange="updateFontPreview()" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option>
+        <option value="Times New Roman">Times New Roman</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option>
+        <option value="Impact">Impact</option><option value="Comic Sans MS">Comic Sans MS</option><option value="monospace">Monospace</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin:0;"><label>Size</label><input type="number" id="fpSize" value="32" min="8" max="200" oninput="updateFontPreview()" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" /></div>
+    <div class="form-group" style="margin:0;"><label>Weight</label>
+      <select id="fpWeight" onchange="updateFontPreview()" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="300">Light (300)</option><option value="400" selected>Regular (400)</option>
+        <option value="600">Semi-Bold (600)</option><option value="700">Bold (700)</option><option value="900">Black (900)</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="fpItalic" onchange="updateFontPreview()" /> Italic</label>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="fpUnderline" onchange="updateFontPreview()" /> Underline</label>
+  </div>
+  <div id="fpPreview" style="padding:2rem;border:1px solid rgba(255,255,255,0.1);border-radius:12px;margin-bottom:1rem;min-height:100px;display:flex;align-items:center;word-break:break-word;"></div>
+  <div class="form-group"><label>CSS Font Declaration</label><textarea id="fpCode" readonly style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;" rows="2"></textarea></div>
+  <button class="tool-btn" onclick="copyFPCSS(this)"><i class="fas fa-copy"></i> Copy CSS</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function updateFontPreview(){
+  var family=document.getElementById("fpFont").value;
+  var size=document.getElementById("fpSize").value||32;
+  var weight=document.getElementById("fpWeight").value;
+  var italic=document.getElementById("fpItalic").checked?"italic":"normal";
+  var underline=document.getElementById("fpUnderline").checked?"underline":"none";
+  var text=document.getElementById("fpText").value||"Preview";
+  var el=document.getElementById("fpPreview");
+  el.style.fontFamily=family;
+  el.style.fontSize=size+"px";
+  el.style.fontWeight=weight;
+  el.style.fontStyle=italic;
+  el.style.textDecoration=underline;
+  el.textContent=text;
+  document.getElementById("fpCode").value="font-family: '"+family+"'; font-size: "+size+"px; font-weight: "+weight+";";
+  window._fpCSS="font-family: '"+family+"'; font-size: "+size+"px; font-weight: "+weight+";";
+}
+function copyFPCSS(b){if(!window._fpCSS)return;window.copyFeedback(b,window._fpCSS);}
+updateFontPreview();
+  </script>
+</body>
+</html>

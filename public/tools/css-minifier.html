@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Minifier - Minify CSS Online | ToolsHub</title>
+  <meta name="description" content="Free online CSS minifier. Compress and minify your CSS code to reduce file size and improve load times.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/css-minifier.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Minifier - Minify CSS Online","url":"https://kabirmahmud.xyz/tools/css-minifier.html","description":"Free online CSS minifier. Compress and minify your CSS code to reduce file size and improve load times.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS Minifier - Minify CSS Online | ToolsHub">
+  <meta property="og:description" content="Free online CSS minifier. Compress and minify your CSS code to reduce file size and improve load times.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/css-minifier.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Minifier%20-%20Minify%20CSS%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Minifier - Minify CSS Online | ToolsHub">
+  <meta name="twitter:description" content="Free online CSS minifier. Compress and minify your CSS code to reduce file size and improve load times.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Minifier%20-%20Minify%20CSS%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fab fa-css3-alt"></i> CSS Minifier</h1>
+        <p>Compress your CSS code to reduce file size and improve website performance.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="cssInput"><i class="fas fa-pen"></i> Enter CSS</label>
+          <textarea id="cssInput" placeholder="Paste your CSS code here..." rows="6"></textarea>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <button class="tool-btn" onclick="minifyCSS()"><i class="fas fa-compress"></i> Minify</button>
+          <button class="tool-btn-outline" onclick="copyCSSOutput(this)"><i class="fas fa-copy"></i> Copy</button>
+          <button class="tool-btn-outline" onclick="clearCSS()"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <div class="form-group">
+          <label for="cssOutput"><i class="fas fa-file-lines"></i> Minified Output</label>
+          <textarea id="cssOutput" placeholder="Minified CSS will appear here..." rows="6" readonly></textarea>
+        </div>
+        <div style="color:var(--text-muted);font-size:0.85rem;" id="cssStats"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function minifyCSS() {
+      const input = document.getElementById('cssInput').value;
+      if (!input) return;
+      let min = input
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\s*([{}:;,])\s*/g, '$1')
+        .replace(/;\}/g, '}')
+        .replace(/\/\//g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      document.getElementById('cssOutput').value = min;
+      const saved = input.length - min.length;
+      const pct = input.length ? ((saved / input.length) * 100).toFixed(1) : 0;
+      document.getElementById('cssStats').textContent = 'Original: ' + input.length + ' chars | Minified: ' + min.length + ' chars | Saved: ' + saved + ' (' + pct + '%)';
+    }
+    function copyCSSOutput(btn) {
+      const o = document.getElementById('cssOutput');
+      if (!o.value) return;
+      window.copyFeedback(btn, o.value);
+    }
+    function clearCSS() {
+      document.getElementById('cssInput').value = '';
+      document.getElementById('cssOutput').value = '';
+      document.getElementById('cssStats').textContent = '';
+    }
+  </script>
+</body>
+</html>

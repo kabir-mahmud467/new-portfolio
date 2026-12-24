@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter - Convert Between World Curr.. | ToolsHub</title>
+  <meta name="description" content="Free online currency converter. Convert between major world currencies using static reference rates. Check exchange rates for USD EUR GBP JPY and more.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/currency-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter - Convert Between World Currencies Online","url":"https://kabirmahmud.xyz/tools/currency-converter.html","description":"Free online currency converter. Convert between major world currencies using static reference rates. Check exchange rates for USD EUR GBP JPY and more.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Currency Converter - Convert Between World Currencies Online | ToolsHub">
+  <meta property="og:description" content="Free online currency converter. Convert between major world currencies using static reference rates. Check exchange rates for USD EUR GBP JPY and more.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/currency-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Currency%20Converter%20-%20Convert%20Between%20World%20Currencies%20Online">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Currency Converter - Convert Between World Currencies Online | ToolsHub">
+  <meta name="twitter:description" content="Free online currency converter. Convert between major world currencies using static reference rates. Check exchange rates for USD EUR GBP JPY and more.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Currency%20Converter%20-%20Convert%20Between%20World%20Currencies%20Online">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-dollar-sign"></i> Currency Converter</h1>
+        <p>Free online currency converter. Convert between major world currencies using static reference rates. Check exchange rates for USD EUR GBP JPY and more.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Amount</label><input type="number" id="fxAmount" value="100" min="0" step="0.01" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>From</label>
+      <select id="fxFrom" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="JPY">JPY</option>
+        <option value="CAD">CAD</option><option value="AUD">AUD</option><option value="CHF">CHF</option><option value="CNY">CNY</option>
+        <option value="INR" selected>INR</option><option value="MXN">MXN</option><option value="BRL">BRL</option><option value="KRW">KRW</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>To</label>
+      <select id="fxTo" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="USD" selected>USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="JPY">JPY</option>
+        <option value="CAD">CAD</option><option value="AUD">AUD</option><option value="CHF">CHF</option><option value="CNY">CNY</option>
+        <option value="INR">INR</option><option value="MXN">MXN</option><option value="BRL">BRL</option><option value="KRW">KRW</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="convertFX()"><i class="fas fa-exchange-alt"></i> Convert</button>
+  </div>
+  <div id="fxResult" class="tool-output" style="font-size:1.1rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copyFX(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var fxRates={USD:1,EUR:0.92,GBP:0.79,JPY:149.50,CAD:1.36,AUD:1.53,CHF:0.88,CNY:7.24,INR:83.10,MXN:17.15,BRL:5.00,KRW:1320.00};
+function convertFX(){
+  var amt=parseFloat(document.getElementById("fxAmount").value)||0;
+  var from=document.getElementById("fxFrom").value;
+  var to=document.getElementById("fxTo").value;
+  if(amt<=0){document.getElementById("fxResult").textContent="Enter a valid amount.";window._fxText="";return;}
+  var usd=fxRates[from]?amt/fxRates[from]:0;
+  var result=fxRates[to]?usd*fxRates[to]:0;
+  var lines=["Amount:        "+amt.toFixed(2)+" "+from,"Converted:     "+result.toFixed(2)+" "+to,"Rate:          1 "+from+" = "+(fxRates[to]/fxRates[from]).toFixed(6)+" "+to];
+  document.getElementById("fxResult").textContent=lines.join("\n");window._fxText=lines.join("\n");
+}
+function copyFX(b){if(!window._fxText)return;window.copyFeedback(b,window._fxText);}
+  </script>
+</body>
+</html>

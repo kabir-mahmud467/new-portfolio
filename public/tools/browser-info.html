@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Info - Detect Browser & Device Details | ToolsHub</title>
+  <meta name="description" content="Free online browser detection tool. Get detailed information about your browser, operating system, screen resolution, user agent, and device capabilities instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/browser-info.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Browser Info - Detect Browser & Device Details","url":"https://kabirmahmud.xyz/tools/browser-info.html","description":"Free online browser detection tool. Get detailed information about your browser, operating system, screen resolution, user agent, and device capabilities instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Browser Info - Detect Browser &amp; Device Details | ToolsHub">
+  <meta property="og:description" content="Free online browser detection tool. Get detailed information about your browser, operating system, screen resolution, user agent, and device capabilities instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/browser-info.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Browser%20Info%20-%20Detect%20Browser%20%26%20Device%20Details%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Browser Info - Detect Browser &amp; Device Details | ToolsHub">
+  <meta name="twitter:description" content="Free online browser detection tool. Get detailed information about your browser, operating system, screen resolution, user agent, and device capabilities instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Browser%20Info%20-%20Detect%20Browser%20%26%20Device%20Details%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-globe"></i> Browser Info</h1>
+        <p>Free online browser detection tool. Get detailed information about your browser, operating system, screen resolution, user agent, and device capabilities instantly.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="tool-page-header" style="margin-bottom:1.5rem;">
+    <p style="color:var(--text-muted);">Click the button below to detect your browser and device information.</p>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="detectBrowser()"><i class="fas fa-sync"></i> Detect My Browser</button>
+    <button class="tool-btn-outline" onclick="copyAll(this)" id="copyBrowserBtn"><i class="fas fa-copy"></i> Copy All</button>
+  </div>
+  <div id="browserInfo" class="tool-output" style="white-space:pre-wrap;font-family:monospace;font-size:0.85rem;line-height:1.7;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+function detectBrowser() {
+  const info = [];
+  const ua = navigator.userAgent;
+  info.push("══════════════════ BROWSER ══════════════════");
+  const browsers = [
+    {name:"Chrome",match:/Chrome\/([\d.]+)/,exclude:/Edg|OPR|Brave/i},
+    {name:"Firefox",match:/Firefox\/([\d.]+)/},
+    {name:"Safari",match:/Version\/([\d.]+).*Safari/,exclude:/Chrome|Edg|OPR/i},
+    {name:"Edge",match:/Edg\/([\d.]+)/},
+    {name:"Opera",match:/OPR|Opera\/([\d.]+)/},
+    {name:"Brave",match:/Brave/i},
+    {name:"Samsung Internet",match:/SamsungBrowser\/([\d.]+)/}
+  ];
+  let detected = "Unknown";
+  for (const b of browsers) {
+    if (b.exclude && b.exclude.test(ua)) continue;
+    const m = ua.match(b.match);
+    if (m) { detected = b.name + (m[1] ? " " + m[1] : ""); break; }
+  }
+  info.push("  Browser:         " + detected);
+  info.push("  User Agent:      " + ua);
+  info.push("  Language:        " + navigator.language);
+  info.push("");
+  info.push("══════════════════ DEVICE ══════════════════");
+  info.push("  Platform:        " + navigator.platform);
+  info.push("  Screen Size:     " + screen.width + "x" + screen.height);
+  info.push("  Viewport:        " + window.innerWidth + "x" + window.innerHeight);
+  info.push("  Color Depth:     " + screen.colorDepth + "-bit");
+  info.push("  Pixel Ratio:     " + window.devicePixelRatio);
+  info.push("  Touch Support:   " + ("ontouchstart" in window ? "Yes" : "No"));
+  info.push("");
+  info.push("══════════════════ SYSTEM ══════════════════");
+  info.push("  OS:              " + (navigator.userAgentData?.platform || navigator.platform));
+  info.push("  CPU Cores:       " + (navigator.hardwareConcurrency || "Unknown"));
+  info.push("  Memory:          " + (navigator.deviceMemory ? navigator.deviceMemory + " GB" : "Unknown"));
+  info.push("  Cookies Enabled: " + (navigator.cookieEnabled ? "Yes" : "No"));
+  info.push("  Do Not Track:    " + (navigator.doNotTrack || "Not set"));
+  info.push("  Online:          " + (navigator.onLine ? "Yes" : "No"));
+  info.push("");
+  info.push("══════════════════ CONNECTION ══════════════");
+  const conn = navigator.connection;
+  if (conn) {
+    info.push("  Type:            " + (conn.effectiveType || "Unknown"));
+    info.push("  Downlink:        " + (conn.downlink ? conn.downlink + " Mbps" : "Unknown"));
+    info.push("  RTT:             " + (conn.rtt ? conn.rtt + " ms" : "Unknown"));
+  } else { info.push("  (Connection API not supported)"); }
+  info.push("");
+  info.push("══════════════════ STORAGE ═════════════════");
+  ["localStorage","sessionStorage","indexedDB"].forEach(function(s) {
+    try { var x = window[s]; info.push("  " + s + ":       Supported"); } catch(e) { info.push("  " + s + ":       Not available"); }
+  });
+  document.getElementById("browserInfo").textContent = info.join("\n");
+  window._browserInfoText = info.join("\n");
+}
+function copyAll(btn) {
+  var text = window._browserInfoText;
+  if (!text) { detectBrowser(); text = window._browserInfoText; }
+  window.copyFeedback(btn, text);
+}
+  </script>
+</body>
+</html>

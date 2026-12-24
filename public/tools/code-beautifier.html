@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Beautifier - Format HTML/CSS/JS Online | ToolsHub</title>
+  <meta name="description" content="Free online code beautifier. Format and indent HTML, CSS, and JavaScript code with one click. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/code-beautifier.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Code Beautifier - Format HTML/CSS/JS Online","url":"https://kabirmahmud.xyz/tools/code-beautifier.html","description":"Free online code beautifier. Format and indent HTML, CSS, and JavaScript code with one click. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Code Beautifier - Format HTML/CSS/JS Online | ToolsHub">
+  <meta property="og:description" content="Free online code beautifier. Format and indent HTML, CSS, and JavaScript code with one click. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/code-beautifier.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Code%20Beautifier%20-%20Format%20HTML%2FCSS%2FJS%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Code Beautifier - Format HTML/CSS/JS Online | ToolsHub">
+  <meta name="twitter:description" content="Free online code beautifier. Format and indent HTML, CSS, and JavaScript code with one click. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Code%20Beautifier%20-%20Format%20HTML%2FCSS%2FJS%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-code"></i> Code Beautifier</h1>
+        <p>Format and indent HTML, CSS, and JavaScript code with proper indentation.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="langSelect"><i class="fas fa-tag"></i> Language</label>
+          <select id="langSelect" style="width:100%;padding:0.75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:var(--text-light);">
+            <option value="auto">Auto Detect</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="js">JavaScript</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="codeInput"><i class="fas fa-pen"></i> Enter code</label>
+          <textarea id="codeInput" placeholder="Paste your HTML, CSS, or JavaScript code here..." style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="beautify()" class="btn btn-primary"><i class="fas fa-wand-magic-sparkles"></i> Beautify</button>
+          <button onclick="clearCode()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="codeOutput"><i class="fas fa-output"></i> Output</label>
+          <textarea id="codeOutput" readonly style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function detectLang(code) {
+      if (/^</.test(code.trim())) return 'html';
+      if (/{[^}]*}/.test(code) && /[a-z-]+\s*:/.test(code)) return 'css';
+      if (/function\s*\(|=>|var |let |const |console\.|document\./.test(code)) return 'js';
+      return 'html';
+    }
+
+    function beautifyHTML(code) {
+      let indent = 0;
+      let output = '';
+      const lines = code.replace(/>\s*</g, '>\n<').split('\n');
+      for (let line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        if (/^<\//.test(trimmed)) indent--;
+        output += '  '.repeat(Math.max(0, indent)) + trimmed + '\n';
+        if (/^<[^\/>]*[^\/]>$/.test(trimmed) && !/^(<br|<hr|<img|<input|<link|<meta)/.test(trimmed)) indent++;
+      }
+      return output.trim();
+    }
+
+    function beautifyCSS(code) {
+      let indent = 0;
+      return code.replace(/([{}])/g, '$1\n').split('\n').map(line => {
+        const t = line.trim();
+        if (!t) return '';
+        if (t === '}') indent = Math.max(0, indent - 1);
+        const out = '  '.repeat(indent) + t;
+        if (t === '{') indent++;
+        return out;
+      }).filter(l => l).join('\n');
+    }
+
+    function beautifyJS(code) {
+      let indent = 0;
+      return code.replace(/([{};])/g, '$1\n').split('\n').map(line => {
+        const t = line.trim();
+        if (!t) return '';
+        if (/^}/.test(t)) indent = Math.max(0, indent - 1);
+        const out = '  '.repeat(indent) + t;
+        if (/{$/.test(t)) indent++;
+        return out;
+      }).filter(l => l).join('\n');
+    }
+
+    function beautify() {
+      const code = document.getElementById('codeInput').value;
+      let lang = document.getElementById('langSelect').value;
+      if (lang === 'auto') lang = detectLang(code);
+      let result;
+      if (lang === 'html') result = beautifyHTML(code);
+      else if (lang === 'css') result = beautifyCSS(code);
+      else result = beautifyJS(code);
+      document.getElementById('codeOutput').value = result;
+    }
+
+    function clearCode() {
+      document.getElementById('codeInput').value = '';
+      document.getElementById('codeOutput').value = '';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('codeOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

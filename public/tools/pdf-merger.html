@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Merger - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online PDF merger. Combine multiple PDF files into one document. Client-side only, no upload needed.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-merger.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .file-list { margin-top:1rem; }
+    .file-item { display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.8rem;background:rgba(255,255,255,0.05);border-radius:var(--radius-sm);margin-bottom:0.4rem;border:1px solid var(--glass-border); }
+    .file-item span { font-size:0.9rem;color:var(--text-light); }
+    .file-item .page-count { font-size:0.8rem;color:var(--text-muted);margin-left:0.5rem; }
+    .file-item .remove-btn { background:none;border:none;color:#ff6b6b;cursor:pointer;font-size:1.1rem;padding:0.2rem; }
+    .file-item .remove-btn:hover { color:#ff4757; }
+    .merge-progress { margin-top:1rem;text-align:center; }
+    .merge-progress .spinner { display:inline-block;width:2rem;height:2rem;border:3px solid var(--glass-border);border-top:3px solid var(--primary);border-radius:50%;animation:spin 0.8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Merger - ToolsHub","url":"https://kabirmahmud.xyz/tools/pdf-merger.html","description":"Free online PDF merger. Combine multiple PDF files into one document. Client-side only, no upload needed.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Merger - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online PDF merger. Combine multiple PDF files into one document. Client-side only, no upload needed.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-merger.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Merger%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Merger - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online PDF merger. Combine multiple PDF files into one document. Client-side only, no upload needed.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Merger%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-pdf"></i> PDF Merger</h1>
+        <p>Merge multiple PDF files into a single PDF document.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="pdfInput"><i class="fas fa-upload"></i> Select PDF Files</label>
+          <input type="file" id="pdfInput" accept=".pdf" multiple>
+        </div>
+        <div class="file-list" id="fileList"></div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button id="mergeBtn" class="btn-primary" disabled><i class="fas fa-object-group"></i> Merge PDFs</button>
+          <button id="clearBtn" class="btn-secondary"><i class="fas fa-trash"></i> Clear All</button>
+        </div>
+        <div id="mergeProgress" class="merge-progress" style="display:none;">
+          <div class="spinner"></div>
+          <p style="margin-top:0.5rem;color:var(--text-muted);">Merging PDFs...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script>
+    const files = [];
+    const input = document.getElementById('pdfInput');
+    const list = document.getElementById('fileList');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const progress = document.getElementById('mergeProgress');
+
+    input.addEventListener('change', function(e) {
+      for (const f of e.target.files) {
+        if (!files.some(ex => ex.name === f.name && ex.size === f.size)) {
+          files.push(f);
+        }
+      }
+      renderList();
+      input.value = '';
+    });
+
+    function renderList() {
+      if (files.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">No files selected. Choose PDF files above.</p>';
+        mergeBtn.disabled = true;
+        return;
+      }
+      let html = '';
+      let totalPages = 0;
+      files.forEach((f, i) => {
+        const pages = f._pages || '?';
+        html += '<div class="file-item">' +
+          '<span><i class="fas fa-file-pdf" style="color:var(--primary-light);margin-right:0.4rem;"></i>' + f.name + ' <span class="page-count">(' + pages + ' pg)</span></span>' +
+          '<button class="remove-btn" data-index="' + i + '"><i class="fas fa-times"></i></button>' +
+          '</div>';
+      });
+      list.innerHTML = html;
+      mergeBtn.disabled = false;
+      list.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const idx = parseInt(this.dataset.index);
+          files.splice(idx, 1);
+          renderList();
+        });
+      });
+    }
+
+    async function getPageCount(file) {
+      const buf = await file.arrayBuffer();
+      const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+      file._pages = pdf.getPageCount();
+      return pdf.getPageCount();
+    }
+
+    mergeBtn.addEventListener('click', async function() {
+      if (files.length < 2) { alert('Please select at least 2 PDF files.'); return; }
+      progress.style.display = 'block';
+      mergeBtn.disabled = true;
+
+      try {
+        const mergedPdf = await PDFLib.PDFDocument.create();
+
+        for (const file of files) {
+          const buf = await file.arrayBuffer();
+          const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+          const idx = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+          idx.forEach(i => mergedPdf.addPage(i));
+        }
+
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'merged.pdf';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert('Error merging PDFs: ' + err.message);
+      }
+
+      progress.style.display = 'none';
+      mergeBtn.disabled = false;
+    });
+
+    clearBtn.addEventListener('click', function() {
+      files.length = 0;
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body>
+</html>

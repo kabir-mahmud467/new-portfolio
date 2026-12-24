@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Duration Calculator - Calculate Time Betwe.. | ToolsHub</title>
+  <meta name="description" content="Free online time duration calculator. Calculate the exact duration between two dates and times in years months days hours minutes and seconds.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/time-duration-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Time Duration Calculator - Calculate Time Between Two Dates Online","url":"https://kabirmahmud.xyz/tools/time-duration-calculator.html","description":"Free online time duration calculator. Calculate the exact duration between two dates and times in years months days hours minutes and seconds.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Time Duration Calculator - Calculate Time Between Two Dates Online | ToolsHub">
+  <meta property="og:description" content="Free online time duration calculator. Calculate the exact duration between two dates and times in years months days hours minutes and seconds.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/time-duration-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Time%20Duration%20Calculator%20-%20Calculate%20Time%20Between%20Two%20Dates%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Time Duration Calculator - Calculate Time Between Two Dates Online | ToolsHub">
+  <meta name="twitter:description" content="Free online time duration calculator. Calculate the exact duration between two dates and times in years months days hours minutes and seconds.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Time%20Duration%20Calculator%20-%20Calculate%20Time%20Between%20Two%20Dates%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-hourglass"></i> Time Duration Calculator</h1>
+        <p>Free online time duration calculator. Calculate the exact duration between two dates and times in years months days hours minutes and seconds.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Start Date</label>
+      <input type="datetime-local" id="tdStart" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>End Date</label>
+      <input type="datetime-local" id="tdEnd" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="calcDuration()"><i class="fas fa-calculator"></i> Calculate Duration</button>
+    <button class="tool-btn-outline" onclick="setPreset('today')"><i class="fas fa-calendar-day"></i> Today</button>
+    <button class="tool-btn-outline" onclick="setPreset('week')"><i class="fas fa-calendar-week"></i> +1 Week</button>
+    <button class="tool-btn-outline" onclick="setPreset('month')"><i class="fas fa-calendar-alt"></i> +1 Month</button>
+    <button class="tool-btn-outline" onclick="setPreset('year')"><i class="fas fa-calendar"></i> +1 Year</button>
+  </div>
+  <div id="tdResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copyTD(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function pad2(n){return String(n).padStart(2,"0");}
+function setPreset(preset){
+  var now=new Date();
+  if(preset==="today"){var end=new Date(now);}
+  else if(preset==="week"){var end=new Date(now);end.setDate(end.getDate()+7);}
+  else if(preset==="month"){var end=new Date(now);end.setMonth(end.getMonth()+1);}
+  else if(preset==="year"){var end=new Date(now);end.setFullYear(end.getFullYear()+1);}
+  var fmt=function(d){return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes());};
+  document.getElementById("tdStart").value=fmt(now);
+  document.getElementById("tdEnd").value=fmt(end);
+}
+function calcDuration(){
+  var startVal=document.getElementById("tdStart").value;
+  var endVal=document.getElementById("tdEnd").value;
+  if(!startVal||!endVal){document.getElementById("tdResult").textContent="Please select both start and end dates.";window._tdText="";return;}
+  var start=new Date(startVal);
+  var end=new Date(endVal);
+  if(start>=end){document.getElementById("tdResult").textContent="End date must be after start date.";window._tdText="";return;}
+  var ms=end-start;
+  var seconds=Math.floor(ms/1000);
+  var minutes=Math.floor(seconds/60);
+  var hours=Math.floor(minutes/60);
+  var days=Math.floor(hours/24);
+  var years=Math.floor(days/365);
+  var months=Math.floor((days%365)/30);
+  var remDays=Math.floor(days%365%30);
+  var remHours=hours%24;
+  var remMins=minutes%60;
+  var remSecs=seconds%60;
+  var lines=[
+    "Duration between dates:",
+    "",
+    "In full units:",
+    "  "+days+" day(s)",
+    "  "+hours+" hour(s)",
+    "  "+minutes+" minute(s)",
+    "  "+seconds+" second(s)",
+    "  "+ms+" millisecond(s)",
+    "",
+    "Broken down:",
+    "  "+years+" year(s), "+months+" month(s), "+remDays+" day(s)",
+    "  "+remHours+" hour(s), "+remMins+" minute(s), "+remSecs+" second(s)"
+  ];
+  document.getElementById("tdResult").textContent=lines.join("\n");
+  window._tdText=lines.join("\n");
+}
+setPreset("today");
+  </script>
+</body>
+</html>

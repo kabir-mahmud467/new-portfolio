@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Preview Generator - Generate Open Graph Me.. | ToolsHub</title>
+  <meta name="description" content="Free online link preview generator. Generate Open Graph meta tags for social media link previews. Preview how your link looks on Facebook Twitter and LinkedIn.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/link-preview-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Link Preview Generator - Generate Open Graph Meta Tags for Links Online","url":"https://kabirmahmud.xyz/tools/link-preview-generator.html","description":"Free online link preview generator. Generate Open Graph meta tags for social media link previews. Preview how your link looks on Facebook Twitter and LinkedIn.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-link"></i> Link Preview Generator</h1>
+        <p>Free online link preview generator. Generate Open Graph meta tags for social media link previews. Preview how your link looks on Facebook Twitter and LinkedIn.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Page Title</label>
+      <input type="text" id="lpTitle" value="ToolsHub - Free Online Tools" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>URL</label>
+      <input type="url" id="lpURL" value="https://kabirmahmud.xyz" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Description</label>
+    <textarea id="lpDesc" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" rows="2">A collection of free online tools for developers and designers.</textarea>
+  </div>
+  <div class="form-group">
+    <label>Image URL (optional)</label>
+    <input type="url" id="lpImage" value="https://kabirmahmud.xyz/og-image.png" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genLP()"><i class="fas fa-wand-magic"></i> Generate Tags</button>
+  </div>
+  <div id="lpPreview" style="border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;margin-bottom:1.5rem;max-width:500px;">
+    <div style="height:200px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;"><i class="fas fa-link"></i></div>
+    <div style="padding:1rem;">
+      <div id="lpPreviewURL" style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;">kabirmahmud.xyz</div>
+      <div id="lpPreviewTitle" style="font-size:1.1rem;font-weight:600;margin:0.3rem 0;">ToolsHub - Free Online Tools</div>
+      <div id="lpPreviewDesc" style="font-size:0.85rem;color:var(--text-muted);">A collection of free online tools for developers and designers.</div>
+    </div>
+  </div>
+  <div class="form-group"><label>Generated Meta Tags</label><textarea id="lpOutput" readonly style="width:100%;min-height:120px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;" rows="6"></textarea></div>
+  <button class="tool-btn" onclick="copyLPTags(this)"><i class="fas fa-copy"></i> Copy Tags</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function genLP(){
+  var title=document.getElementById("lpTitle").value||"ToolsHub";
+  var url=document.getElementById("lpURL").value||"https://kabirmahmud.xyz";
+  var desc=document.getElementById("lpDesc").value||"";
+  var img=document.getElementById("lpImage").value||"";
+  document.getElementById("lpPreviewTitle").textContent=title;
+  document.getElementById("lpPreviewDesc").textContent=desc;
+  try{document.getElementById("lpPreviewURL").textContent=new URL(url).hostname;}catch(e){}
+  var tags=[
+    '<meta property="og:title" content="'+escHTML(title)+'">',
+    '<meta property="og:description" content="'+escHTML(desc)+'">',
+    '<meta property="og:url" content="'+escHTML(url)+'">',
+    '<meta property="og:type" content="website">'
+  ];
+  if(img)tags.push('<meta property="og:image" content="'+escHTML(img)+'">');
+  tags.push('<meta name="twitter:card" content="summary_large_image">');
+  tags.push('<meta name="twitter:title" content="'+escHTML(title)+'">');
+  tags.push('<meta name="twitter:description" content="'+escHTML(desc)+'">');
+  if(img)tags.push('<meta name="twitter:image" content="'+escHTML(img)+'">');
+  var output=tags.join("\n");
+  document.getElementById("lpOutput").value=output;
+  window._lpText=output;
+}
+function escHTML(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyLPTags(b){if(!window._lpText)return;window.copyFeedback(b,window._lpText);}
+genLP();
+  </script>
+</body>
+</html>

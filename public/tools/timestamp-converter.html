@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timestamp Converter - Convert Unix Timestamps | ToolsHub</title>
+  <meta name="description" content="Free online timestamp converter. Convert Unix timestamps to human-readable dates and vice versa.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/timestamp-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Timestamp Converter - Convert Unix Timestamps Online","url":"https://kabirmahmud.xyz/tools/timestamp-converter.html","description":"Free online timestamp converter. Convert Unix timestamps to human-readable dates and vice versa.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Timestamp Converter - Convert Unix Timestamps Online | ToolsHub">
+  <meta property="og:description" content="Free online timestamp converter. Convert Unix timestamps to human-readable dates and vice versa.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/timestamp-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Timestamp%20Converter%20-%20Convert%20Unix%20Timestamps%20Online%20%7C%20Tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Timestamp Converter - Convert Unix Timestamps Online | ToolsHub">
+  <meta name="twitter:description" content="Free online timestamp converter. Convert Unix timestamps to human-readable dates and vice versa.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Timestamp%20Converter%20-%20Convert%20Unix%20Timestamps%20Online%20%7C%20Tools">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-clock"></i> Timestamp Converter</h1>
+        <p>Convert between Unix timestamps and human-readable dates.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="tsInput"><i class="fas fa-hashtag"></i> Unix Timestamp</label>
+          <input type="number" id="tsInput" placeholder="Enter Unix timestamp (e.g. 1712345678)" oninput="tsToDate()">
+        </div>
+        <button class="tool-btn" onclick="tsToDate()" style="margin-bottom:1.5rem;"><i class="fas fa-arrow-down"></i> Convert to Date</button>
+        <div class="tool-output" id="tsDateResult" style="text-align:center;font-size:1.2rem;font-weight:600;color:var(--text-light);">Enter a timestamp</div>
+        <hr style="border-color:var(--glass-border);margin:2rem 0;">
+        <div class="form-group">
+          <label for="tsDateInput"><i class="far fa-calendar"></i> Date</label>
+          <input type="datetime-local" id="tsDateInput" oninput="dateToTs()">
+        </div>
+        <button class="tool-btn" onclick="dateToTs()" style="margin-bottom:1.5rem;"><i class="fas fa-arrow-up"></i> Convert to Timestamp</button>
+        <div class="tool-output" id="tsResult" style="text-align:center;font-size:1.2rem;font-weight:600;color:var(--text-light);">Select a date</div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="tool-btn-outline" onclick="setNow()"><i class="fas fa-clock"></i> Current Timestamp</button>
+          <button class="tool-btn" onclick="copyTsResult(this)"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function tsToDate() {
+      const ts = parseInt(document.getElementById('tsInput').value);
+      if (isNaN(ts)) { document.getElementById('tsDateResult').textContent = 'Enter a valid timestamp'; return; }
+      const d = new Date(ts * 1000);
+      document.getElementById('tsDateResult').textContent = d.toUTCString() + ' / ' + d.toLocaleString();
+    }
+    function dateToTs() {
+      const val = document.getElementById('tsDateInput').value;
+      if (!val) { document.getElementById('tsResult').textContent = 'Select a date'; return; }
+      const d = new Date(val);
+      document.getElementById('tsResult').textContent = Math.floor(d.getTime() / 1000) + ' (Unix timestamp)';
+    }
+    function setNow() {
+      const now = Math.floor(Date.now() / 1000);
+      document.getElementById('tsInput').value = now;
+      tsToDate();
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('tsDateInput').value = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    function copyTsResult(btn) {
+      const el = document.getElementById('tsResult');
+      const text = el.textContent;
+      if (!text || text === 'Select a date') return;
+      window.copyFeedback(btn, text);
+    }
+  </script>
+</body>
+</html>

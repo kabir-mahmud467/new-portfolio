@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookshelf Organizer - Track Your Reading | ToolsHub</title>
+  <meta name="description" content="Free personal bookshelf organizer. Track books, ratings, reading goals, and statistics. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/bookshelf-organizer.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bookshelf Organizer","url":"https://kabirmahmud.xyz/tools/bookshelf-organizer.html","description":"Free personal bookshelf organizer with ratings, goals, and statistics.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bookshelf Organizer - Track Your Reading | ToolsHub">
+  <meta property="og:description" content="Free personal bookshelf organizer. Track books, ratings, reading goals, and statistics.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/bookshelf-organizer.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/795548/ffffff?text=Bookshelf%20Organizer%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .bs-app{max-width:800px;margin:0 auto}
+    .bs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .bs-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem .5rem;text-align:center}
+    .bs-stat-val{font-size:1.3rem;font-weight:800;color:#795548}
+    .bs-stat-label{font-size:.65rem;color:var(--text-muted);margin-top:.25rem}
+    .bs-filters{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+    .bs-filter{padding:.5rem .8rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s;min-height:44px}
+    .bs-filter.active{background:#795548;border-color:#795548;color:#fff}
+    .bs-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
+    .bs-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    .bs-form input,.bs-form select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark,#0b0f19);color:var(--text);font-size:.85rem;min-height:44px}
+    .bs-form input:focus,.bs-form select:focus{outline:none;border-color:#795548}
+    .bs-btn{padding:.6rem 1.2rem;border:none;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;min-height:44px}
+    .bs-btn-add{background:#795548;color:#fff;width:100%}
+    .bs-btn-add:hover{background:#5d4037}
+    .bs-btn-sm{padding:.4rem .7rem;font-size:.75rem;min-height:36px}
+    .bs-btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-muted)}
+    .bs-btn-outline:hover{border-color:#795548;color:#795548}
+    .bs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+    .bs-book{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;transition:transform .2s}
+    .bs-book:hover{transform:translateY(-2px)}
+    .bs-book-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bs-book-author{font-size:.78rem;color:var(--text-muted);margin-bottom:.5rem}
+    .bs-book-stars{color:#ffc107;font-size:.8rem;margin-bottom:.5rem}
+    .bs-book-status{display:inline-block;padding:.2rem .5rem;border-radius:6px;font-size:.65rem;font-weight:700;text-transform:uppercase}
+    .bs-status-reading{background:rgba(76,175,80,.15);color:#4caf50}
+    .bs-status-finished{background:rgba(121,85,72,.15);color:#795548}
+    .bs-status-want{background:rgba(33,150,243,.15);color:#2196f3}
+    .bs-status-abandoned{background:rgba(239,83,80,.15);color:#ef5350}
+    .bs-book-actions{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+    .bs-empty{text-align:center;padding:3rem 1rem;color:var(--text-muted);font-size:.85rem}
+    .bs-empty i{font-size:2.5rem;display:block;margin-bottom:.75rem;color:#795548}
+    .bs-goal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.5rem}
+    .bs-goal-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:.5rem}
+    .bs-goal-fill{height:100%;background:#795548;border-radius:4px;transition:width .3s}
+    @media(max-width:500px){.bs-stats{grid-template-columns:repeat(2,1fr)}.bs-grid{grid-template-columns:1fr}.bs-form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-book-open"></i> Bookshelf Organizer</h1>
+        <p>Track your reading with ratings, notes, and goals. All data stays in your browser.</p>
+      </div>
+      <div class="bs-app">
+        <div class="bs-stats fade-in fade-in-delay-1">
+          <div class="bs-stat"><div class="bs-stat-val" id="totalBooks">0</div><div class="bs-stat-label">Total Books</div></div>
+          <div class="bs-stat"><div class="bs-stat-val" id="finishedBooks">0</div><div class="bs-stat-label">Finished</div></div>
+          <div class="bs-stat"><div class="bs-stat-val" id="readingBooks">0</div><div class="bs-stat-label">Reading</div></div>
+          <div class="bs-stat"><div class="bs-stat-val" id="avgRating">-</div><div class="bs-stat-label">Avg Rating</div></div>
+        </div>
+        <div class="bs-goal fade-in fade-in-delay-1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.85rem;font-weight:700;color:var(--text)"><i class="fas fa-book"></i> Reading Goal: <span id="goalCount">0</span> / <input type="number" id="goalInput" value="12" min="1" max="100" style="width:50px;padding:.2rem;border-radius:4px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;text-align:center" onchange="saveGoal()"> books this year</span>
+          </div>
+          <div class="bs-goal-bar"><div class="bs-goal-fill" id="goalFill" style="width:0%"></div></div>
+        </div>
+        <div class="bs-form fade-in fade-in-delay-2">
+          <div class="bs-form-grid">
+            <input type="text" id="bookTitle" placeholder="Book title" style="grid-column:1/-1">
+            <input type="text" id="bookAuthor" placeholder="Author">
+            <select id="bookStatus"><option value="want">Want to Read</option><option value="reading">Currently Reading</option><option value="finished">Finished</option></select>
+            <input type="text" id="bookGenre" placeholder="Genre">
+            <select id="bookRating"><option value="0">No rating</option><option value="1"><i class="fas fa-star"></i> 1</option><option value="2"><i class="fas fa-star"></i><i class="fas fa-star"></i> 2</option><option value="3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 3</option><option value="4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4</option><option value="5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5</option></select>
+            <button class="bs-btn bs-btn-add" style="grid-column:1/-1" onclick="addBook()"><i class="fas fa-plus"></i> Add Book</button>
+          </div>
+        </div>
+        <div class="bs-filters fade-in fade-in-delay-2">
+          <button class="bs-filter active" onclick="filterBooks('all',this)">All</button>
+          <button class="bs-filter" onclick="filterBooks('reading',this)">Reading</button>
+          <button class="bs-filter" onclick="filterBooks('finished',this)">Finished</button>
+          <button class="bs-filter" onclick="filterBooks('want',this)">Want to Read</button>
+        </div>
+        <div class="bs-grid" id="bookGrid"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    let books=JSON.parse(localStorage.getItem('bs-books')||'[]');
+    let goal=parseInt(localStorage.getItem('bs-goal')||'12');
+    let currentFilter='all';
+    document.getElementById('goalInput').value=goal;
+
+    function save(){localStorage.setItem('bs-books',JSON.stringify(books))}
+    function saveGoal(){goal=parseInt(document.getElementById('goalInput').value)||12;localStorage.setItem('bs-goal',goal);render()}
+
+    function addBook(){
+      const title=document.getElementById('bookTitle').value.trim();
+      const author=document.getElementById('bookAuthor').value.trim();
+      const status=document.getElementById('bookStatus').value;
+      const genre=document.getElementById('bookGenre').value.trim();
+      const rating=parseInt(document.getElementById('bookRating').value);
+      if(!title)return;
+      books.unshift({id:Date.now(),title,author,genre,status,rating,dateAdded:new Date().toISOString()});
+      save();render();
+      document.getElementById('bookTitle').value='';document.getElementById('bookAuthor').value='';document.getElementById('bookGenre').value='';
+    }
+
+    function deleteBook(id){books=books.filter(b=>b.id!==id);save();render()}
+    function setStatus(id,status){const b=books.find(b=>b.id===id);if(b){b.status=status;save();render()}}
+    function setRating(id,rating){const b=books.find(b=>b.id===id);if(b){b.rating=rating;save();render()}}
+
+    function render(){
+      const finished=books.filter(b=>b.status==='finished').length;
+      const reading=books.filter(b=>b.status==='reading').length;
+      const rated=books.filter(b=>b.rating>0);
+      const avgR=rated.length>0?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'-';
+      document.getElementById('totalBooks').textContent=books.length;
+      document.getElementById('finishedBooks').textContent=finished;
+      document.getElementById('readingBooks').textContent=reading;
+      document.getElementById('avgRating').textContent=avgR;
+      document.getElementById('goalCount').textContent=finished;
+      document.getElementById('goalFill').style.width=Math.min(100,finished/goal*100)+'%';
+
+      const filtered=currentFilter==='all'?books:books.filter(b=>b.status===currentFilter);
+      let html='';
+      if(filtered.length===0){html='<div class="bs-empty" style="grid-column:1/-1"><i class="fas fa-book"></i>No books yet. Add your first book above!</div>'}
+      else{filtered.forEach(b=>{
+        const stars=b.rating>0?'<div class="bs-book-stars">'+'<i class="fas fa-star"></i>'.repeat(b.rating)+'</div>':'';
+        const statusCls={reading:'bs-status-reading',finished:'bs-status-finished',want:'bs-status-want',abandoned:'bs-status-abandoned'}[b.status]||'';
+        const statusLabel={reading:'Reading',finished:'Finished',want:'Want to Read',abandoned:'Abandoned'}[b.status]||b.status;
+        let actions='';
+        if(b.status!=='reading')actions+='<button class="bs-btn bs-btn-outline bs-btn-sm" onclick="setStatus('+b.id+',\'reading\')"><i class="fas fa-book-open"></i> Read</button>';
+        if(b.status!=='finished')actions+='<button class="bs-btn bs-btn-outline bs-btn-sm" onclick="setStatus('+b.id+',\'finished\')"><i class="fas fa-check"></i> Done</button>';
+        actions+='<button class="bs-btn bs-btn-outline bs-btn-sm" onclick="deleteBook('+b.id+')" style="margin-left:auto;color:#ef5350;border-color:rgba(239,83,80,.3)"><i class="fas fa-trash"></i></button>';
+        html+='<div class="bs-book"><div class="bs-book-title" title="'+b.title+'">'+b.title+'</div><div class="bs-book-author">'+(b.author||'Unknown author')+'</div>'+stars+(b.genre?'<div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.5rem">'+b.genre+'</div>':'')+'<span class="bs-book-status '+statusCls+'">'+statusLabel+'</span><div class="bs-book-actions">'+actions+'</div></div>'
+      })}
+      document.getElementById('bookGrid').innerHTML=html;
+    }
+
+    function filterBooks(f,btn){currentFilter=f;document.querySelectorAll('.bs-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
+    render();
+  </script>
+</body>
+</html>

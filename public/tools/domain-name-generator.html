@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Name Generator - Generate Domain Name Id.. | ToolsHub</title>
+  <meta name="description" content="Free online domain name generator. Generate creative domain name ideas for your website or business with popular TLDs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/domain-name-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Domain Name Generator - Generate Domain Name Ideas Online","url":"https://kabirmahmud.xyz/tools/domain-name-generator.html","description":"Free online domain name generator. Generate creative domain name ideas for your website or business with popular TLDs.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Domain Name Generator - Generate Domain Name Ideas Online | ToolsHub">
+  <meta property="og:description" content="Free online domain name generator. Generate creative domain name ideas for your website or business with popular TLDs.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/domain-name-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Domain%20Name%20Generator%20-%20Generate%20Domain%20Name%20Ideas%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Domain Name Generator - Generate Domain Name Ideas Online | ToolsHub">
+  <meta name="twitter:description" content="Free online domain name generator. Generate creative domain name ideas for your website or business with popular TLDs.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Domain%20Name%20Generator%20-%20Generate%20Domain%20Name%20Ideas%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-globe"></i> Domain Name Generator</h1>
+        <p>Free online domain name generator. Generate creative domain name ideas for your website or business with popular TLDs.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="domainKw"><i class="fas fa-tag"></i> Keyword</label>
+    <input type="text" id="domainKw" placeholder="e.g. tech photo blog shop" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genDomains()"><i class="fas fa-sync"></i> Generate Names</button>
+    <button class="tool-btn-outline" onclick="clearDomains()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="domainResult" class="tool-output" style="font-family:monospace;font-size:0.95rem;line-height:2;"></div>
+  <button class="tool-btn" onclick="copyDomains(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var domainTLDs=[".com",".io",".app",".dev",".net",".org",".co",".ai",".me",".tech",".site",".online",".store",".blog",".design"];
+var domainPrefix=["get","go","my","the","hey","try","use","app","","","",""];
+var domainSuffix=["app","hub","lab","box","spot","zone","base","ify","ly","fy","io","now","up","er","or"];
+function genDomains(){
+  var kw=document.getElementById("domainKw").value.trim().toLowerCase();
+  if(!kw){document.getElementById("domainResult").textContent="Enter a keyword first.";window._domainText="";return;}
+  var seen={},r=[];
+  for(var i=0;i<20;i++){
+    var p=domainPrefix[Math.floor(Math.random()*domainPrefix.length)];
+    var s=domainSuffix[Math.floor(Math.random()*domainSuffix.length)];
+    var t=domainTLDs[Math.floor(Math.random()*domainTLDs.length)];
+    var n=p+kw+s+t;
+    if(!seen[n]){seen[n]=true;r.push(n);}
+  }
+  document.getElementById("domainResult").textContent=r.join("\n");window._domainText=r.join("\n");
+}
+function clearDomains(){document.getElementById("domainKw").value="";document.getElementById("domainResult").textContent="";window._domainText="";}
+function copyDomains(b){if(!window._domainText)return;window.copyFeedback(b,window._domainText);}
+  </script>
+</body>
+</html>

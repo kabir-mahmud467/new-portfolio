@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV to Excel - Convert CSV to Excel Online Free | ToolsHub</title>
+  <meta name="description" content="Free online CSV to Excel converter. Parse CSV data, preview as table, and download as Excel-compatible file. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/csv-to-excel.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV to Excel - Convert CSV to Excel Online Free","url":"https://kabirmahmud.xyz/tools/csv-to-excel.html","description":"Free online CSV to Excel converter. Parse CSV data, preview as table, and download as Excel-compatible file. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSV to Excel - Convert CSV to Excel Online Free | ToolsHub">
+  <meta property="og:description" content="Free online CSV to Excel converter. Parse CSV data, preview as table, and download as Excel-compatible file. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/csv-to-excel.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSV%20to%20Excel%20-%20Convert%20CSV%20to%20Excel%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSV to Excel - Convert CSV to Excel Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online CSV to Excel converter. Parse CSV data, preview as table, and download as Excel-compatible file. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSV%20to%20Excel%20-%20Convert%20CSV%20to%20Excel%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-excel"></i> CSV to Excel</h1>
+        <p>Convert CSV data to an Excel-compatible file.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="csvInput"><i class="fas fa-upload"></i> Upload .csv file or paste CSV data below</label>
+          <input type="file" id="csvInput" accept=".csv" onchange="loadCSV()">
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="csvData"><i class="fas fa-table"></i> CSV Data</label>
+          <textarea id="csvData" placeholder="Paste CSV data here..." rows="8"></textarea>
+        </div>
+        <button class="btn primary" onclick="parseCSV()"><i class="fas fa-play"></i> Parse & Preview</button>
+        <button class="btn primary" onclick="downloadExcel()" style="margin-left:0.5rem;"><i class="fas fa-download"></i> Download as Excel</button>
+        <div id="status" style="margin-top:1rem;"></div>
+        <div id="tablePreview" style="margin-top:1rem;overflow-x:auto;display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let parsedRows = [];
+
+    function loadCSV() {
+      const file = document.getElementById('csvInput').files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('csvData').value = e.target.result;
+        parseCSV();
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCSV() {
+      const csv = document.getElementById('csvData').value.trim();
+      if (!csv) { alert('Please enter or upload CSV data.'); return; }
+
+      const lines = csv.split('\n');
+      parsedRows = [];
+      for (const line of lines) {
+        if (line.trim()) {
+          const row = parseCSVLine(line);
+          parsedRows.push(row);
+        }
+      }
+
+      if (parsedRows.length === 0) {
+        document.getElementById('status').innerHTML = '<p style="color:#e74c3c;">No data found.</p>';
+        return;
+      }
+
+      const preview = document.getElementById('tablePreview');
+      preview.style.display = 'block';
+      let html = '<table style="width:100%;border-collapse:collapse;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden;"><thead><tr>';
+      for (const cell of parsedRows[0]) {
+        html += '<th style="padding:0.75rem;border-bottom:2px solid var(--border);text-align:left;font-weight:600;">' + escapeHTML(cell) + '</th>';
+      }
+      html += '</tr></thead><tbody>';
+      for (let i = 1; i < parsedRows.length; i++) {
+        html += '<tr>';
+        for (const cell of parsedRows[i]) {
+          html += '<td style="padding:0.75rem;border-bottom:1px solid var(--border);">' + escapeHTML(cell) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      preview.innerHTML = html;
+      document.getElementById('status').innerHTML = '<p style="color:var(--accent);"><i class="fas fa-check-circle"></i> Parsed ' + parsedRows.length + ' rows.</p>';
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && i + 1 < line.length && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function downloadExcel() {
+      if (parsedRows.length === 0) { alert('Parse CSV data first.'); return; }
+
+      let html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Sheet1</x:Name></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>';
+      for (const row of parsedRows) {
+        html += '<tr>';
+        for (const cell of row) {
+          html += '<td>' + escapeHTML(cell) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</table></body></html>';
+
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'converted.xls';
+      a.click();
+      document.getElementById('status').innerHTML = '<p style="color:var(--accent);"><i class="fas fa-check-circle"></i> Excel file downloaded.</p>';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Size Converter - Convert Bytes KB MB GB TB | ToolsHub</title>
+  <meta name="description" content="Free online file size converter. Convert between bytes, KB, MB, GB, TB, and PB. Instant conversion results.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/file-size-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"File Size Converter - Convert Bytes KB MB GB TB","url":"https://kabirmahmud.xyz/tools/file-size-converter.html","description":"Free online file size converter. Convert between bytes, KB, MB, GB, TB, and PB. Instant conversion results.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="File Size Converter - Convert Bytes KB MB GB TB | ToolsHub">
+  <meta property="og:description" content="Free online file size converter. Convert between bytes, KB, MB, GB, TB, and PB. Instant conversion results.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/file-size-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=File%20Size%20Converter%20-%20Convert%20Bytes%20KB%20MB%20GB%20TB%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="File Size Converter - Convert Bytes KB MB GB TB | ToolsHub">
+  <meta name="twitter:description" content="Free online file size converter. Convert between bytes, KB, MB, GB, TB, and PB. Instant conversion results.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=File%20Size%20Converter%20-%20Convert%20Bytes%20KB%20MB%20GB%20TB%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-hard-drive"></i> File Size Converter</h1>
+        <p>Convert between bytes, KB, MB, GB, TB, and more units of digital storage.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-calculator"></i> Value</label>
+            <input type="number" id="fileSizeValue" class="glass-input" value="1" min="0" step="any">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-database"></i> Unit</label>
+            <select id="fileSizeUnit" class="glass-input">
+              <option value="B">Bytes (B)</option>
+              <option value="KB" selected>Kilobytes (KB)</option>
+              <option value="MB">Megabytes (MB)</option>
+              <option value="GB">Gigabytes (GB)</option>
+              <option value="TB">Terabytes (TB)</option>
+              <option value="PB">Petabytes (PB)</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-output">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="border-bottom:1px solid var(--glass-border);"><th style="text-align:left;padding:0.5rem;color:var(--text-muted);font-weight:500;">Unit</th><th style="text-align:right;padding:0.5rem;color:var(--text-muted);font-weight:500;">Value</th></tr></thead>
+            <tbody id="conversionTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+    const unitValues = [1, 1024, 1024*1024, 1024*1024*1024, 1024*1024*1024*1024, 1024*1024*1024*1024*1024];
+
+    const sizeInput = document.getElementById('fileSizeValue');
+    const unitSelect = document.getElementById('fileSizeUnit');
+    const tableBody = document.getElementById('conversionTable');
+
+    function convert() {
+      const value = parseFloat(sizeInput.value) || 0;
+      const sourceUnit = unitSelect.value;
+      const srcIdx = units.indexOf(sourceUnit);
+      const bytes = value * unitValues[srcIdx];
+
+      let rows = '';
+      units.forEach((unit, i) => {
+        const converted = unit === 'B' ? bytes : (bytes / unitValues[i]);
+        const label = unit === 'B' ? 'Bytes' : `${unit} (${['Bytes','Kilobytes','Megabytes','Gigabytes','Terabytes','Petabytes'][i]})`;
+        const formatted = unit === 'B' ? converted.toFixed(0) : (converted < 0.001 ? converted.toExponential(4) : converted.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 6 }));
+        rows += `<tr${i === srcIdx ? ' style="color:var(--primary-light);font-weight:600;"' : ''}><td style="padding:0.5rem 0.7rem;border-bottom:1px solid rgba(255,255,255,0.04);">${label}</td><td style="padding:0.5rem 0.7rem;text-align:right;font-family:monospace;border-bottom:1px solid rgba(255,255,255,0.04);">${formatted}</td></tr>`;
+      });
+      tableBody.innerHTML = rows;
+    }
+
+    sizeInput.addEventListener('input', convert);
+    unitSelect.addEventListener('change', convert);
+    convert();
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator - Calculate Sale Prices & S.. | ToolsHub</title>
+  <meta name="description" content="Free online discount calculator. Calculate final price after discount, amount saved, and percentage off. Perfect for shopping and sales.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/discount-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Discount Calculator - Calculate Sale Prices & Savings Online","url":"https://kabirmahmud.xyz/tools/discount-calculator.html","description":"Free online discount calculator. Calculate final price after discount, amount saved, and percentage off. Perfect for shopping and sales.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Discount Calculator - Calculate Sale Prices &amp; Savings Online | ToolsHub">
+  <meta property="og:description" content="Free online discount calculator. Calculate final price after discount, amount saved, and percentage off. Perfect for shopping and sales.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/discount-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Discount%20Calculator%20-%20Calculate%20Sale%20Prices%20%26%20Savings%20Online">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discount Calculator - Calculate Sale Prices &amp; Savings Online | ToolsHub">
+  <meta name="twitter:description" content="Free online discount calculator. Calculate final price after discount, amount saved, and percentage off. Perfect for shopping and sales.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Discount%20Calculator%20-%20Calculate%20Sale%20Prices%20%26%20Savings%20Online">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-tags"></i> Discount Calculator</h1>
+        <p>Free online discount calculator. Calculate final price after discount, amount saved, and percentage off. Perfect for shopping and sales.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Original Price ($)</label>
+      <input type="number" id="origPrice" value="100" min="0" step="0.01" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Discount (%)</label>
+      <input type="number" id="discountPct" value="25" min="0" max="100" step="0.1" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="calcDiscount()"><i class="fas fa-calculator"></i> Calculate</button>
+    <button class="tool-btn-outline" onclick="clearDiscount()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Results</label>
+    <div id="discResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyDisc(this)"><i class="fas fa-copy"></i> Copy Results</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function calcDiscount() {
+  var price = parseFloat(document.getElementById("origPrice").value);
+  var pct = parseFloat(document.getElementById("discountPct").value);
+  if (price <= 0 || pct <= 0) { document.getElementById("discResult").textContent = "Please enter valid positive values."; window._discText = ""; return; }
+  var saved = price * (pct / 100);
+  var finalPrice = price - saved;
+  var lines = [];
+  lines.push("Original Price:     $" + price.toFixed(2));
+  lines.push("Discount:           " + pct.toFixed(1) + "%");
+  lines.push("You Save:           $" + saved.toFixed(2));
+  lines.push("Final Price:        $" + finalPrice.toFixed(2));
+  lines.push("");
+  lines.push("Price after " + pct.toFixed(0) + "% off: $" + finalPrice.toFixed(2));
+  document.getElementById("discResult").textContent = lines.join("\n");
+  window._discText = lines.join("\n");
+}
+function clearDiscount() {
+  document.getElementById("origPrice").value = "100";
+  document.getElementById("discountPct").value = "25";
+  document.getElementById("discResult").textContent = "";
+  window._discText = "";
+}
+function copyDisc(btn) {
+  if (!window._discText) return;
+  window.copyFeedback(btn, window._discText);
+}
+  </script>
+</body>
+</html>

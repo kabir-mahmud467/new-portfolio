@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Extractor - Extract URLs from Text | ToolsHub</title>
+  <meta name="description" content="Free online URL extractor. Extract all URLs and web addresses from any text content. Find http, https, and www links instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/url-extractor.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"URL Extractor - Extract URLs from Text","url":"https://kabirmahmud.xyz/tools/url-extractor.html","description":"Free online URL extractor. Extract all URLs and web addresses from any text content. Find http, https, and www links instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="URL Extractor - Extract URLs from Text | ToolsHub">
+  <meta property="og:description" content="Free online URL extractor. Extract all URLs and web addresses from any text content. Find http, https, and www links instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/url-extractor.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=URL%20Extractor%20-%20Extract%20URLs%20from%20Text%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URL Extractor - Extract URLs from Text | ToolsHub">
+  <meta name="twitter:description" content="Free online URL extractor. Extract all URLs and web addresses from any text content. Find http, https, and www links instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=URL%20Extractor%20-%20Extract%20URLs%20from%20Text%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-link"></i> URL Extractor</h1>
+        <p>Free online URL extractor. Extract all URLs and web addresses from any text content. Find http, https, and www links instantly.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="urlInput"><i class="fas fa-pen"></i> Input Text</label>
+    <textarea id="urlInput" placeholder="Paste your text here... URLs like https://example.com or www.example.com will be extracted." rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="extractURLs()"><i class="fas fa-search"></i> Extract URLs</button>
+    <button class="tool-btn-outline" onclick="clearURLs()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-list"></i> Found URLs (<span id="urlCount">0</span>)</label>
+    <div id="urlResult" class="tool-output" style="white-space:pre-wrap;font-family:monospace;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyURLResult(this)"><i class="fas fa-copy"></i> Copy URLs</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+function extractURLs() {
+  var text = document.getElementById("urlInput").value;
+  var regex = /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/\/=]*)|(?:www\.)[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/\/=]*)/gi;
+  var matches = text.match(regex) || [];
+  var unique = [...new Set(matches)];
+  document.getElementById("urlCount").textContent = unique.length;
+  document.getElementById("urlResult").textContent = unique.length ? unique.join("\n") : "No URLs found.";
+  window._urlResultText = unique.join("\n");
+}
+function clearURLs() {
+  document.getElementById("urlInput").value = "";
+  document.getElementById("urlResult").textContent = "";
+  document.getElementById("urlCount").textContent = "0";
+  window._urlResultText = "";
+}
+function copyURLResult(btn) {
+  if (!window._urlResultText) return;
+  window.copyFeedback(btn, window._urlResultText);
+}
+  </script>
+</body>
+</html>

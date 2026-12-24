@@ -2625,38 +2625,7 @@ html.no-3d .home-fallback {
   from { opacity: 0; transform: translate(-50%, 12px); }
 }
 
-.enable-3d {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(8, 10, 24, 0.82);
-  color: var(--ink);
-  font: 600 0.78rem/1 var(--font-mono), monospace;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.enable-3d:hover {
-  border-color: var(--cyan);
-  transform: translateY(-1px);
-}
-.enable-3d span {
-  color: var(--cyan);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html:not(.force-3d) .galaxy-layer {
-    display: none;
-  }
   html {
     scroll-behavior: auto;
   }

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Journal - Private Diary & Reflections | ToolsHub</title>
+  <meta name="description" content="Free private daily journal with mood tracking, search, and tags. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/daily-journal.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Daily Journal","url":"https://kabirmahmud.xyz/tools/daily-journal.html","description":"Free private daily journal with mood tracking and search.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daily Journal - Private Diary & Reflections | ToolsHub">
+  <meta property="og:description" content="Free private daily journal with mood tracking, search, and tags.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/daily-journal.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/9c27b0/ffffff?text=Daily%20Journal%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .dj-app{max-width:700px;margin:0 auto}
+    .dj-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .dj-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem .5rem;text-align:center}
+    .dj-stat-val{font-size:1.3rem;font-weight:800;color:#9c27b0}
+    .dj-stat-label{font-size:.65rem;color:var(--text-muted);margin-top:.25rem}
+    .dj-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
+    .dj-form-row{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap;align-items:center}
+    .dj-form input,.dj-form textarea,.dj-form select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark,#0b0f19);color:var(--text);font-size:.85rem;font-family:inherit}
+    .dj-form input:focus,.dj-form textarea:focus{outline:none;border-color:#9c27b0}
+    .dj-form textarea{width:100%;min-height:120px;resize:vertical}
+    .dj-mood-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:transparent;font-size:1.1rem;cursor:pointer;transition:all .2s}
+    .dj-mood-btn.active{border-color:#9c27b0;background:rgba(156,39,176,.15)}
+    .dj-mood-btn:hover{border-color:#9c27b0}
+    .dj-btn{padding:.7rem 1.5rem;border:none;border-radius:8px;background:#9c27b0;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;min-height:44px}
+    .dj-btn:hover{background:#7b1fa2}
+    .dj-search{width:100%;padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;margin-bottom:1rem;min-height:44px}
+    .dj-search:focus{outline:none;border-color:#9c27b0}
+    .dj-entries{display:flex;flex-direction:column;gap:.75rem}
+    .dj-entry{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .dj-entry-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+    .dj-entry-date{font-size:.8rem;color:var(--text-muted)}
+    .dj-entry-mood{font-size:1.3rem}
+    .dj-entry-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
+    .dj-entry-text{font-size:.85rem;color:var(--text-muted);line-height:1.6;white-space:pre-wrap}
+    .dj-entry-tags{display:flex;gap:.35rem;margin-top:.5rem;flex-wrap:wrap}
+    .dj-tag{padding:.2rem .5rem;border-radius:6px;font-size:.65rem;font-weight:600;background:rgba(156,39,176,.1);color:#9c27b0}
+    .dj-entry-del{background:none;border:none;color:var(--text-muted);cursor:pointer;opacity:.6;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+    .dj-entry-del:hover{color:#ef5350}
+    .dj-empty{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem}
+    .dj-empty i{font-size:2rem;display:block;margin-bottom:.5rem;color:#9c27b0}
+    @media(max-width:500px){.dj-stats{grid-template-columns:repeat(3,1fr)}.dj-form-row{flex-direction:column}.dj-form-row>*{width:100%}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-book"></i> Daily Journal</h1>
+        <p>Write private reflections with mood tracking. All data stays in your browser.</p>
+      </div>
+      <div class="dj-app">
+        <div class="dj-stats fade-in fade-in-delay-1">
+          <div class="dj-stat"><div class="dj-stat-val" id="totalEntries">0</div><div class="dj-stat-label">Total Entries</div></div>
+          <div class="dj-stat"><div class="dj-stat-val" id="streakDays">0</div><div class="dj-stat-label">Day Streak</div></div>
+          <div class="dj-stat"><div class="dj-stat-val" id="avgMood">-</div><div class="dj-stat-label">Avg Mood</div></div>
+        </div>
+        <div class="dj-form fade-in fade-in-delay-1">
+          <div class="dj-form-row">
+            <input type="date" id="entryDate" style="max-width:180px">
+            <input type="text" id="entryTitle" placeholder="Title (optional)" style="flex:1;min-width:150px">
+          </div>
+          <div class="dj-form-row" id="moodRow">
+            <span style="font-size:.8rem;color:var(--text-muted)">Mood:</span>
+            <button class="dj-mood-btn" onclick="setMood(1,this)" data-mood="1">&#128542;</button>
+            <button class="dj-mood-btn" onclick="setMood(2,this)" data-mood="2">&#128533;</button>
+            <button class="dj-mood-btn" onclick="setMood(3,this)" data-mood="3">&#128528;</button>
+            <button class="dj-mood-btn" onclick="setMood(4,this)" data-mood="4">&#128578;</button>
+            <button class="dj-mood-btn" onclick="setMood(5,this)" data-mood="5">&#128513;</button>
+          </div>
+          <textarea id="entryText" placeholder="What's on your mind today?"></textarea>
+          <div class="dj-form-row">
+            <input type="text" id="entryTags" placeholder="Tags (comma separated)" style="flex:1;min-width:150px">
+            <button class="dj-btn" onclick="addEntry()"><i class="fas fa-plus"></i> Save Entry</button>
+          </div>
+        </div>
+        <input class="dj-search fade-in fade-in-delay-2" id="searchInput" placeholder="Search entries..." oninput="render()">
+        <div class="dj-entries fade-in fade-in-delay-3" id="entryList"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const MOODS=['','&#128542;','&#128533;','&#128528;','&#128578;','&#128513;'];
+    let entries=JSON.parse(localStorage.getItem('dj-entries')||'[]');
+    let selectedMood=0;
+    document.getElementById('entryDate').value=new Date().toISOString().split('T')[0];
+
+    function save(){localStorage.setItem('dj-entries',JSON.stringify(entries))}
+    function setMood(m,btn){selectedMood=m;document.querySelectorAll('.dj-mood-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+
+    function addEntry(){
+      const date=document.getElementById('entryDate').value;
+      const title=document.getElementById('entryTitle').value.trim();
+      const text=document.getElementById('entryText').value.trim();
+      const tags=document.getElementById('entryTags').value.split(',').map(t=>t.trim()).filter(Boolean);
+      if(!text)return;
+      entries.unshift({id:Date.now(),date,title,text,mood:selectedMood,tags});
+      save();render();
+      document.getElementById('entryTitle').value='';document.getElementById('entryText').value='';document.getElementById('entryTags').value='';selectedMood=0;document.querySelectorAll('.dj-mood-btn').forEach(b=>b.classList.remove('active'));
+    }
+
+    function deleteEntry(id){entries=entries.filter(e=>e.id!==id);save();render()}
+
+    function render(){
+      const q=document.getElementById('searchInput').value.toLowerCase();
+      const filtered=q?entries.filter(e=>e.text.toLowerCase().includes(q)||e.title.toLowerCase().includes(q)||e.tags.some(t=>t.toLowerCase().includes(q))):entries;
+      document.getElementById('totalEntries').textContent=entries.length;
+      const moods=entries.filter(e=>e.mood>0).map(e=>e.mood);
+      document.getElementById('avgMood').textContent=moods.length?(moods.reduce((a,b)=>a+b,0)/moods.length).toFixed(1):'-';
+      let streak=0;const today=new Date();const dates=new Set(entries.map(e=>e.date));
+      for(let i=0;i<365;i++){const d=new Date(today);d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];if(dates.has(ds))streak++;else if(i>0)break}
+      document.getElementById('streakDays').textContent=streak;
+
+      let html='';
+      if(filtered.length===0){html='<div class="dj-empty"><i class="fas fa-pen-fountain"></i>No entries yet. Start writing!</div>'}
+      else{filtered.slice(0,50).forEach(e=>{
+        const d=new Date(e.date+'T12:00:00');const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+        html+='<div class="dj-entry"><div class="dj-entry-top"><div class="dj-entry-date">'+dateStr+'</div><div style="display:flex;align-items:center;gap:.5rem"><div class="dj-entry-mood">'+(e.mood?MOODS[e.mood]:'')+'</div><button class="dj-entry-del" onclick="deleteEntry('+e.id+')"><i class="fas fa-trash"></i></button></div></div>'+(e.title?'<div class="dj-entry-title">'+e.title+'</div>':'')+'<div class="dj-entry-text">'+e.text+'</div>'+(e.tags.length?'<div class="dj-entry-tags">'+e.tags.map(t=>'<span class="dj-tag">'+t+'</span>').join('')+'</div>':'')+'</div>'
+      })}
+      document.getElementById('entryList').innerHTML=html;
+    }
+    render();
+  </script>
+</body>
+</html>

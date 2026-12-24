@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Converter - Convert Text Case Online | ToolsHub</title>
+  <meta name="description" content="Free online case converter. Convert text to uppercase, lowercase, title case, sentence case, camelCase, and more instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/case-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Case Converter - Convert Text Case Online","url":"https://kabirmahmud.xyz/tools/case-converter.html","description":"Free online case converter. Convert text to uppercase, lowercase, title case, sentence case, camelCase, and more instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Case Converter - Convert Text Case Online | ToolsHub">
+  <meta property="og:description" content="Free online case converter. Convert text to uppercase, lowercase, title case, sentence case, camelCase, and more instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/case-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Case%20Converter%20-%20Convert%20Text%20Case%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Case Converter - Convert Text Case Online | ToolsHub">
+  <meta name="twitter:description" content="Free online case converter. Convert text to uppercase, lowercase, title case, sentence case, camelCase, and more instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Case%20Converter%20-%20Convert%20Text%20Case%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-text-height"></i> Case Converter</h1>
+        <p>Convert your text to any case format instantly.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="caseInput"><i class="fas fa-pen"></i> Enter your text</label>
+          <textarea id="caseInput" placeholder="Type or paste text here..." oninput="convertCase()"></textarea>
+        </div>
+
+        <div class="form-row" style="margin-bottom:1.5rem;">
+          <div class="form-group">
+            <label>Convert to</label>
+            <select id="caseSelect" onchange="convertCase()">
+              <option value="upper">UPPERCASE</option>
+              <option value="lower">lowercase</option>
+              <option value="title">Title Case</option>
+              <option value="sentence">Sentence case</option>
+              <option value="camel">camelCase</option>
+              <option value="pascal">PascalCase</option>
+              <option value="snake">snake_case</option>
+              <option value="kebab">kebab-case</option>
+              <option value="toggle">tOGGLE cASE</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button class="tool-btn" onclick="copyResult()"><i class="fas fa-copy"></i> Copy Result</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Result</label>
+          <div class="tool-output" id="caseResult" style="min-height:100px;white-space:pre-wrap;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function convertCase() {
+      const text = document.getElementById('caseInput').value;
+      const type = document.getElementById('caseSelect').value;
+      let result = '';
+      switch (type) {
+        case 'upper': result = text.toUpperCase(); break;
+        case 'lower': result = text.toLowerCase(); break;
+        case 'title': result = text.replace(/\w\S*/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase()); break;
+        case 'sentence': result = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()); break;
+        case 'camel': result = text.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_, c) => c.toUpperCase()); break;
+        case 'pascal': result = text.replace(/(\w)(\w*)/g, (_, f, r) => f.toUpperCase() + r.toLowerCase()).replace(/[^a-zA-Z0-9]/g, ''); break;
+        case 'snake': result = text.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '').toLowerCase(); break;
+        case 'kebab': result = text.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '').toLowerCase(); break;
+        case 'toggle': result = text.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join(''); break;
+      }
+      document.getElementById('caseResult').textContent = result;
+    }
+    function copyResult() {
+      const text = document.getElementById('caseResult').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target.closest('button');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

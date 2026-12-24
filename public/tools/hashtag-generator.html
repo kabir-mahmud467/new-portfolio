@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashtag Generator - Generate Hashtags from Text | ToolsHub</title>
+  <meta name="description" content="Free online hashtag generator. Generate relevant trending hashtags from your keywords. Perfect for social media Instagram TikTok and Twitter.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/hashtag-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hashtag Generator - Generate Hashtags from Text Online","url":"https://kabirmahmud.xyz/tools/hashtag-generator.html","description":"Free online hashtag generator. Generate relevant trending hashtags from your keywords. Perfect for social media Instagram TikTok and Twitter.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hashtag Generator - Generate Hashtags from Text Online | ToolsHub">
+  <meta property="og:description" content="Free online hashtag generator. Generate relevant trending hashtags from your keywords. Perfect for social media Instagram TikTok and Twitter.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/hashtag-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Hashtag%20Generator%20-%20Generate%20Hashtags%20from%20Text%20Online%20%7C%20Too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hashtag Generator - Generate Hashtags from Text Online | ToolsHub">
+  <meta name="twitter:description" content="Free online hashtag generator. Generate relevant trending hashtags from your keywords. Perfect for social media Instagram TikTok and Twitter.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Hashtag%20Generator%20-%20Generate%20Hashtags%20from%20Text%20Online%20%7C%20Too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-hashtag"></i> Hashtag Generator</h1>
+        <p>Free online hashtag generator. Generate relevant trending hashtags from your keywords. Perfect for social media Instagram TikTok and Twitter.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="htInput"><i class="fas fa-pen"></i> Keywords (comma or space separated)</label>
+    <textarea id="htInput" placeholder="coffee, morning, breakfast" rows="3"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+    <button class="tool-btn" onclick="genHashtags()"><i class="fas fa-sync"></i> Generate Hashtags</button>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="htCamelCase" checked /> CamelCase</label>
+  </div>
+  <div id="htResult" class="tool-output" style="font-family:monospace;font-size:0.95rem;line-height:2;"></div>
+  <button class="tool-btn" onclick="copyHT(this)"><i class="fas fa-copy"></i> Copy Hashtags</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var htSuffixes=["love","life","daily","ideas","tips","goals","vibes","time","style","world","magic","moments","gram","pics","day","addict","fanatic","lover","holic","nation"];
+function genHashtags(){
+  var t=document.getElementById("htInput").value.trim();
+  if(!t){document.getElementById("htResult").textContent="Enter keywords first.";window._htText="";return;}
+  var kws=t.split(/[,\s]+/).filter(function(k){return k.trim();});
+  var cc=document.getElementById("htCamelCase").checked;
+  var r=[];var seen={};
+  for(var i=0;i<kws.length;i++){
+    var kw=kws[i].toLowerCase().replace(/[^a-z0-9]/g,"");
+    if(!kw)continue;
+    var tag=cc?kw.charAt(0).toUpperCase()+kw.slice(1):kw;
+    var h="#"+tag;if(!seen[h]){seen[h]=true;r.push(h);}
+    for(var j=0;j<3;j++){
+      var s=htSuffixes[Math.floor(Math.random()*htSuffixes.length)];
+      var combo=cc?kw.charAt(0).toUpperCase()+kw.slice(1)+s.charAt(0).toUpperCase()+s.slice(1):kw+s;
+      var h2="#"+combo;if(!seen[h2]){seen[h2]=true;r.push(h2);}
+    }
+  }
+  document.getElementById("htResult").textContent=r.join(" ");window._htText=r.join("\n");
+}
+function copyHT(b){if(!window._htText)return;window.copyFeedback(b,window._htText);}
+  </script>
+</body>
+</html>

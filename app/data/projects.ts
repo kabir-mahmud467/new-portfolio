@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "No cookies, no analytics, no tracking"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/period-tracker.html"
+      "live": "/tools/period-tracker.html"
     },
     "featured": true,
     "moon": {
@@ -139,7 +139,7 @@ export const projects: Project[] = [
       "Session history retained across browser restarts"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/pomodoro-timer.html"
+      "live": "/tools/pomodoro-timer.html"
     },
     "featured": false,
     "moon": {
@@ -181,7 +181,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/expense-tracker.html"
+      "live": "/tools/expense-tracker.html"
     },
     "featured": false,
     "moon": {
@@ -221,7 +221,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/markdown-editor.html"
+      "live": "/tools/markdown-editor.html"
     },
     "featured": false,
     "moon": {
@@ -261,7 +261,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/color-palette.html"
+      "live": "/tools/color-palette.html"
     },
     "featured": false,
     "moon": {
@@ -302,7 +302,7 @@ export const projects: Project[] = [
       "Keyboard rendering < 16ms"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/typing-speed-test.html"
+      "live": "/tools/typing-speed-test.html"
     },
     "featured": false,
     "moon": {
@@ -343,7 +343,7 @@ export const projects: Project[] = [
       "Export/import preserves all data"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/bookshelf-organizer.html"
+      "live": "/tools/bookshelf-organizer.html"
     },
     "featured": false,
     "moon": {
@@ -384,7 +384,7 @@ export const projects: Project[] = [
       "Handles 20+ habits with daily data for a year"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/habit-tracker.html"
+      "live": "/tools/habit-tracker.html"
     },
     "featured": true,
     "moon": {
@@ -425,7 +425,7 @@ export const projects: Project[] = [
       "Works offline"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/calorie-tracker.html"
+      "live": "/tools/calorie-tracker.html"
     },
     "featured": false,
     "moon": {
@@ -465,7 +465,7 @@ export const projects: Project[] = [
       "< 4KB total page weight"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/sleep-calculator.html"
+      "live": "/tools/sleep-calculator.html"
     },
     "featured": false,
     "moon": {
@@ -506,7 +506,7 @@ export const projects: Project[] = [
       "Works offline"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/daily-journal.html"
+      "live": "/tools/daily-journal.html"
     },
     "featured": false,
     "moon": {
@@ -547,7 +547,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/water-intake-tracker.html"
+      "live": "/tools/water-intake-tracker.html"
     },
     "featured": false,
     "moon": {
@@ -588,7 +588,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/mood-tracker.html"
+      "live": "/tools/mood-tracker.html"
     },
     "featured": false,
     "moon": {
@@ -629,7 +629,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/goal-tracker.html"
+      "live": "/tools/goal-tracker.html"
     },
     "featured": false,
     "moon": {
@@ -670,7 +670,7 @@ export const projects: Project[] = [
       "Works offline"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/expense-splitter.html"
+      "live": "/tools/expense-splitter.html"
     },
     "featured": false,
     "moon": {
@@ -711,7 +711,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/weekly-planner.html"
+      "live": "/tools/weekly-planner.html"
     },
     "featured": false,
     "moon": {
@@ -753,7 +753,7 @@ export const projects: Project[] = [
       "Zero network requests"
     ],
     "links": {
-      "live": "https://tools.kabirmahmud.xyz/tools/body-measurement-tracker.html"
+      "live": "/tools/body-measurement-tracker.html"
     },
     "featured": false,
     "moon": {

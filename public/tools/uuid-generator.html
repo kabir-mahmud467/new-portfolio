@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UUID Generator - Generate UUID v4 & v7 Online | ToolsHub</title>
+  <meta name="description" content="Free online UUID generator. Generate random UUID v4 and v7 identifiers for your projects. Copy with one click.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/uuid-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UUID Generator - Generate UUID v4 & v7 Online","url":"https://kabirmahmud.xyz/tools/uuid-generator.html","description":"Free online UUID generator. Generate random UUID v4 and v7 identifiers for your projects. Copy with one click.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UUID Generator - Generate UUID v4 &amp; v7 Online | ToolsHub">
+  <meta property="og:description" content="Free online UUID generator. Generate random UUID v4 and v7 identifiers for your projects. Copy with one click.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/uuid-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=UUID%20Generator%20-%20Generate%20UUID%20v4%20%26%20v7%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UUID Generator - Generate UUID v4 &amp; v7 Online | ToolsHub">
+  <meta name="twitter:description" content="Free online UUID generator. Generate random UUID v4 and v7 identifiers for your projects. Copy with one click.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=UUID%20Generator%20-%20Generate%20UUID%20v4%20%26%20v7%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-fingerprint"></i> UUID Generator</h1>
+        <p>Generate UUID v4 and v7 identifiers for your projects. Copy with one click.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label><i class="fas fa-sliders"></i> Options</label>
+          <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:center;margin-bottom:0.5rem;">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="radio" name="uuidVersion" value="v4" checked> UUID v4 (Random)
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="radio" name="uuidVersion" value="v7"> UUID v7 (Time-based)
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:0.5rem;">
+              <i class="fas fa-hashtag"></i> Quantity:
+              <input type="number" id="uuidQuantity" min="1" max="10" value="1" style="width:70px;padding:0.4rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:var(--text-light);">
+            </label>
+            <button class="tool-btn" onclick="generateUUIDs()"><i class="fas fa-play"></i> Generate</button>
+          </div>
+        </div>
+
+        <div id="uuidOutput" class="tool-output" style="margin-top:1rem;">
+          <p style="color:var(--text-muted);text-align:center;">Click Generate to create UUIDs</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function uuidV4() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+
+    function uuidV7() {
+      const now = Date.now();
+      const hex = now.toString(16).padStart(12, '0');
+      const rand1 = Math.random().toString(16).substring(2, 6).padStart(4, '0');
+      const rand2 = Math.random().toString(16).substring(2, 6).padStart(4, '0');
+      const rand3 = Math.random().toString(16).substring(2, 6).padStart(4, '0');
+      const rand4 = Math.random().toString(16).substring(2, 6).padStart(4, '0');
+      return hex.substring(0, 8) + '-' + hex.substring(8, 12) + '-7' + rand1.substring(1) + '-' + (Math.random() * 0x3fff | 0x8000).toString(16) + '-' + rand2 + rand3 + rand4;
+    }
+
+    function generateUUIDs() {
+      const version = document.querySelector('input[name="uuidVersion"]:checked').value;
+      const quantity = parseInt(document.getElementById('uuidQuantity').value) || 1;
+      const output = document.getElementById('uuidOutput');
+      output.innerHTML = '';
+      const genFn = version === 'v4' ? uuidV4 : uuidV7;
+      for (let i = 0; i < quantity; i++) {
+        const uuid = genFn();
+        const div = document.createElement('div');
+        div.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.6rem 0.8rem;margin-bottom:0.5rem;background:rgba(255,255,255,0.05);border-radius:8px;font-family:monospace;font-size:0.9rem;';
+        div.innerHTML = '<span style="color:var(--text-light);word-break:break-all;">' + uuid + '</span><button class="tool-btn-outline" style="padding:0.35rem 0.75rem;font-size:0.8rem;flex-shrink:0;" onclick="copyUUID(this,\'' + uuid + '\')"><i class="fas fa-copy"></i></button>';
+        output.appendChild(div);
+      }
+    }
+
+    function copyUUID(btn, uuid) {
+      navigator.clipboard.writeText(uuid).catch(function() {});
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i>';
+      setTimeout(function() { btn.innerHTML = original; }, 1500);
+    }
+  </script>
+</body>
+</html>

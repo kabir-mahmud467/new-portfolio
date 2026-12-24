@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator - Calculate Your Grade Point Ave.. | ToolsHub</title>
+  <meta name="description" content="Free online GPA calculator. Calculate your semester and cumulative GPA. Add multiple courses with grades and credits to compute your grade point average.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/gpa-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GPA Calculator - Calculate Your Grade Point Average Online","url":"https://kabirmahmud.xyz/tools/gpa-calculator.html","description":"Free online GPA calculator. Calculate your semester and cumulative GPA. Add multiple courses with grades and credits to compute your grade point average.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GPA Calculator - Calculate Your Grade Point Average Online | ToolsHub">
+  <meta property="og:description" content="Free online GPA calculator. Calculate your semester and cumulative GPA. Add multiple courses with grades and credits to compute your grade point average.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/gpa-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=GPA%20Calculator%20-%20Calculate%20Your%20Grade%20Point%20Average%20Online%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GPA Calculator - Calculate Your Grade Point Average Online | ToolsHub">
+  <meta name="twitter:description" content="Free online GPA calculator. Calculate your semester and cumulative GPA. Add multiple courses with grades and credits to compute your grade point average.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=GPA%20Calculator%20-%20Calculate%20Your%20Grade%20Point%20Average%20Online%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-graduation-cap"></i> GPA Calculator</h1>
+        <p>Free online GPA calculator. Calculate your semester and cumulative GPA. Add multiple courses with grades and credits to compute your grade point average.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div id="gpaCourses">
+    <div class="gpa-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 30px;gap:0.5rem;margin-bottom:0.5rem;align-items:center;">
+      <input type="text" placeholder="Course Name" class="gpa-name" style="width:100%;padding:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:var(--text-light);" />
+      <select class="gpa-grade" style="padding:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:var(--text-light);">
+        <option value="4.0">A</option><option value="3.7">A-</option><option value="3.3">B+</option><option value="3.0">B</option>
+        <option value="2.7">B-</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C-</option>
+        <option value="1.3">D+</option><option value="1.0">D</option><option value="0.0">F</option>
+      </select>
+      <input type="number" placeholder="Credits" class="gpa-credits" value="3" min="0" max="10" style="width:100%;padding:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:var(--text-light);" />
+      <button class="tool-btn-outline" onclick="removeGpaRow(this)" style="padding:0.4rem 0.6rem;font-size:0.8rem;"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="addGpaRow()"><i class="fas fa-plus"></i> Add Course</button>
+    <button class="tool-btn-outline" onclick="calcGPA()"><i class="fas fa-calculator"></i> Calculate GPA</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Results</label>
+    <div id="gpaResult" class="tool-output" style="font-size:1.2rem;line-height:1.8;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyGPA(this)"><i class="fas fa-copy"></i> Copy Results</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function addGpaRow() {
+  var div = document.createElement("div");
+  div.className = "gpa-row";
+  div.style.cssText = "display:grid;grid-template-columns:2fr 1fr 1fr 30px;gap:0.5rem;margin-bottom:0.5rem;align-items:center;";\n    // Mobile: gpa-row handled by global CSS
+  div.innerHTML = '<input type="text" placeholder="Course Name" class="gpa-name" style="width:100%;padding:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:var(--text-light);" />' +
+    '<select class="gpa-grade" style="padding:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:var(--text-light);">' +
+    '<option value="4.0">A</option><option value="3.7">A-</option><option value="3.3">B+</option><option value="3.0">B</option>' +
+    '<option value="2.7">B-</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C-</option>' +
+    '<option value="1.3">D+</option><option value="1.0">D</option><option value="0.0">F</option></select>' +
+    '<input type="number" placeholder="Credits" class="gpa-credits" value="3" min="0" max="10" style="width:100%;padding:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:var(--text-light);" />' +
+    '<button class="tool-btn-outline" onclick="removeGpaRow(this)" style="padding:0.4rem 0.6rem;font-size:0.8rem;"><i class="fas fa-times"></i></button>';
+  document.getElementById("gpaCourses").appendChild(div);
+}
+function removeGpaRow(btn) {
+  var row = btn.parentElement;
+  if (document.querySelectorAll(".gpa-row").length > 1) row.remove();
+}
+function calcGPA() {
+  var rows = document.querySelectorAll(".gpa-row");
+  var totalPoints = 0, totalCredits = 0;
+  rows.forEach(function(r) {
+    var grade = parseFloat(r.querySelector(".gpa-grade").value);
+    var credits = parseFloat(r.querySelector(".gpa-credits").value) || 0;
+    totalPoints += grade * credits;
+    totalCredits += credits;
+  });
+  var gpa = totalCredits > 0 ? (totalPoints / totalCredits) : 0;
+  document.getElementById("gpaResult").textContent = "GPA: " + gpa.toFixed(2) + "\nTotal Credits: " + totalCredits.toFixed(0) + "\nGrade Points: " + totalPoints.toFixed(1);
+  window._gpaText = "GPA: " + gpa.toFixed(2) + "\nTotal Credits: " + totalCredits.toFixed(0) + "\nGrade Points: " + totalPoints.toFixed(1);
+}
+function copyGPA(btn) {
+  if (!window._gpaText) return;
+  window.copyFeedback(btn, window._gpaText);
+}
+  </script>
+</body>
+</html>

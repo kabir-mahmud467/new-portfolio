@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Word Converter - Extract Text from PDF | ToolsHub</title>
+  <meta name="description" content="Free online PDF to Word converter. Upload a PDF, extract text content, edit it, and download as a DOCX file.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-to-word.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    .upload-zone { border: 2px dashed rgba(255,255,255,0.2); border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; transition: border-color 0.3s; }
+    .upload-zone:hover { border-color: var(--accent); }
+    .upload-zone.dragover { border-color: var(--accent); background: rgba(99,102,241,0.05); }
+    .upload-zone i { font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .upload-zone p { color: var(--text-muted); }
+    .file-info { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: rgba(255,255,255,0.05); border-radius: 8px; margin: 1rem 0; }
+    .file-info .name { flex: 1; color: var(--text-light); }
+    .file-info .size { color: var(--text-muted); font-size: 0.85rem; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Word Converter - Extract Text from PDF","url":"https://kabirmahmud.xyz/tools/pdf-to-word.html","description":"Free online PDF to Word converter. Upload a PDF, extract text content, edit it, and download as a DOCX file.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF to Word Converter - Extract Text from PDF | ToolsHub">
+  <meta property="og:description" content="Free online PDF to Word converter. Upload a PDF, extract text content, edit it, and download as a DOCX file.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-to-word.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20to%20Word%20Converter%20-%20Extract%20Text%20from%20PDF%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to Word Converter - Extract Text from PDF | ToolsHub">
+  <meta name="twitter:description" content="Free online PDF to Word converter. Upload a PDF, extract text content, edit it, and download as a DOCX file.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20to%20Word%20Converter%20-%20Extract%20Text%20from%20PDF%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-pdf"></i> PDF to Word Converter</h1>
+        <p>Upload a PDF file to extract its text content. Edit the extracted text and download as a DOCX file.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('pdfFile').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p><strong>Click to upload</strong> or drag and drop a PDF file here</p>
+          <p style="font-size:0.85rem;">PDF files only</p>
+        </div>
+        <input type="file" id="pdfFile" accept=".pdf" style="display:none;" onchange="handleFile(this.files[0])">
+
+        <div id="fileInfo" class="file-info" style="display:none;"></div>
+
+        <div id="extractSection" style="display:none;">
+          <div class="form-group">
+            <label for="extractedText"><i class="fas fa-file-alt"></i> Extracted Text <span style="font-weight:normal;color:var(--text-muted);font-size:0.85rem;">(you can edit this)</span></label>
+            <textarea id="extractedText" placeholder="Extracted text will appear here..." rows="12"></textarea>
+          </div>
+
+          <div id="extractStatus" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:0.5rem;">
+            <i class="fas fa-spinner fa-spin"></i> Extracting text...
+          </div>
+
+          <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="downloadDocx()"><i class="fas fa-file-word"></i> Download as DOCX</button>
+            <button class="btn-primary" onclick="copyExtracted()"><i class="fas fa-copy"></i> Copy Text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let currentFile = null;
+
+    const dropZone = document.getElementById('uploadZone');
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type === 'application/pdf') handleFile(file);
+    });
+
+    function handleFile(file) {
+      if (!file || file.type !== 'application/pdf') return;
+      currentFile = file;
+      document.getElementById('fileInfo').style.display = 'flex';
+      document.getElementById('fileInfo').innerHTML = `
+        <i class="fas fa-file-pdf" style="font-size:1.5rem;color:var(--accent);"></i>
+        <span class="name">${file.name}</span>
+        <span class="size">${(file.size / 1024).toFixed(1)} KB</span>
+        <button class="btn-primary" style="padding:0.3rem 0.6rem;font-size:0.8rem;" onclick="document.getElementById('pdfFile').value='';currentFile=null;document.getElementById('extractSection').style.display='none';document.getElementById('fileInfo').style.display='none'"><i class="fas fa-times"></i></button>
+      `;
+      extractText(file);
+    }
+
+    function extractText(file) {
+      document.getElementById('extractSection').style.display = 'block';
+      document.getElementById('extractStatus').style.display = 'block';
+      document.getElementById('extractStatus').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Extracting text...';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const pdfData = new Uint8Array(e.target.result);
+        let text = '';
+
+        try {
+          text = pdfParse(pdfData);
+        } catch(err) {
+          text = 'Could not parse PDF text. The PDF may be scanned or contain only images.\n\nError: ' + err.message;
+        }
+
+        document.getElementById('extractedText').value = text;
+        document.getElementById('extractStatus').style.display = 'none';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function pdfParse(data) {
+      const text = new TextDecoder('utf-8').decode(data);
+      const lines = [];
+      const streamRegex = /stream\s*([\s\S]*?)\s*endstream/g;
+      const textRegex = /\((.*?)\)/g;
+      const tjRegex = /\[(.*?)\]\s*TJ/g;
+      const TjRegex = /\((.*?)\)\s*Tj/g;
+
+      let match;
+      while ((match = streamRegex.exec(text)) !== null) {
+        let streamContent = match[1];
+
+        let tjMatch;
+        while ((tjMatch = tjRegex.exec(streamContent)) !== null) {
+          const arrStr = tjMatch[1];
+          const parts = arrStr.match(/\((.*?)\)/g);
+          if (parts) {
+            parts.forEach(p => {
+              const clean = p.slice(1, -1)
+                .replace(/\\(.)/g, '$1')
+                .replace(/\\n/g, '\n')
+                .replace(/\\r/g, '\r');
+              if (clean.trim()) lines.push(clean);
+            });
+          }
+        }
+
+        let tJMatch;
+        while ((tJMatch = TjRegex.exec(streamContent)) !== null) {
+          const clean = tJMatch[1]
+            .replace(/\\(.)/g, '$1')
+            .replace(/\\n/g, '\n')
+            .replace(/\\r/g, '\r');
+          if (clean.trim()) lines.push(clean);
+        }
+      }
+
+      if (lines.length === 0) {
+        const plainTextMatch = data.slice(0, 5000);
+        const decoder = new TextDecoder('utf-8');
+        const header = decoder.decode(plainTextMatch);
+        if (header.includes('PDF') || header.includes('%PDF')) {
+          return 'This PDF appears to be primarily image-based or uses advanced encoding. Text extraction may be limited.\n\nRaw content preview:\n' + header.substring(0, 2000).replace(/[^\x20-\x7E\n\r]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        return 'No extractable text found in this PDF.';
+      }
+
+      return lines.join(' ');
+    }
+
+    function downloadDocx() {
+      const text = document.getElementById('extractedText').value;
+      if (!text) return;
+
+      const zip = new JSZip();
+      const escapedText = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p>
+      <w:r>
+        <w:t>${escapedText.replace(/\n/g, '</w:t></w:r></w:p><w:p><w:r><w:t>')}</w:t>
+      </w:r>
+    </w:p>
+  </w:body>
+</w:document>`;
+
+      zip.file('word/document.xml', docXml);
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+      zip.file('_rels/.rels', relsXml);
+
+      const contentTypeXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+      zip.file('[Content_Types].xml', contentTypeXml);
+
+      zip.generateAsync({ type: 'blob' }).then(content => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(content);
+        link.download = (currentFile ? currentFile.name.replace('.pdf', '') : 'converted') + '.docx';
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+    }
+
+    function copyExtracted() {
+      const text = document.getElementById('extractedText').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('#extractSection .btn-row .btn-primary:last-child');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy Text'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

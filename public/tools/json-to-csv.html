@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON to CSV - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online JSON to CSV converter. Convert JSON arrays to CSV format for spreadsheets.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/json-to-csv.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to CSV - ToolsHub","url":"https://kabirmahmud.xyz/tools/json-to-csv.html","description":"Free online JSON to CSV converter. Convert JSON arrays to CSV format for spreadsheets.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON to CSV - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online JSON to CSV converter. Convert JSON arrays to CSV format for spreadsheets.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/json-to-csv.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20to%20CSV%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON to CSV - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online JSON to CSV converter. Convert JSON arrays to CSV format for spreadsheets.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20to%20CSV%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-code"></i> JSON to CSV</h1>
+        <p>Convert JSON data to CSV format for spreadsheets and data analysis.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-upload"></i> Upload JSON File</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="jsonFileInput" accept=".json" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose a JSON file...</span>
+            <button class="file-input-browse" onclick="document.getElementById('jsonFileInput').click()">Browse</button>
+          </div>
+        </div>
+        <div class="tool-divider"><span>or</span></div>
+        <div class="tool-form-group">
+          <label class="tool-label">Paste JSON Data</label>
+          <textarea id="jsonTextarea" class="tool-textarea" rows="6" placeholder='[{"name":"John","age":30},{"name":"Jane","age":25}]'></textarea>
+        </div>
+        <div class="tool-form-row">
+          <div class="tool-form-group">
+            <label class="tool-label">CSV Delimiter</label>
+            <select id="delimiterSelect" class="tool-select">
+              <option value=",">Comma (,)</option>
+              <option value="\t">Tab</option>
+              <option value=";">Semicolon (;)</option>
+              <option value="|">Pipe (|)</option>
+            </select>
+          </div>
+          <div class="tool-form-group">
+            <label class="tool-label">Include Headers</label>
+            <label class="tool-checkbox">
+              <input type="checkbox" id="includeHeaders" checked>
+              <span class="checkmark"></span>
+              Yes
+            </label>
+          </div>
+        </div>
+        <div class="tool-form-group">
+          <label class="tool-checkbox">
+            <input type="checkbox" id="flattenNested">
+            <span class="checkmark"></span>
+            Flatten nested objects (dot notation)
+          </label>
+        </div>
+        <div class="tool-form-group">
+          <button id="convertBtn" class="tool-btn tool-btn-primary"><i class="fas fa-play"></i> Convert to CSV</button>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">CSV Output</label>
+            <pre id="csvOutput" class="tool-pre"></pre>
+          </div>
+          <div class="tool-form-row">
+            <div class="tool-form-group">
+              <button id="copyBtn" class="tool-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <div class="tool-form-group">
+              <button id="downloadBtn" class="tool-btn"><i class="fas fa-download"></i> Download CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const jsonFileInput = document.getElementById('jsonFileInput');
+      const jsonTextarea = document.getElementById('jsonTextarea');
+      const delimiterSelect = document.getElementById('delimiterSelect');
+      const includeHeaders = document.getElementById('includeHeaders');
+      const flattenNested = document.getElementById('flattenNested');
+      const convertBtn = document.getElementById('convertBtn');
+      const csvOutput = document.getElementById('csvOutput');
+      const resultContainer = document.getElementById('resultContainer');
+      const copyBtn = document.getElementById('copyBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      function escapeCsv(val){
+        if(val === null || val === undefined) return '';
+        const s = String(val);
+        if(s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')){
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function flatten(obj, prefix, result){
+        for(const key in obj){
+          if(!obj.hasOwnProperty || Object.prototype.hasOwnProperty.call(obj, key)){
+            const val = obj[key];
+            const newKey = prefix ? prefix + '.' + key : key;
+            if(val !== null && typeof val === 'object' && !Array.isArray(val)){
+              flatten(val, newKey, result);
+            } else {
+              result[newKey] = val;
+            }
+          }
+        }
+        return result;
+      }
+
+      function convert(){
+        const text = jsonTextarea.value.trim();
+        if(!text){
+          alert('Paste JSON data or upload a file first.');
+          return;
+        }
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch(e){
+          alert('Invalid JSON: ' + e.message);
+          return;
+        }
+        if(!Array.isArray(data)){
+          data = [data];
+        }
+        if(data.length === 0){
+          alert('JSON array is empty.');
+          return;
+        }
+        const flattenEnabled = flattenNested.checked;
+        let allKeys = [];
+        const rows = data.map(item => {
+          if(flattenEnabled && typeof item === 'object' && item !== null){
+            return flatten(item, '', {});
+          }
+          return item;
+        });
+        const keySet = new Set();
+        rows.forEach(row => {
+          if(typeof row === 'object' && row !== null){
+            Object.keys(row).forEach(k => keySet.add(k));
+          }
+        });
+        allKeys = Array.from(keySet);
+        const delim = delimiterSelect.value === '\t' ? '\t' : delimiterSelect.value;
+        let csv = '';
+        if(includeHeaders.checked){
+          csv += allKeys.map(k => escapeCsv(k)).join(delim) + '\n';
+        }
+        rows.forEach(row => {
+          if(typeof row === 'object' && row !== null){
+            csv += allKeys.map(k => escapeCsv(row[k])).join(delim) + '\n';
+          } else {
+            csv += escapeCsv(row) + '\n';
+          }
+        });
+        csvOutput.textContent = csv;
+        resultContainer.style.display = 'block';
+        resultContainer.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+
+      convertBtn.addEventListener('click', convert);
+
+      jsonFileInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        filePlaceholder.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          jsonTextarea.value = ev.target.result;
+          convert();
+        };
+        reader.readAsText(file);
+      });
+
+      copyBtn.addEventListener('click', function(){
+        navigator.clipboard.writeText(csvOutput.textContent).then(() => {
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(() => { copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 2000);
+        });
+      });
+
+      downloadBtn.addEventListener('click', function(){
+        const a = document.createElement('a');
+        a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvOutput.textContent);
+        a.download = 'output.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    })();
+  </script>
+</body>
+</html>

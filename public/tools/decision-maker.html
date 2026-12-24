@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker - Make Random Decisions Online | ToolsHub</title>
+  <meta name="description" content="Free online decision maker. Enter your options and let the random picker decide for you. Perfect for choosing what to eat where to go or what to do.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/decision-maker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Decision Maker - Make Random Decisions Online","url":"https://kabirmahmud.xyz/tools/decision-maker.html","description":"Free online decision maker. Enter your options and let the random picker decide for you. Perfect for choosing what to eat where to go or what to do.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Decision Maker - Make Random Decisions Online | ToolsHub">
+  <meta property="og:description" content="Free online decision maker. Enter your options and let the random picker decide for you. Perfect for choosing what to eat where to go or what to do.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/decision-maker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Decision%20Maker%20-%20Make%20Random%20Decisions%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decision Maker - Make Random Decisions Online | ToolsHub">
+  <meta name="twitter:description" content="Free online decision maker. Enter your options and let the random picker decide for you. Perfect for choosing what to eat where to go or what to do.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Decision%20Maker%20-%20Make%20Random%20Decisions%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-random"></i> Decision Maker</h1>
+        <p>Free online decision maker. Enter your options and let the random picker decide for you. Perfect for choosing what to eat where to go or what to do.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="decInput"><i class="fas fa-list"></i> Enter Choices (one per line)</label>
+    <textarea id="decInput" placeholder="Pizza
+Sushi
+Burgers
+Tacos" rows="6"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="pickChoice()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-dice"></i> Pick for Me!</button>
+    <button class="tool-btn-outline" onclick="clearDecisions()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="decResult" class="tool-output" style="font-size:1.8rem;font-weight:700;text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center;"></div>
+  <div id="decAllOptions" style="color:var(--text-muted);font-size:0.85rem;text-align:center;margin-top:0.5rem;"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function pickChoice(){
+  var t=document.getElementById("decInput").value;
+  if(!t){document.getElementById("decResult").textContent="Enter some choices first!";document.getElementById("decResult").style.color="var(--text-muted)";document.getElementById("decAllOptions").textContent="";return;}
+  var c=t.split("\n").filter(function(x){return x.trim();});
+  if(!c.length) return;
+  var pick=c[Math.floor(Math.random()*c.length)];
+  var el=document.getElementById("decResult");
+  el.textContent=pick+"!";el.style.color="#00cec9";
+  document.getElementById("decAllOptions").textContent="Options: "+c.join(", ");
+}
+function clearDecisions(){document.getElementById("decInput").value="";document.getElementById("decResult").textContent="Enter your choices above and click Pick!";document.getElementById("decResult").style.color="var(--text-muted)";document.getElementById("decAllOptions").textContent="";}
+  </script>
+</body>
+</html>

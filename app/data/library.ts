@@ -8,7 +8,7 @@ export type Tool = { name: string; href: string; icon?: string };
 export type ToolCategory = { name: string; icon: string; tools: Tool[] };
 
 /** Where the standalone client-side tools live. */
-export const TOOLS_ORIGIN = "https://tools.kabirmahmud.xyz";
+export const TOOLS_ORIGIN = "https://kabirmahmud.xyz";
 
 export const toolCategories: ToolCategory[] = [
   {

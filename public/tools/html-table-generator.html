@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Table Generator - Create HTML Tables from.. | ToolsHub</title>
+  <meta name="description" content="Free online HTML table generator. Paste CSV or tabular data and generate clean HTML tables with customizable styling. Copy the code or preview instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/html-table-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HTML Table Generator - Create HTML Tables from Data Online","url":"https://kabirmahmud.xyz/tools/html-table-generator.html","description":"Free online HTML table generator. Paste CSV or tabular data and generate clean HTML tables with customizable styling. Copy the code or preview instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HTML Table Generator - Create HTML Tables from Data Online | ToolsHub">
+  <meta property="og:description" content="Free online HTML table generator. Paste CSV or tabular data and generate clean HTML tables with customizable styling. Copy the code or preview instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/html-table-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20Table%20Generator%20-%20Create%20HTML%20Tables%20from%20Data%20Online%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML Table Generator - Create HTML Tables from Data Online | ToolsHub">
+  <meta name="twitter:description" content="Free online HTML table generator. Paste CSV or tabular data and generate clean HTML tables with customizable styling. Copy the code or preview instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20Table%20Generator%20-%20Create%20HTML%20Tables%20from%20Data%20Online%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-table"></i> HTML Table Generator</h1>
+        <p>Free online HTML table generator. Paste CSV or tabular data and generate clean HTML tables with customizable styling. Copy the code or preview instantly.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="tableInput"><i class="fas fa-paste"></i> Paste Data (CSV, TSV, or space-separated)</label>
+    <textarea id="tableInput" placeholder="Name, Age, City&#10;John, 30, New York&#10;Jane, 25, London" rows="6"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+    <button class="tool-btn" onclick="generateTable()"><i class="fas fa-table"></i> Generate Table</button>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="tableBordered" checked /> Bordered</label>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="tableStriped" checked /> Striped</label>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="tableHeader" checked /> Header Row</label>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-eye"></i> Preview</label>
+    <div id="tablePreview" style="overflow-x:auto;margin-bottom:1rem;"></div>
+  </div>
+  <div class="form-group">
+    <label for="tableCode"><i class="fas fa-code"></i> HTML Code</label>
+    <textarea id="tableCode" rows="6" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyTableCode(this)"><i class="fas fa-copy"></i> Copy HTML</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function generateTable() {
+  var text = document.getElementById("tableInput").value.trim();
+  if (!text) { document.getElementById("tablePreview").innerHTML = ""; document.getElementById("tableCode").value = ""; window._tableCode = ""; return; }
+  var lines = text.split("\n").filter(function(l){return l.trim();});
+  if (!lines.length) return;
+  var sep = text.indexOf("\t") > -1 ? "\t" : (text.indexOf("|") > -1 ? "|" : ",");
+  var bordered = document.getElementById("tableBordered").checked;
+  var striped = document.getElementById("tableStriped").checked;
+  var header = document.getElementById("tableHeader").checked;
+  var style = "border-collapse:collapse;width:100%;font-size:0.9rem;";
+  if (bordered) style += "border:1px solid #ddd;";
+  var thStyle = "background:#6c5ce7;color:#fff;padding:8px 12px;text-align:left;" + (bordered?"border:1px solid #555;":"");
+  var tdStyle = "padding:8px 12px;" + (bordered?"border:1px solid #ddd;":"");
+  var html = "<table style=\"" + style + "\">";
+  var startRow = 0;
+  if (header && lines.length > 0) {
+    var headers = lines[0].split(sep).map(function(h){return h.trim();});
+    html += "<thead><tr>";
+    headers.forEach(function(h){html += "<th style=\"" + thStyle + "\">" + escCell(h) + "</th>";});
+    html += "</tr></thead>";
+    startRow = 1;
+  }
+  html += "<tbody>";
+  for (var i = startRow; i < lines.length; i++) {
+    var cells = lines[i].split(sep).map(function(c){return c.trim();});
+    var bg = striped && (i - startRow) % 2 === 1 ? "background:#f5f5f5;" : "";
+    html += "<tr style=\"" + bg + "\">";
+    cells.forEach(function(c){html += "<td style=\"" + tdStyle + bg + "\">" + escCell(c) + "</td>";});
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  document.getElementById("tablePreview").innerHTML = html;
+  var code = escHtml(html);
+  document.getElementById("tableCode").value = code;
+  window._tableCode = code;
+}
+function escCell(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyTableCode(btn){if(!window._tableCode)return;window.copyFeedback(btn,window._tableCode);}
+  </script>
+</body>
+</html>

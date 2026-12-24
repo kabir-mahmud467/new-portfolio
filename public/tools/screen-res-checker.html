@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Resolution Checker - Check Your Screen R.. | ToolsHub</title>
+  <meta name="description" content="Free online screen resolution checker. Instantly detect your screen resolution viewport size color depth pixel ratio and device info. Test display capabilities.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/screen-res-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Screen Resolution Checker - Check Your Screen Resolution Online","url":"https://kabirmahmud.xyz/tools/screen-res-checker.html","description":"Free online screen resolution checker. Instantly detect your screen resolution viewport size color depth pixel ratio and device info. Test display capabilities.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Screen Resolution Checker - Check Your Screen Resolution Online | ToolsHub">
+  <meta property="og:description" content="Free online screen resolution checker. Instantly detect your screen resolution viewport size color depth pixel ratio and device info. Test display capabilities.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/screen-res-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Screen%20Resolution%20Checker%20-%20Check%20Your%20Screen%20Resolution%20Onl">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Screen Resolution Checker - Check Your Screen Resolution Online | ToolsHub">
+  <meta name="twitter:description" content="Free online screen resolution checker. Instantly detect your screen resolution viewport size color depth pixel ratio and device info. Test display capabilities.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Screen%20Resolution%20Checker%20-%20Check%20Your%20Screen%20Resolution%20Onl">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-desktop"></i> Screen Resolution Checker</h1>
+        <p>Free online screen resolution checker. Instantly detect your screen resolution viewport size color depth pixel ratio and device info. Test display capabilities.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:1rem 0;">
+    <div style="font-size:3rem;font-weight:700;color:var(--primary);margin-bottom:1rem;" id="srRes">1920 x 1080</div>
+    <p style="color:var(--text-muted);margin-bottom:2rem;" id="srDesc">Your screen resolution</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;" id="srInfo">
+      <div class="glass-card" style="padding:1.2rem;"><div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Viewport</div><div style="font-size:1.1rem;font-weight:600;margin-top:0.3rem;" id="srViewport">--</div></div>
+      <div class="glass-card" style="padding:1.2rem;"><div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Device Pixel Ratio</div><div style="font-size:1.1rem;font-weight:600;margin-top:0.3rem;" id="srDPR">--</div></div>
+      <div class="glass-card" style="padding:1.2rem;"><div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Color Depth</div><div style="font-size:1.1rem;font-weight:600;margin-top:0.3rem;" id="srColor">--</div></div>
+      <div class="glass-card" style="padding:1.2rem;"><div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">User Agent</div><div style="font-size:0.8rem;margin-top:0.3rem;word-break:break-word;color:var(--text-muted);" id="srUA">--</div></div>
+    </div>
+    <button class="tool-btn-outline" onclick="refreshSR()" style="margin-top:2rem;"><i class="fas fa-rotate"></i> Refresh</button>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function refreshSR(){
+  var w=screen.width,h=screen.height;
+  document.getElementById("srRes").textContent=w+" x "+h;
+  document.getElementById("srDesc").textContent="Your screen resolution (available: "+(screen.availWidth||"-")+" x "+(screen.availHeight||"-")+")";
+  document.getElementById("srViewport").textContent=window.innerWidth+" x "+window.innerHeight;
+  document.getElementById("srDPR").textContent=window.devicePixelRatio||1;
+  document.getElementById("srColor").textContent=screen.colorDepth||"-"+" bit";
+  document.getElementById("srUA").textContent=navigator.userAgent.split(" ").slice(-2).join(" ").replace(/[()]/g,"")||"-";
+}
+refreshSR();
+  </script>
+</body>
+</html>

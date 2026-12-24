@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leet Speak Converter - Convert Text to 1337 | ToolsHub</title>
+  <meta name="description" content="Free online leet speak converter. Convert regular text to 1337 (leet) speak with customizable intensity levels. Choose from basic to advanced leet substitutions.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/leet-speak.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Leet Speak Converter - Convert Text to 1337 Online","url":"https://kabirmahmud.xyz/tools/leet-speak.html","description":"Free online leet speak converter. Convert regular text to 1337 (leet) speak with customizable intensity levels. Choose from basic to advanced leet substitutions.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leet Speak Converter - Convert Text to 1337 Online | ToolsHub">
+  <meta property="og:description" content="Free online leet speak converter. Convert regular text to 1337 (leet) speak with customizable intensity levels. Choose from basic to advanced leet substitutions.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/leet-speak.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Leet%20Speak%20Converter%20-%20Convert%20Text%20to%201337%20Online%20%7C%20ToolsHu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Leet Speak Converter - Convert Text to 1337 Online | ToolsHub">
+  <meta name="twitter:description" content="Free online leet speak converter. Convert regular text to 1337 (leet) speak with customizable intensity levels. Choose from basic to advanced leet substitutions.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Leet%20Speak%20Converter%20-%20Convert%20Text%20to%201337%20Online%20%7C%20ToolsHu">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-terminal"></i> Leet Speak Converter</h1>
+        <p>Free online leet speak converter. Convert regular text to 1337 (leet) speak with customizable intensity levels. Choose from basic to advanced leet substitutions.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="leetInput"><i class="fas fa-pen"></i> Enter Text</label>
+    <textarea id="leetInput" placeholder="Enter text to convert to leet speak..." rows="4"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+    <button class="tool-btn" onclick="toLeet('basic')"><i class="fas fa-1"></i> Basic Leet</button>
+    <button class="tool-btn-outline" onclick="toLeet('advanced')"><i class="fas fa-2"></i> Advanced Leet</button>
+    <button class="tool-btn-outline" onclick="toLeet('extreme')"><i class="fas fa-3"></i> Extreme Leet</button>
+    <button class="tool-btn-outline" onclick="clearLeet()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="leetOutput"><i class="fas fa-file-lines"></i> 1337 Output</label>
+    <textarea id="leetOutput" rows="4" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyLeet(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var leetBasic={a:"4",e:"3",g:"9",i:"1",o:"0",s:"5",t:"7",z:"2",l:"1"};
+var leetAdv={a:"4",b:"8",e:"3",g:"9",i:"1",o:"0",q:"9",s:"5",t:"7",z:"2",l:"1",c:"(",d:"|)",f:"|=",h:"|-|",j:"_|",k:"|<",m:"|\/|",n:"|\|",p:"|>",u:"|_|",v:"\/",w:"\/\/",x:"><",y:"\`/"};
+var leetExt={a:"4",b:"|3",c:"[",d:"|)",e:"3",f:"|=",g:"6",h:"|-|",i:"][",j:"_|",k:"|x",l:"1",m:"|\/|",n:"|\|",o:"0",p:"|*",q:"(_,)",r:"|2",s:"5",t:"7",u:"|_|",v:"\/",w:"\/\/",x:"><",y:"\`/",z:"2"};
+function toLeet(mode){
+  var text=document.getElementById("leetInput").value;
+  if(!text){document.getElementById("leetOutput").value="";window._leetText="";return;}
+  var map=mode==="basic"?leetBasic:(mode==="advanced"?leetAdv:leetExt);
+  var result="";
+  for(var i=0;i<text.length;i++){
+    var c=text[i].toLowerCase();
+    var sub=map[c];
+    result+=sub||text[i];
+  }
+  document.getElementById("leetOutput").value=result;
+  window._leetText=result;
+}
+function clearLeet(){document.getElementById("leetInput").value="";document.getElementById("leetOutput").value="";window._leetText="";}
+function copyLeet(btn){if(!window._leetText)return;window.copyFeedback(btn,window._leetText);}
+  </script>
+</body>
+</html>

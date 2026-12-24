@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIME Type Lookup - MIME Type Reference & Lookup.. | ToolsHub</title>
+  <meta name="description" content="Free online MIME type lookup. Find MIME types for file extensions. Reference for content types used on the web.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/mime-type-lookup.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MIME Type Lookup - MIME Type Reference & Lookup Tool","url":"https://kabirmahmud.xyz/tools/mime-type-lookup.html","description":"Free online MIME type lookup. Find MIME types for file extensions. Reference for content types used on the web.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MIME Type Lookup - MIME Type Reference &amp; Lookup Tool | ToolsHub">
+  <meta property="og:description" content="Free online MIME type lookup. Find MIME types for file extensions. Reference for content types used on the web.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/mime-type-lookup.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=MIME%20Type%20Lookup%20-%20MIME%20Type%20Reference%20%26%20Lookup%20Tool%20%7C%20Tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MIME Type Lookup - MIME Type Reference &amp; Lookup Tool | ToolsHub">
+  <meta name="twitter:description" content="Free online MIME type lookup. Find MIME types for file extensions. Reference for content types used on the web.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=MIME%20Type%20Lookup%20-%20MIME%20Type%20Reference%20%26%20Lookup%20Tool%20%7C%20Tools">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-file-code"></i> MIME Type Lookup</h1>
+        <p>Free online MIME type lookup. Find MIME types for file extensions. Reference for content types used on the web.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="margin-bottom:1.5rem;">
+    <input type="text" id="mimeSearch" placeholder="Search by file extension or MIME type..." style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-size:0.95rem;" oninput="filterMimes()" />
+  </div>
+  <div id="mimeResults" class="tool-output" style="font-family:monospace;font-size:0.85rem;line-height:1.8;max-height:500px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+var mimes = [
+  {ext:"html",mime:"text/html",cat:"Text"},{ext:"css",mime:"text/css",cat:"Text"},{ext:"js",mime:"text/javascript",cat:"Text"},
+  {ext:"json",mime:"application/json",cat:"Application"},{ext:"xml",mime:"application/xml",cat:"Application"},{ext:"csv",mime:"text/csv",cat:"Text"},
+  {ext:"txt",mime:"text/plain",cat:"Text"},{ext:"md",mime:"text/markdown",cat:"Text"},{ext:"pdf",mime:"application/pdf",cat:"Document"},
+  {ext:"zip",mime:"application/zip",cat:"Archive"},{ext:"rar",mime:"application/vnd.rar",cat:"Archive"},{ext:"gz",mime:"application/gzip",cat:"Archive"},
+  {ext:"tar",mime:"application/x-tar",cat:"Archive"},{ext:"7z",mime:"application/x-7z-compressed",cat:"Archive"},
+  {ext:"png",mime:"image/png",cat:"Image"},{ext:"jpg",mime:"image/jpeg",cat:"Image"},{ext:"jpeg",mime:"image/jpeg",cat:"Image"},
+  {ext:"gif",mime:"image/gif",cat:"Image"},{ext:"svg",mime:"image/svg+xml",cat:"Image"},{ext:"webp",mime:"image/webp",cat:"Image"},
+  {ext:"ico",mime:"image/vnd.microsoft.icon",cat:"Image"},{ext:"bmp",mime:"image/bmp",cat:"Image"},{ext:"tiff",mime:"image/tiff",cat:"Image"},
+  {ext:"mp4",mime:"video/mp4",cat:"Video"},{ext:"webm",mime:"video/webm",cat:"Video"},{ext:"avi",mime:"video/x-msvideo",cat:"Video"},
+  {ext:"mov",mime:"video/quicktime",cat:"Video"},{ext:"mp3",mime:"audio/mpeg",cat:"Audio"},{ext:"wav",mime:"audio/wav",cat:"Audio"},
+  {ext:"ogg",mime:"audio/ogg",cat:"Audio"},{ext:"aac",mime:"audio/aac",cat:"Audio"},{ext:"flac",mime:"audio/flac",cat:"Audio"},
+  {ext:"woff",mime:"font/woff",cat:"Font"},{ext:"woff2",mime:"font/woff2",cat:"Font"},{ext:"ttf",mime:"font/ttf",cat:"Font"},{ext:"otf",mime:"font/otf",cat:"Font"},
+  {ext:"doc",mime:"application/msword",cat:"Document"},{ext:"docx",mime:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",cat:"Document"},
+  {ext:"xls",mime:"application/vnd.ms-excel",cat:"Document"},{ext:"xlsx",mime:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",cat:"Document"},
+  {ext:"exe",mime:"application/x-msdownload",cat:"Application"},{ext:"wasm",mime:"application/wasm",cat:"Application"}
+];
+function renderMimes(list) {
+  var html = "";
+  var colors = {Text:"#74b9ff",Application:"#a29bfe",Archive:"#fdcb6e",Image:"#00cec9",Video:"#e17055",Audio:"#fd79a8",Font:"#55efc4",Document:"#dfe6e9"};
+  list.forEach(function(m) {
+    var color = colors[m.cat] || "#dfe6e9";
+    html += "<div style=\"display:flex;align-items:baseline;gap:1rem;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.05);\">";
+    html += "<span style=\"color:" + color + ";font-weight:700;min-width:5rem;\">." + m.ext + "</span>";
+    html += "<span style=\"color:" + color + ";min-width:3rem;font-size:0.75rem;\">[" + m.cat + "]</span>";
+    html += "<span style=\"color:var(--text-muted);font-family:monospace;\">" + m.mime + "</span></div>";
+  });
+  document.getElementById("mimeResults").innerHTML = html || "<div style=\"color:var(--text-muted);padding:1rem;\">No matching MIME types found.</div>";
+}
+function filterMimes() {
+  var q = document.getElementById("mimeSearch").value.toLowerCase();
+  renderMimes(!q ? mimes : mimes.filter(function(m) { return m.ext.indexOf(q) !== -1 || m.mime.indexOf(q) !== -1 || m.cat.toLowerCase().indexOf(q) !== -1; }));
+}
+renderMimes(mimes);
+  </script>
+</body>
+</html>

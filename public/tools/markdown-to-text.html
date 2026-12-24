@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown to Text - Convert Markdown to Plain Te.. | ToolsHub</title>
+  <meta name="description" content="Free online Markdown to plain text converter. Strip Markdown formatting and extract clean text. Removes headers, bold, italic, links, images, code blocks, and lists.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/markdown-to-text.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown to Text - Convert Markdown to Plain Text Online","url":"https://kabirmahmud.xyz/tools/markdown-to-text.html","description":"Free online Markdown to plain text converter. Strip Markdown formatting and extract clean text. Removes headers, bold, italic, links, images, code blocks, and lists.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Markdown to Text - Convert Markdown to Plain Text Online | ToolsHub">
+  <meta property="og:description" content="Free online Markdown to plain text converter. Strip Markdown formatting and extract clean text. Removes headers, bold, italic, links, images, code blocks, and lists.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/markdown-to-text.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Markdown%20to%20Text%20-%20Convert%20Markdown%20to%20Plain%20Text%20Online%20%7C%20T">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown to Text - Convert Markdown to Plain Text Online | ToolsHub">
+  <meta name="twitter:description" content="Free online Markdown to plain text converter. Strip Markdown formatting and extract clean text. Removes headers, bold, italic, links, images, code blocks, and lists.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Markdown%20to%20Text%20-%20Convert%20Markdown%20to%20Plain%20Text%20Online%20%7C%20T">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-file-alt"></i> Markdown to Text</h1>
+        <p>Free online Markdown to plain text converter. Strip Markdown formatting and extract clean text. Removes headers, bold, italic, links, images, code blocks, and lists.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="mdInput"><i class="fas fa-pen"></i> Markdown Input</label>
+    <textarea id="mdInput" placeholder="# Heading&#10;&#10;This is **bold** and *italic* text.&#10;&#10;- List item 1&#10;- List item 2" rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="mdToText()"><i class="fas fa-arrow-right"></i> Convert to Text</button>
+    <button class="tool-btn-outline" onclick="clearMd()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="mdOutput"><i class="fas fa-file-lines"></i> Plain Text Output</label>
+    <textarea id="mdOutput" placeholder="Plain text will appear here..." rows="10" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyMd(this)"><i class="fas fa-copy"></i> Copy Text</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function mdToText() {
+  var md = document.getElementById("mdInput").value;
+  if (!md) { document.getElementById("mdOutput").value = ""; window._mdText = ""; return; }
+  var text = md;
+  // Remove code blocks
+  text = text.replace(/```[\s\S]*?```/g, "");
+  text = text.replace(/`([^`]+)`/g, "$1");
+  // Remove images
+  text = text.replace(/!\[([^\]]*)\]\([^)]+\)/g, "");
+  // Remove links, keep text
+  text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  // Remove headings
+  text = text.replace(/^#{1,6}\s+/gm, "");
+  // Remove bold/italic
+  text = text.replace(/\*\*([^*]+)\*\*/g, "$1");
+  text = text.replace(/__([^_]+)__/g, "$1");
+  text = text.replace(/\*([^*]+)\*/g, "$1");
+  text = text.replace(/_([^_]+)_/g, "$1");
+  // Remove strikethrough
+  text = text.replace(/~~([^~]+)~~/g, "$1");
+  // Remove horizontal rules
+  text = text.replace(/^[-*_]{3,}\s*$/gm, "");
+  // Remove blockquotes
+  text = text.replace(/^>\s?/gm, "");
+  // Remove list markers
+  text = text.replace(/^[\s]*[-*+]\s+/gm, "");
+  text = text.replace(/^[\s]*\d+\.\s+/gm, "");
+  // Remove HTML tags
+  text = text.replace(/<[^>]+>/g, "");
+  // Remove excessive blank lines
+  text = text.replace(/\n{3,}/g, "\n\n");
+  text = text.trim();
+  document.getElementById("mdOutput").value = text;
+  window._mdText = text;
+}
+function clearMd() {
+  document.getElementById("mdInput").value = "";
+  document.getElementById("mdOutput").value = "";
+  window._mdText = "";
+}
+function copyMd(btn) {
+  if (!window._mdText) return;
+  window.copyFeedback(btn, window._mdText);
+}
+  </script>
+</body>
+</html>

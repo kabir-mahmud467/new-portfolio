@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Numeral Converter - Convert Numbers to Ro.. | ToolsHub</title>
+  <meta name="description" content="Free online Roman numeral converter. Convert numbers to Roman numerals and Roman numerals to numbers. Supports values up to 3999.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/roman-numeral-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Roman Numeral Converter - Convert Numbers to Roman Numerals","url":"https://kabirmahmud.xyz/tools/roman-numeral-converter.html","description":"Free online Roman numeral converter. Convert numbers to Roman numerals and Roman numerals to numbers. Supports values up to 3999.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roman Numeral Converter - Convert Numbers to Roman Numerals | ToolsHub">
+  <meta property="og:description" content="Free online Roman numeral converter. Convert numbers to Roman numerals and Roman numerals to numbers. Supports values up to 3999.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/roman-numeral-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Roman%20Numeral%20Converter%20-%20Convert%20Numbers%20to%20Roman%20Numerals%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roman Numeral Converter - Convert Numbers to Roman Numerals | ToolsHub">
+  <meta name="twitter:description" content="Free online Roman numeral converter. Convert numbers to Roman numerals and Roman numerals to numbers. Supports values up to 3999.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Roman%20Numeral%20Converter%20-%20Convert%20Numbers%20to%20Roman%20Numerals%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-monument"></i> Roman Numeral Converter</h1>
+        <p>Free online Roman numeral converter. Convert numbers to Roman numerals and Roman numerals to numbers. Supports values up to 3999.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="romanInput"><i class="fas fa-hashtag"></i> Enter Value</label>
+    <input type="text" id="romanInput" placeholder="e.g. 2024 or MMXXIV" style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-size:0.95rem;" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="toRoman()"><i class="fas fa-arrow-right"></i> To Roman</button>
+    <button class="tool-btn-outline" onclick="fromRoman()"><i class="fas fa-arrow-left"></i> From Roman</button>
+    <button class="tool-btn-outline" onclick="clearRoman()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Result</label>
+    <div id="romanResult" class="tool-output" style="font-size:1.3rem;line-height:1.6;letter-spacing:2px;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyRoman(this)"><i class="fas fa-copy"></i> Copy Result</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function toRoman() {
+  var input = document.getElementById("romanInput").value.trim();
+  var num = parseInt(input);
+  if (isNaN(num) || num < 1 || num > 3999) {
+    document.getElementById("romanResult").textContent = "Please enter a number between 1 and 3999.";
+    window._romanResult = ""; return;
+  }
+  var vals = [1000,900,500,400,100,90,50,40,10,9,5,4,1];
+  var romans = ["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"];
+  var result = "";
+  for (var i = 0; i < vals.length; i++) {
+    while (num >= vals[i]) { result += romans[i]; num -= vals[i]; }
+  }
+  document.getElementById("romanResult").textContent = result;
+  window._romanResult = result;
+}
+function fromRoman() {
+  var input = document.getElementById("romanInput").value.trim().toUpperCase();
+  var map = {I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+  var result = 0;
+  for (var i = 0; i < input.length; i++) {
+    var cur = map[input[i]];
+    var next = map[input[i+1]];
+    if (!cur) { document.getElementById("romanResult").textContent = "Invalid Roman numeral."; window._romanResult = ""; return; }
+    if (next && cur < next) { result -= cur; } else { result += cur; }
+  }
+  if (result < 1 || result > 3999) { document.getElementById("romanResult").textContent = "Invalid Roman numeral."; window._romanResult = ""; return; }
+  document.getElementById("romanResult").textContent = result;
+  window._romanResult = String(result);
+}
+function clearRoman() {
+  document.getElementById("romanInput").value = "";
+  document.getElementById("romanResult").textContent = "";
+  window._romanResult = "";
+}
+function copyRoman(btn) {
+  if (!window._romanResult) return;
+  window.copyFeedback(btn, window._romanResult);
+}
+  </script>
+</body>
+</html>

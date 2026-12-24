@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Number Generator - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online random number generator. Generate random numbers between any range. Perfect for contests and decisions.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/random-number-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Random Number Generator - ToolsHub","url":"https://kabirmahmud.xyz/tools/random-number-generator.html","description":"Free online random number generator. Generate random numbers between any range. Perfect for contests and decisions.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Random Number Generator - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online random number generator. Generate random numbers between any range. Perfect for contests and decisions.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/random-number-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Random%20Number%20Generator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random Number Generator - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online random number generator. Generate random numbers between any range. Perfect for contests and decisions.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Random%20Number%20Generator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-dice"></i> Random Number Generator</h1>
+        <p>Generate random numbers within a range. Perfect for lotteries, giveaways, and decisions.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rngMin">Minimum</label>
+            <input type="number" id="rngMin" class="glass-input" value="1">
+          </div>
+          <div class="form-group">
+            <label for="rngMax">Maximum</label>
+            <input type="number" id="rngMax" class="glass-input" value="100">
+          </div>
+          <div class="form-group">
+            <label for="rngQuantity">Quantity</label>
+            <input type="number" id="rngQuantity" class="glass-input" value="1" min="1" max="100">
+          </div>
+        </div>
+        <div class="form-group" style="display:flex;align-items:center;gap:0.5rem;">
+          <input type="checkbox" id="allowDuplicates" checked style="accent-color:var(--primary);width:16px;height:16px;">
+          <label for="allowDuplicates" style="margin:0;cursor:pointer;">Allow duplicates</label>
+        </div>
+        <button class="tool-btn" onclick="generateRandomNumbers()"><i class="fas fa-shuffle"></i> Generate</button>
+        <div class="tool-output" id="rngResults" style="margin-top:1.5rem;text-align:center;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.8rem;justify-content:center;" id="rngNumbersContainer">
+            <span style="font-size:3rem;font-weight:800;color:var(--text-light);">42</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function getRandomInt(min, max) {
+      const range = max - min + 1;
+      const array = new Uint32Array(1);
+      crypto.getRandomValues(array);
+      return min + (array[0] % range);
+    }
+    function generateRandomNumbers() {
+      const min = parseInt(document.getElementById('rngMin').value) || 0;
+      const max = parseInt(document.getElementById('rngMax').value) || 100;
+      const qty = parseInt(document.getElementById('rngQuantity').value) || 1;
+      const allowDup = document.getElementById('allowDuplicates').checked;
+      if (min > max) return;
+      const results = [];
+      if (!allowDup && (max - min + 1) < qty) {
+        document.getElementById('rngNumbersContainer').innerHTML = '<span style="color:#ff6b6b;">Range too small for unique numbers</span>';
+        return;
+      }
+      const available = [];
+      for (let i = 0; i < qty; i++) {
+        let num;
+        if (!allowDup && available.length > 0) {
+          const remaining = [];
+          for (let j = min; j <= max; j++) {
+            if (!available.includes(j)) remaining.push(j);
+          }
+          if (remaining.length === 0) break;
+          const idx = getRandomInt(0, remaining.length - 1);
+          num = remaining[idx];
+        } else {
+          num = getRandomInt(min, max);
+        }
+        available.push(num);
+        results.push(num);
+      }
+      const container = document.getElementById('rngNumbersContainer');
+      container.innerHTML = results.map(n =>
+        '<span style="font-size:2.5rem;font-weight:800;color:var(--text-light);background:var(--bg-card);padding:0.8rem 1.5rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">' + n + '</span>'
+      ).join('');
+    }
+    document.addEventListener('DOMContentLoaded', generateRandomNumbers);
+  </script>
+</body>
+</html>

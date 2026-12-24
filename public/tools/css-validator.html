@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Validator - Validate CSS Syntax Online | ToolsHub</title>
+  <meta name="description" content="Free online CSS validator. Check CSS syntax for common errors missing brackets invalid properties and values. Preview CSS for potential issues before deployment.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/css-validator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Validator - Validate CSS Syntax Online","url":"https://kabirmahmud.xyz/tools/css-validator.html","description":"Free online CSS validator. Check CSS syntax for common errors missing brackets invalid properties and values. Preview CSS for potential issues before deployment.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS Validator - Validate CSS Syntax Online | ToolsHub">
+  <meta property="og:description" content="Free online CSS validator. Check CSS syntax for common errors missing brackets invalid properties and values. Preview CSS for potential issues before deployment.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/css-validator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Validator%20-%20Validate%20CSS%20Syntax%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Validator - Validate CSS Syntax Online | ToolsHub">
+  <meta name="twitter:description" content="Free online CSS validator. Check CSS syntax for common errors missing brackets invalid properties and values. Preview CSS for potential issues before deployment.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Validator%20-%20Validate%20CSS%20Syntax%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-check-double"></i> CSS Validator</h1>
+        <p>Free online CSS validator. Check CSS syntax for common errors missing brackets invalid properties and values. Preview CSS for potential issues before deployment.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label><i class="fas fa-paint-brush"></i> CSS Input</label>
+    <textarea id="cvInput" style="width:100%;min-height:200px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="8">body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #333
+
+.container {
+  max-width: 1200px
+  margin: 0 auto;
+}</textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="validateCSS()"><i class="fas fa-check-double"></i> Validate</button>
+    <button class="tool-btn-outline" onclick="clearCV()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="cvResult" class="tool-output" style="font-size:0.9rem;line-height:1.8;font-family:monospace;"></div>
+  <button class="tool-btn" onclick="copyCV(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function validateCSS(){
+  var input=document.getElementById("cvInput").value;
+  var warnings=[],errors=[];
+  var lines=input.split("\n");
+  var open=0;
+  lines.forEach(function(line,i){
+    var l=line.trim();
+    if(l.indexOf("{")>=0)open++;
+    if(l.indexOf("}")>=0)open--;
+    if(open<0){errors.push("Line "+(i+1)+": Extra closing brace '}'");open=0;}
+    if(l.indexOf(":")<0&&l.indexOf("{")<0&&l.indexOf("}")<0&&l.length>0&&l.indexOf("/*")!==0&&l.indexOf("//")!==0)
+      warnings.push("Line "+(i+1)+": No colon found - may be missing property:value pair");
+    if(l.indexOf("//")===0)
+      warnings.push("Line "+(i+1)+": '//' is not valid CSS. Use /* */ for comments");
+    var ml=l.match(/border\s*:\s*[^;]+$/);
+    if(ml&&l.indexOf(";")<0&&l.indexOf("{")<0&&l.indexOf("}")<0)
+      errors.push("Line "+(i+1)+": Missing semicolon");
+  });
+  if(open>0)errors.push("File ends with "+open+" unclosed brace(s)");
+  var lines_arr=[];
+  if(errors.length===0&&warnings.length===0){
+    lines_arr.push("✓ CSS validated successfully! No errors found.");
+  }else{
+    if(errors.length>0){lines_arr.push("Errors ("+errors.length+"):");errors.forEach(function(e){lines_arr.push("  ✗ "+e);});}
+    if(warnings.length>0){lines_arr.push("");lines_arr.push("Warnings ("+warnings.length+"):");warnings.forEach(function(w){lines_arr.push("  ⚠ "+w);});}
+  }
+  document.getElementById("cvResult").textContent=lines_arr.join("\n");
+  window._cvText=lines_arr.join("\n");
+}
+function clearCV(){document.getElementById("cvResult").textContent="";document.getElementById("cvInput").value="";window._cvText="";}
+  </script>
+</body>
+</html>

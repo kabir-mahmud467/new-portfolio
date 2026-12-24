@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Minifier - Minify HTML Code Online | ToolsHub</title>
+  <meta name="description" content="Free online HTML minifier. Remove whitespace, comments, and newlines from HTML to reduce file size. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/html-minifier.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HTML Minifier - Minify HTML Code Online","url":"https://kabirmahmud.xyz/tools/html-minifier.html","description":"Free online HTML minifier. Remove whitespace, comments, and newlines from HTML to reduce file size. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HTML Minifier - Minify HTML Code Online | ToolsHub">
+  <meta property="og:description" content="Free online HTML minifier. Remove whitespace, comments, and newlines from HTML to reduce file size. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/html-minifier.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20Minifier%20-%20Minify%20HTML%20Code%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML Minifier - Minify HTML Code Online | ToolsHub">
+  <meta name="twitter:description" content="Free online HTML minifier. Remove whitespace, comments, and newlines from HTML to reduce file size. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20Minifier%20-%20Minify%20HTML%20Code%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-compress"></i> HTML Minifier</h1>
+        <p>Remove whitespace, comments, and newlines from HTML to reduce file size.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="htmlInput"><i class="fas fa-code"></i> Enter HTML</label>
+          <textarea id="htmlInput" placeholder="Paste your HTML code here..." style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="minify()" class="btn btn-primary"><i class="fas fa-compress"></i> Minify</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div id="sizeInfo" style="margin-top:1rem;display:none;">
+          <div class="tool-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));">
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="originalSize">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Original Size</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="minifiedSize">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Minified Size</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="savings">0%</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Savings</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="htmlOutput"><i class="fas fa-output"></i> Minified Output</label>
+          <textarea id="htmlOutput" readonly style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function minify() {
+      const input = document.getElementById('htmlInput').value;
+      let output = input
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/>\s+</g, '><')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/\n\s*/g, '')
+        .replace(/\t/g, '')
+        .trim();
+      document.getElementById('htmlOutput').value = output;
+      const origSize = new Blob([input]).size;
+      const miniSize = new Blob([output]).size;
+      const saving = origSize ? (((origSize - miniSize) / origSize) * 100).toFixed(1) : 0;
+      document.getElementById('originalSize').textContent = origSize + ' B';
+      document.getElementById('minifiedSize').textContent = miniSize + ' B';
+      document.getElementById('savings').textContent = saving + '%';
+      document.getElementById('sizeInfo').style.display = 'block';
+    }
+
+    function clearAll() {
+      document.getElementById('htmlInput').value = '';
+      document.getElementById('htmlOutput').value = '';
+      document.getElementById('sizeInfo').style.display = 'none';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('htmlOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

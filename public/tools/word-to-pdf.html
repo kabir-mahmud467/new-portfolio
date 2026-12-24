@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word to PDF - Convert Word to PDF Online Free | ToolsHub</title>
+  <meta name="description" content="Free online Word to PDF converter. Convert .docx and text files to PDF directly in your browser. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/word-to-pdf.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Word to PDF - Convert Word to PDF Online Free","url":"https://kabirmahmud.xyz/tools/word-to-pdf.html","description":"Free online Word to PDF converter. Convert .docx and text files to PDF directly in your browser. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Word to PDF - Convert Word to PDF Online Free | ToolsHub">
+  <meta property="og:description" content="Free online Word to PDF converter. Convert .docx and text files to PDF directly in your browser. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/word-to-pdf.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Word%20to%20PDF%20-%20Convert%20Word%20to%20PDF%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word to PDF - Convert Word to PDF Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online Word to PDF converter. Convert .docx and text files to PDF directly in your browser. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Word%20to%20PDF%20-%20Convert%20Word%20to%20PDF%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-export"></i> Word to PDF</h1>
+        <p>Convert .docx or plain text to PDF directly in your browser.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="docxInput"><i class="fas fa-upload"></i> Upload .docx file or paste text below</label>
+          <input type="file" id="docxInput" accept=".docx,.txt" onchange="handleFile()">
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="textInput"><i class="fas fa-pen"></i> Or paste your text</label>
+          <textarea id="textInput" placeholder="Type or paste text to convert to PDF..." rows="8"></textarea>
+        </div>
+        <button class="btn primary" onclick="convertToPDF()"><i class="fas fa-file-pdf"></i> Convert to PDF</button>
+        <a id="downloadLink" style="display:none;margin-top:1rem;" class="btn primary"><i class="fas fa-download"></i> Download PDF</a>
+        <div id="status" style="margin-top:1rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let uploadedText = null;
+
+    function handleFile() {
+      const file = document.getElementById('docxInput').files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (file.name.endsWith('.txt')) {
+          uploadedText = e.target.result;
+          document.getElementById('textInput').value = uploadedText;
+          document.getElementById('status').innerHTML = '<p style="color:var(--text-muted)">Text file loaded: ' + file.name + '</p>';
+        } else if (file.name.endsWith('.docx')) {
+          JSZip.loadAsync(e.target.result).then(function(zip) {
+            return zip.file('word/document.xml').async('string');
+          }).then(function(xml) {
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xml, 'text/xml');
+            const texts = xmlDoc.getElementsByTagName('w:t');
+            let content = '';
+            for (let t of texts) { content += t.textContent; }
+            uploadedText = content;
+            document.getElementById('textInput').value = uploadedText;
+            document.getElementById('status').innerHTML = '<p style="color:var(--text-muted)">DOCX loaded: ' + file.name + ' (' + content.length + ' chars)</p>';
+          }).catch(function(err) {
+            document.getElementById('status').innerHTML = '<p style="color:#e74c3c">Error reading DOCX: ' + err.message + '</p>';
+          });
+        }
+      };
+      if (file.name.endsWith('.txt')) {
+        reader.readAsText(file);
+      } else {
+        reader.readAsArrayBuffer(file);
+      }
+    }
+
+    function convertToPDF() {
+      const text = document.getElementById('textInput').value.trim();
+      if (!text) { alert('Please enter text or upload a file.'); return; }
+
+      const lines = text.split('\n');
+      let pdfContent = '%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length ';
+
+      let streamContent = 'BT\n/F1 12 Tf\n72 720 Td\n';
+      let y = 720;
+      for (const line of lines) {
+        const safeLine = line.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+        streamContent += 'T*(' + safeLine + ') Tj\n';
+        y -= 15;
+      }
+      streamContent += 'ET\n';
+
+      const streamBytes = new TextEncoder().encode(streamContent).length;
+      pdfContent += streamBytes + ' >>\nstream\n' + streamContent + 'endstream\nendobj\n5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000266 00000 n \n';
+
+      const fontOffset = 266 + streamBytes + 20;
+      const pdfStr = pdfContent + String(fontOffset).padStart(10, '0') + ' 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + (fontOffset + 20) + '\n%%EOF';
+
+      const blob = new Blob([pdfStr], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.getElementById('downloadLink');
+      link.href = url;
+      link.download = 'converted.pdf';
+      link.style.display = 'inline-block';
+      document.getElementById('status').innerHTML = '<p style="color:var(--accent);"><i class="fas fa-check-circle"></i> PDF generated successfully!</p>';
+    }
+  </script>
+</body>
+</html>

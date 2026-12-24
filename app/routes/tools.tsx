@@ -114,11 +114,7 @@ export default function ToolsPage() {
                 <ul className="tool-list">
                   {category.tools.map((tool) => (
                     <li key={tool.href}>
-                      <a
-                        href={`${TOOLS_ORIGIN}${tool.href}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <a href={tool.href}>
                         <span>{tool.name}</span>
                         <span aria-hidden="true">↗</span>
                       </a>

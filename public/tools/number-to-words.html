@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number to Words - Convert Numbers to English Wo.. | ToolsHub</title>
+  <meta name="description" content="Free online number to words converter. Convert any number to English words. Supports integers and decimal numbers up to billions.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/number-to-words.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Number to Words - Convert Numbers to English Words Online","url":"https://kabirmahmud.xyz/tools/number-to-words.html","description":"Free online number to words converter. Convert any number to English words. Supports integers and decimal numbers up to billions.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Number to Words - Convert Numbers to English Words Online | ToolsHub">
+  <meta property="og:description" content="Free online number to words converter. Convert any number to English words. Supports integers and decimal numbers up to billions.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/number-to-words.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Number%20to%20Words%20-%20Convert%20Numbers%20to%20English%20Words%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Number to Words - Convert Numbers to English Words Online | ToolsHub">
+  <meta name="twitter:description" content="Free online number to words converter. Convert any number to English words. Supports integers and decimal numbers up to billions.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Number%20to%20Words%20-%20Convert%20Numbers%20to%20English%20Words%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-language"></i> Number to Words</h1>
+        <p>Free online number to words converter. Convert any number to English words. Supports integers and decimal numbers up to billions.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="numInput"><i class="fas fa-hashtag"></i> Enter Number</label>
+    <input type="text" id="numInput" placeholder="e.g. 1234 or 1234.56" style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-size:0.95rem;" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="convertNumber()"><i class="fas fa-sync"></i> Convert to Words</button>
+    <button class="tool-btn-outline" onclick="clearNum()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Result</label>
+    <div id="numResult" class="tool-output" style="font-size:1.2rem;line-height:1.6;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyNum(this)"><i class="fas fa-copy"></i> Copy Result</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function numberToWords(n) {
+  if (isNaN(n) || n === "") return "Please enter a valid number.";
+  n = parseFloat(n);
+  if (n < 0) return "Negative numbers are not supported.";
+  if (n > 999999999999) return "Number too large (max: 999,999,999,999).";
+  var ones = ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  var scales = ["","thousand","million","billion","trillion"];
+  function convertHundreds(num) {
+    var s = "";
+    if (num > 99) { s += ones[Math.floor(num/100)] + " hundred "; num %= 100; }
+    if (num > 19) { s += tens[Math.floor(num/10)] + " "; num %= 10; }
+    if (num > 0) s += ones[num] + " ";
+    return s.trim();
+  }
+  var parts = n.toFixed(2).split(".");
+  var intPart = parseInt(parts[0]);
+  var decPart = parts[1] || "00";
+  if (intPart === 0) var result = "zero";
+  else {
+    var result = "";
+    var scaleIdx = 0;
+    while (intPart > 0) {
+      var chunk = intPart % 1000;
+      if (chunk > 0) {
+        var chunkWords = convertHundreds(chunk);
+        result = chunkWords + (scales[scaleIdx] ? " " + scales[scaleIdx] + " " : "") + result;
+      }
+      intPart = Math.floor(intPart / 1000);
+      scaleIdx++;
+    }
+  }
+  result = result.trim();
+  if (decPart && parseInt(decPart) > 0) {
+    result += " point";
+    for (var i = 0; i < decPart.length; i++) {
+      result += " " + ones[parseInt(decPart[i])];
+    }
+  }
+  return result.charAt(0).toUpperCase() + result.slice(1);
+}
+function convertNumber() {
+  var input = document.getElementById("numInput").value.trim();
+  document.getElementById("numResult").textContent = numberToWords(input);
+  window._numResult = document.getElementById("numResult").textContent;
+}
+function clearNum() {
+  document.getElementById("numInput").value = "";
+  document.getElementById("numResult").textContent = "";
+  window._numResult = "";
+}
+function copyNum(btn) {
+  if (!window._numResult) return;
+  window.copyFeedback(btn, window._numResult);
+}
+  </script>
+</body>
+</html>

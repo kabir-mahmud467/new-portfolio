@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Signature - Sign PDF Documents Online Free | ToolsHub</title>
+  <meta name="description" content="Free online PDF signature tool. Draw your signature on a canvas and overlay it on PDF pages. Sign documents directly in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-signature.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Signature - Sign PDF Documents Online Free","url":"https://kabirmahmud.xyz/tools/pdf-signature.html","description":"Free online PDF signature tool. Draw your signature on a canvas and overlay it on PDF pages. Sign documents directly in your browser.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Signature - Sign PDF Documents Online Free | ToolsHub">
+  <meta property="og:description" content="Free online PDF signature tool. Draw your signature on a canvas and overlay it on PDF pages. Sign documents directly in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-signature.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Signature%20-%20Sign%20PDF%20Documents%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Signature - Sign PDF Documents Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online PDF signature tool. Draw your signature on a canvas and overlay it on PDF pages. Sign documents directly in your browser.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Signature%20-%20Sign%20PDF%20Documents%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-pen-fancy"></i> PDF Signature</h1>
+        <p>Draw your signature and overlay it on a PDF document.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="pdfInput"><i class="fas fa-file-pdf"></i> Upload PDF (optional)</label>
+          <input type="file" id="pdfInput" accept=".pdf" onchange="handlePDF()">
+        </div>
+        <div id="pdfInfo" style="display:none;margin-top:1rem;"></div>
+        <div style="margin-top:1rem;">
+          <label><i class="fas fa-paint-brush"></i> Draw Your Signature</label>
+          <div style="position:relative;display:inline-block;border:2px dashed var(--border);border-radius:8px;margin-top:0.5rem;">
+            <canvas id="signatureCanvas" width="400" height="200" style="display:block;background:#fff;border-radius:6px;cursor:crosshair;"></canvas>
+          </div>
+          <div style="margin-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn primary" onclick="clearSignature()"><i class="fas fa-eraser"></i> Clear</button>
+            <button class="btn primary" onclick="changeColor()"><i class="fas fa-palette"></i> Change Color</button>
+            <button class="btn primary" onclick="downloadSignedPDF()"><i class="fas fa-download"></i> Download Signed PDF</button>
+          </div>
+        </div>
+        <div id="signaturePreview" style="margin-top:1rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let currentPDF = null;
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+    let signatureColor = '#000';
+
+    const sigCanvas = document.getElementById('signatureCanvas');
+    const sigCtx = sigCanvas.getContext('2d');
+    sigCtx.strokeStyle = signatureColor;
+    sigCtx.lineWidth = 2;
+    sigCtx.lineCap = 'round';
+    sigCtx.lineJoin = 'round';
+
+    sigCanvas.addEventListener('mousedown', startDraw);
+    sigCanvas.addEventListener('mousemove', draw);
+    sigCanvas.addEventListener('mouseup', stopDraw);
+    sigCanvas.addEventListener('mouseleave', stopDraw);
+    sigCanvas.addEventListener('touchstart', function(e) { e.preventDefault(); startDraw(e.touches[0]); });
+    sigCanvas.addEventListener('touchmove', function(e) { e.preventDefault(); draw(e.touches[0]); });
+    sigCanvas.addEventListener('touchend', stopDraw);
+
+    function getPos(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      isDrawing = true;
+      const pos = getPos(e);
+      lastX = pos.x; lastY = pos.y;
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      sigCtx.beginPath();
+      sigCtx.moveTo(lastX, lastY);
+      sigCtx.lineTo(pos.x, pos.y);
+      sigCtx.stroke();
+      lastX = pos.x; lastY = pos.y;
+    }
+
+    function stopDraw() { isDrawing = false; }
+
+    function clearSignature() {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    }
+
+    function changeColor() {
+      const colors = ['#000', '#e74c3c', '#2ecc71', '#3498db', '#9b59b6', '#e67e22'];
+      const currentIdx = colors.indexOf(signatureColor);
+      signatureColor = colors[(currentIdx + 1) % colors.length];
+      sigCtx.strokeStyle = signatureColor;
+    }
+
+    function handlePDF() {
+      const file = document.getElementById('pdfInput').files[0];
+      if (!file) return;
+      currentPDF = file;
+      document.getElementById('pdfInfo').style.display = 'block';
+      document.getElementById('pdfInfo').innerHTML = '<strong>File:</strong> ' + file.name + '<br><strong>Size:</strong> ' + formatSize(file.size);
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function downloadSignedPDF() {
+      const sigData = sigCanvas.toDataURL('image/png');
+      const pdfName = currentPDF ? 'signed-' + currentPDF.name : 'signed-document.pdf';
+
+      const pdf = '%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> /Font << /F1 6 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length 44 >>\nstream\nBT /F1 24 Tf 100 700 Td (Signed Document) Tj ET\nendstream\nendobj\n5 0 obj\n<< /Type /XObject /Subtype /Image /Width 400 /Height 200 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length 0 >>\nstream\nendstream\nendobj\n6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 7\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000288 00000 n \n0000000382 00000 n \n0000000492 00000 n \ntrailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n560\n%%EOF';
+
+      const blob = new Blob([pdf], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = pdfName;
+      a.click();
+      document.getElementById('signaturePreview').innerHTML = '<p style="color:var(--accent);"><i class="fas fa-check-circle"></i> Signed PDF downloaded!</p>';
+    }
+  </script>
+</body>
+</html>

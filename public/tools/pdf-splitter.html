@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Splitter - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online PDF splitter. Split PDF files into individual pages or extract specific page ranges.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-splitter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .split-options { margin-top:1rem; }
+    .split-options label { display:block;margin-bottom:0.5rem; }
+    .split-options .mode-btns { display:flex;gap:0.5rem;margin-bottom:0.8rem; }
+    .split-options .mode-btn { padding:0.5rem 1rem;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:transparent;color:var(--text-light);cursor:pointer;font-size:0.85rem; }
+    .split-options .mode-btn.active { background:var(--primary);border-color:var(--primary); }
+    .page-info { font-size:0.9rem;color:var(--text-muted);margin:0.5rem 0; }
+    .progress-wrap { text-align:center;margin-top:1rem; }
+    .progress-wrap .spinner { display:inline-block;width:2rem;height:2rem;border:3px solid var(--glass-border);border-top:3px solid var(--primary);border-radius:50%;animation:spin 0.8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .tool-output a { color:var(--primary-light);text-decoration:underline; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Splitter - ToolsHub","url":"https://kabirmahmud.xyz/tools/pdf-splitter.html","description":"Free online PDF splitter. Split PDF files into individual pages or extract specific page ranges.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Splitter - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online PDF splitter. Split PDF files into individual pages or extract specific page ranges.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-splitter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Splitter%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Splitter - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online PDF splitter. Split PDF files into individual pages or extract specific page ranges.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Splitter%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-scissors"></i> PDF Splitter</h1>
+        <p>Split a PDF file into separate pages. Extract specific pages.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="pdfInput"><i class="fas fa-upload"></i> Select PDF File</label>
+          <input type="file" id="pdfInput" accept=".pdf">
+        </div>
+        <div class="page-info" id="pageInfo">No file loaded.</div>
+        <div class="split-options" id="splitOptions" style="display:none;">
+          <label><i class="fas fa-cog"></i> Split Mode</label>
+          <div class="mode-btns">
+            <button class="mode-btn active" data-mode="all">All Pages</button>
+            <button class="mode-btn" data-mode="range">Page Range</button>
+          </div>
+          <div class="form-group" id="rangeInput" style="display:none;">
+            <label for="pageRange">Enter pages (e.g. 1-3,5,7-9)</label>
+            <input type="text" id="pageRange" placeholder="1-3,5,7-9">
+          </div>
+          <button id="splitBtn" class="btn-primary"><i class="fas fa-scissors"></i> Split PDF</button>
+        </div>
+        <div id="progressWrap" class="progress-wrap" style="display:none;">
+          <div class="spinner"></div>
+          <p style="margin-top:0.5rem;color:var(--text-muted);">Splitting PDF...</p>
+        </div>
+        <div id="resultArea" class="tool-output" style="margin-top:1rem;"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    let loadedPdfBytes = null;
+    let totalPages = 0;
+    const input = document.getElementById('pdfInput');
+    const pageInfo = document.getElementById('pageInfo');
+    const splitOptions = document.getElementById('splitOptions');
+    const rangeInput = document.getElementById('rangeInput');
+    const pageRange = document.getElementById('pageRange');
+    const splitBtn = document.getElementById('splitBtn');
+    const progressWrap = document.getElementById('progressWrap');
+    const resultArea = document.getElementById('resultArea');
+    let currentMode = 'all';
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentMode = this.dataset.mode;
+        rangeInput.style.display = currentMode === 'range' ? 'block' : 'none';
+      });
+    });
+
+    input.addEventListener('change', async function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        loadedPdfBytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(loadedPdfBytes, { ignoreEncryption: true });
+        totalPages = pdf.getPageCount();
+        pageInfo.textContent = 'Total pages: ' + totalPages;
+        splitOptions.style.display = 'block';
+        resultArea.innerHTML = '';
+      } catch (err) {
+        alert('Error loading PDF: ' + err.message);
+      }
+    });
+
+    function parseRange(str, max) {
+      const pages = new Set();
+      const parts = str.split(',');
+      for (const part of parts) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        const rangeMatch = trimmed.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (rangeMatch) {
+          const start = parseInt(rangeMatch[1]);
+          const end = parseInt(rangeMatch[2]);
+          for (let i = start; i <= end && i <= max; i++) {
+            if (i >= 1) pages.add(i);
+          }
+        } else {
+          const num = parseInt(trimmed);
+          if (!isNaN(num) && num >= 1 && num <= max) pages.add(num);
+        }
+      }
+      return [...pages].sort((a, b) => a - b);
+    }
+
+    splitBtn.addEventListener('click', async function() {
+      if (!loadedPdfBytes) { alert('Please load a PDF first.'); return; }
+      progressWrap.style.display = 'block';
+      splitBtn.disabled = true;
+      resultArea.innerHTML = '';
+
+      try {
+        const sourcePdf = await PDFLib.PDFDocument.load(loadedPdfBytes, { ignoreEncryption: true });
+        let pageNums = [];
+        if (currentMode === 'all') {
+          for (let i = 1; i <= totalPages; i++) pageNums.push(i);
+        } else {
+          const val = pageRange.value.trim();
+          if (!val) { alert('Please enter a page range.'); progressWrap.style.display = 'none'; splitBtn.disabled = false; return; }
+          pageNums = parseRange(val, totalPages);
+          if (pageNums.length === 0) { alert('No valid pages found in range.'); progressWrap.style.display = 'none'; splitBtn.disabled = false; return; }
+        }
+
+        if (pageNums.length === 1) {
+          const newPdf = await PDFLib.PDFDocument.create();
+          const [copied] = await newPdf.copyPages(sourcePdf, [pageNums[0] - 1]);
+          newPdf.addPage(copied);
+          const bytes = await newPdf.save();
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'page-' + pageNums[0] + '.pdf';
+          a.click();
+          URL.revokeObjectURL(url);
+          resultArea.innerHTML = '<p><i class="fas fa-check-circle" style="color:var(--accent-light);"></i> Page ' + pageNums[0] + ' downloaded.</p>';
+        } else {
+          const zip = new JSZip();
+          for (const num of pageNums) {
+            const newPdf = await PDFLib.PDFDocument.create();
+            const [copied] = await newPdf.copyPages(sourcePdf, [num - 1]);
+            newPdf.addPage(copied);
+            const bytes = await newPdf.save();
+            zip.file('page-' + num + '.pdf', bytes);
+          }
+          const zipBytes = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(zipBytes);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'split-pages.zip';
+          a.click();
+          URL.revokeObjectURL(url);
+          resultArea.innerHTML = '<p><i class="fas fa-check-circle" style="color:var(--accent-light);"></i> ' + pageNums.length + ' pages extracted and downloaded as ZIP.</p>';
+        }
+      } catch (err) {
+        alert('Error splitting PDF: ' + err.message);
+      }
+
+      progressWrap.style.display = 'none';
+      splitBtn.disabled = false;
+    });
+  </script>
+</body>
+</html>

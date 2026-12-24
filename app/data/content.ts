@@ -49,7 +49,7 @@ export const profile = {
   socials: [
     { label: "GitHub", handle: "@kabirmahmud", url: "https://github.com/kabirmahmud" },
     { label: "X", handle: "@kabirmahmud", url: "https://x.com/kabirmahmud" },
-    { label: "Tools", handle: "tools.kabirmahmud.xyz", url: "https://tools.kabirmahmud.xyz" },
+    { label: "Tools", handle: "kabirmahmud.xyz/tools", url: "https://kabirmahmud.xyz/tools" },
   ] satisfies Social[],
 };
 

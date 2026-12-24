@@ -79,7 +79,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         id: "link:tools-site",
         group: "Links",
         title: "Open the toolbox",
-        hint: "tools.kabirmahmud.xyz · 208 browser tools",
+        hint: "208 free browser tools · run locally",
         glyph: "⚒",
         to: "/tools",
         keywords: "tools utilities free browser",

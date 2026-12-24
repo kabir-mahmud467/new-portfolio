@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Contrast Checker - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online color contrast checker. Check WCAG AA/AAA compliance for foreground and background colors.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/color-contrast-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Color Contrast Checker - ToolsHub","url":"https://kabirmahmud.xyz/tools/color-contrast-checker.html","description":"Free online color contrast checker. Check WCAG AA/AAA compliance for foreground and background colors.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Color Contrast Checker - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online color contrast checker. Check WCAG AA/AAA compliance for foreground and background colors.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/color-contrast-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Color%20Contrast%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Contrast Checker - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online color contrast checker. Check WCAG AA/AAA compliance for foreground and background colors.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Color%20Contrast%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-eye"></i> Color Contrast Checker</h1>
+        <p>Check if your foreground and background colors meet WCAG accessibility guidelines.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fgColor">Foreground Color</label>
+            <div class="color-input-row">
+              <input type="color" id="fgColor" value="#ffffff">
+              <input type="text" id="fgHex" class="glass-input" value="#ffffff">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bgColor">Background Color</label>
+            <div class="color-input-row">
+              <input type="color" id="bgColor" value="#1a1a2e">
+              <input type="text" id="bgHex" class="glass-input" value="#1a1a2e">
+            </div>
+          </div>
+        </div>
+        <div class="tool-output" style="text-align:center;">
+          <div style="font-size:0.85rem;color:var(--text-muted);">Contrast Ratio</div>
+          <div style="font-size:3rem;font-weight:800;color:var(--text-light);" id="contrastRatio">13.85:1</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;text-align:center;">
+            <div><div style="font-size:0.85rem;color:var(--text-muted);">Normal Text (AA)</div><div style="font-size:1.1rem;font-weight:600;" id="aaNormal">PASS</div></div>
+            <div><div style="font-size:0.85rem;color:var(--text-muted);">Normal Text (AAA)</div><div style="font-size:1.1rem;font-weight:600;" id="aaaNormal">PASS</div></div>
+            <div><div style="font-size:0.85rem;color:var(--text-muted);">Large Text (AA)</div><div style="font-size:1.1rem;font-weight:600;" id="aaLarge">PASS</div></div>
+            <div><div style="font-size:0.85rem;color:var(--text-muted);">Large Text (AAA)</div><div style="font-size:1.1rem;font-weight:600;" id="aaaLarge">PASS</div></div>
+          </div>
+        </div>
+        <div class="color-preview" id="contrastPreview" style="display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:600;border-radius:var(--radius-sm);height:100px;margin-top:1rem;">
+          The quick brown fox jumps over the lazy dog.
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
+    }
+    function luminance(r, g, b) {
+      const a = [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+    }
+    function contrastRatio(c1, c2) {
+      const l1 = luminance(c1.r, c1.g, c1.b);
+      const l2 = luminance(c2.r, c2.g, c2.b);
+      const lighter = Math.max(l1, l2);
+      const darker = Math.min(l1, l2);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+    function updateContrast() {
+      const fgHex = document.getElementById('fgHex').value;
+      const bgHex = document.getElementById('bgHex').value;
+      const fg = hexToRgb(fgHex);
+      const bg = hexToRgb(bgHex);
+      if (!fg || !bg) return;
+      document.getElementById('fgColor').value = fgHex;
+      document.getElementById('bgColor').value = bgHex;
+      const ratio = contrastRatio(fg, bg);
+      document.getElementById('contrastRatio').textContent = ratio.toFixed(2) + ':1';
+      function setResult(id, pass) {
+        const el = document.getElementById(id);
+        el.textContent = pass ? 'PASS' : 'FAIL';
+        el.style.color = pass ? 'var(--accent-light)' : '#ff6b6b';
+      }
+      setResult('aaNormal', ratio >= 4.5);
+      setResult('aaaNormal', ratio >= 7);
+      setResult('aaLarge', ratio >= 3);
+      setResult('aaaLarge', ratio >= 4.5);
+      const preview = document.getElementById('contrastPreview');
+      preview.style.color = fgHex;
+      preview.style.background = bgHex;
+      preview.style.border = '1px solid var(--glass-border)';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      const fgColor = document.getElementById('fgColor');
+      const bgColor = document.getElementById('bgColor');
+      const fgHex = document.getElementById('fgHex');
+      const bgHex = document.getElementById('bgHex');
+      fgColor.addEventListener('input', function() { fgHex.value = this.value; updateContrast(); });
+      bgColor.addEventListener('input', function() { bgHex.value = this.value; updateContrast(); });
+      fgHex.addEventListener('input', updateContrast);
+      bgHex.addEventListener('input', updateContrast);
+      updateContrast();
+    });
+  </script>
+</body>
+</html>

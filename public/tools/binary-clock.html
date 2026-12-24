@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Clock - Live Binary Clock Display Online | ToolsHub</title>
+  <meta name="description" content="Free online binary clock. See the current time displayed in binary format with live updating. Learn to read binary time with visual bit columns.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/binary-clock.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Binary Clock - Live Binary Clock Display Online","url":"https://kabirmahmud.xyz/tools/binary-clock.html","description":"Free online binary clock. See the current time displayed in binary format with live updating. Learn to read binary time with visual bit columns.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Binary Clock - Live Binary Clock Display Online | ToolsHub">
+  <meta property="og:description" content="Free online binary clock. See the current time displayed in binary format with live updating. Learn to read binary time with visual bit columns.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/binary-clock.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Binary%20Clock%20-%20Live%20Binary%20Clock%20Display%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Binary Clock - Live Binary Clock Display Online | ToolsHub">
+  <meta name="twitter:description" content="Free online binary clock. See the current time displayed in binary format with live updating. Learn to read binary time with visual bit columns.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Binary%20Clock%20-%20Live%20Binary%20Clock%20Display%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-clock"></i> Binary Clock</h1>
+        <p>Free online binary clock. See the current time displayed in binary format with live updating. Learn to read binary time with visual bit columns.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:1rem 0;">
+    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Current time displayed in binary</div>
+    <div id="bcDisplay" style="font-family:monospace;font-size:3rem;font-weight:700;color:var(--primary);margin-bottom:2rem;" title="Decimal time">12:34:56</div>
+    <div style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+      <div><div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">Hours</div><div id="bcHours" style="font-family:monospace;font-size:1.2rem;line-height:1.8;color:var(--accent);"></div></div>
+      <div><div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">Minutes</div><div id="bcMins" style="font-family:monospace;font-size:1.2rem;line-height:1.8;color:var(--accent);"></div></div>
+      <div><div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">Seconds</div><div id="bcSecs" style="font-family:monospace;font-size:1.2rem;line-height:1.8;color:var(--accent);"></div></div>
+    </div>
+    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;">
+      <span style="color:#00b894;">●</span> = 1 &nbsp;&nbsp; <span style="color:#636e72;">●</span> = 0 &nbsp;|&nbsp; Bits: 32 16 8 4 2 1
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function updateBinaryClock(){
+  var d=new Date();
+  var h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+  document.getElementById("bcDisplay").textContent=
+    String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  document.getElementById("bcHours").innerHTML=renderBits(h);
+  document.getElementById("bcMins").innerHTML=renderBits(m);
+  document.getElementById("bcSecs").innerHTML=renderBits(s);
+}
+function renderBits(n){
+  var bits=[32,16,8,4,2,1];
+  var html="";
+  bits.forEach(function(b){
+    html+='<span style="color:'+(n>=b?"#00b894":"#636e72")+';">'+(n>=b?"●":"●")+"</span>";
+    if(n>=b)n-=b;
+  });
+  return html;
+}
+updateBinaryClock();
+setInterval(updateBinaryClock,1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random PIN Generator - Generate Secure PIN Codes | ToolsHub</title>
+  <meta name="description" content="Free online PIN generator. Generate random numeric PIN codes of any length. Create secure PINs for cards, accounts, and verification codes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/random-pin-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Random PIN Generator - Generate Secure PIN Codes Online","url":"https://kabirmahmud.xyz/tools/random-pin-generator.html","description":"Free online PIN generator. Generate random numeric PIN codes of any length. Create secure PINs for cards, accounts, and verification codes.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Random PIN Generator - Generate Secure PIN Codes Online | ToolsHub">
+  <meta property="og:description" content="Free online PIN generator. Generate random numeric PIN codes of any length. Create secure PINs for cards, accounts, and verification codes.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/random-pin-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Random%20PIN%20Generator%20-%20Generate%20Secure%20PIN%20Codes%20Online%20%7C%20To">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random PIN Generator - Generate Secure PIN Codes Online | ToolsHub">
+  <meta name="twitter:description" content="Free online PIN generator. Generate random numeric PIN codes of any length. Create secure PINs for cards, accounts, and verification codes.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Random%20PIN%20Generator%20-%20Generate%20Secure%20PIN%20Codes%20Online%20%7C%20To">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-key"></i> Random PIN Generator</h1>
+        <p>Free online PIN generator. Generate random numeric PIN codes of any length. Create secure PINs for cards, accounts, and verification codes.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label>PIN Length</label>
+      <input type="number" id="pinLength" value="4" min="1" max="50" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Number of PINs</label>
+      <input type="number" id="pinCount" value="5" min="1" max="50" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="generatePINs()"><i class="fas fa-sync"></i> Generate PINs</button>
+    <button class="tool-btn-outline" onclick="clearPINs()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Generated PINs</label>
+    <div id="pinResult" class="tool-output" style="font-family:monospace;font-size:1.2rem;line-height:2;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyPINs(this)"><i class="fas fa-copy"></i> Copy PINs</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function generatePINs() {
+  var len = parseInt(document.getElementById("pinLength").value) || 4;
+  var count = parseInt(document.getElementById("pinCount").value) || 5;
+  if (len < 1) len = 1; if (len > 50) len = 50;
+  if (count < 1) count = 1; if (count > 50) count = 50;
+  var pins = [];
+  for (var i = 0; i < count; i++) {
+    var pin = "";
+    for (var j = 0; j < len; j++) pin += Math.floor(Math.random() * 10);
+    pins.push(pin);
+  }
+  document.getElementById("pinResult").textContent = pins.join("\n");
+  window._pinText = pins.join("\n");
+}
+function clearPINs() {
+  document.getElementById("pinResult").textContent = "";
+  window._pinText = "";
+}
+function copyPINs(btn) {
+  if (!window._pinText) return;
+  window.copyFeedback(btn, window._pinText);
+}
+  </script>
+</body>
+</html>

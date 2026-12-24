@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleep Calculator - Optimal Bedtime & Wake Time | ToolsHub</title>
+  <meta name="description" content="Free sleep calculator. Find the optimal bedtime or wake time based on sleep cycles. Fall asleep better.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/sleep-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sleep Calculator","url":"https://kabirmahmud.xyz/tools/sleep-calculator.html","description":"Free sleep calculator for optimal bedtime and wake time.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sleep Calculator - Optimal Bedtime & Wake Time | ToolsHub">
+  <meta property="og:description" content="Free sleep calculator. Find optimal bedtime or wake time based on sleep cycles.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/sleep-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/3f51b5/ffffff?text=Sleep%20Calculator%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .sl-app{max-width:600px;margin:0 auto}
+    .sl-modes{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;justify-content:center}
+    .sl-mode{padding:.6rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;min-height:44px}
+    .sl-mode.active{background:#3f51b5;border-color:#3f51b5;color:#fff}
+    .sl-input-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+    .sl-input-group label{font-size:.85rem;color:var(--text-muted);display:block;margin-bottom:.75rem}
+    .sl-time-input{font-size:2rem;font-weight:800;color:var(--text);background:transparent;border:none;text-align:center;width:160px;font-family:inherit}
+    .sl-time-input:focus{outline:none;color:#3f51b5}
+    .sl-btn{padding:.8rem 2rem;border:none;border-radius:10px;background:#3f51b5;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;min-height:48px}
+    .sl-btn:hover{background:#303f9f}
+    .sl-results{display:flex;flex-direction:column;gap:.75rem}
+    .sl-result{display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:12px}
+    .sl-result-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;flex-shrink:0}
+    .sl-result-time{font-size:1.3rem;font-weight:800;color:var(--text)}
+    .sl-result-info{font-size:.8rem;color:var(--text-muted)}
+    .sl-result-cycles{font-size:.75rem;font-weight:600;color:#3f51b5;margin-top:.15rem}
+    .sl-empty{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem}
+    .sl-empty i{font-size:2rem;display:block;margin-bottom:.5rem;color:#3f51b5}
+    .sl-tip{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-top:1.5rem;font-size:.8rem;color:var(--text-muted);line-height:1.6}
+    .sl-tip strong{color:var(--text)}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-bed"></i> Sleep Calculator</h1>
+        <p>Find the optimal bedtime or wake time based on sleep cycles.</p>
+      </div>
+      <div class="sl-app">
+        <div class="sl-modes fade-in fade-in-delay-1">
+          <button class="sl-mode active" onclick="setMode('bedtime',this)"><i class="fas fa-moon"></i> I want to wake up at</button>
+          <button class="sl-mode" onclick="setMode('wakeup',this)"><i class="fas fa-sun"></i> I want to go to bed at</button>
+        </div>
+        <div class="sl-input-group fade-in fade-in-delay-1">
+          <label id="slLabel">When do you need to wake up?</label>
+          <input type="time" class="sl-time-input" id="slTime" value="07:00">
+        </div>
+        <div style="text-align:center;margin-bottom:1.5rem" class="fade-in fade-in-delay-2">
+          <button class="sl-btn" onclick="calculate()"><i class="fas fa-calculator"></i> Calculate</button>
+        </div>
+        <div class="sl-results fade-in fade-in-delay-3" id="results"></div>
+        <div class="sl-tip fade-in fade-in-delay-3">
+          <strong><i class="fas fa-lightbulb"></i> How it works:</strong> Each sleep cycle is about 90 minutes. Waking up at the end of a cycle helps you feel refreshed. Adults need 4-6 cycles per night (6-9 hours). Adding 14 minutes accounts for the average time it takes to fall asleep.
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    let mode='bedtime';
+    function setMode(m,btn){mode=m;document.querySelectorAll('.sl-mode').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('slLabel').textContent=m==='bedtime'?'When do you need to wake up?':'When are you going to bed?';document.getElementById('results').innerHTML=''}
+
+    function calculate(){
+      const timeStr=document.getElementById('slTime').value;if(!timeStr)return;
+      const [h,m]=timeStr.split(':').map(Number);
+      const target=new Date();target.setHours(h,m,0,0);
+      const results=[];
+      const cycleLen=90;const fallAsleep=14;
+      if(mode==='bedtime'){
+        for(let c=6;c>=4;c--){
+          const bed=new Date(target.getTime()-(c*cycleLen+fallAsleep)*60000);
+          results.push({time:bed,cycles:c,quality:c>=5?'Excellent':c===4?'Good':'Short'})
+        }
+      }else{
+        for(let c=4;c<=6;c++){
+          const wake=new Date(target.getTime()+(c*cycleLen+fallAsleep)*60000);
+          results.push({time:wake,cycles:c,quality:c>=5?'Excellent':c===4?'Good':'Short'})
+        }
+      }
+      let html='';
+      const colors=['#4caf50','#3f51b5','#e91e63'];
+      results.forEach((r,i)=>{
+        const t=r.time;const hh=String(((t.getHours()%12)+12)%12||12);const mm=String(t.getMinutes()).padStart(2,'0');const ampm=t.getHours()>=12?'PM':'AM';
+        html+='<div class="sl-result"><div class="sl-result-icon" style="background:'+colors[i%colors.length]+'"><i class="fas fa-'+(mode==='bedtime'?'bed':'sun')+'"></i></div><div><div class="sl-result-time">'+hh+':'+mm+' '+ampm+'</div><div class="sl-result-info">'+r.cycles+' sleep cycles ('+r.cycles*90+' min)</div><div class="sl-result-cycles">'+r.quality+'</div></div></div>'
+      });
+      document.getElementById('results').innerHTML=html||'<div class="sl-empty"><i class="fas fa-clock"></i>Enter a time and click Calculate</div>';
+    }
+  </script>
+</body>
+</html>

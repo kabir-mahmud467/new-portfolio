@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Splitter - Split Bills with Friends | ToolsHub</title>
+  <meta name="description" content="Free expense splitter for groups. Add people, log expenses, and calculate who owes what.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/expense-splitter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Expense Splitter","url":"https://kabirmahmud.xyz/tools/expense-splitter.html","description":"Free expense splitter for groups. Calculate who owes what.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Expense Splitter - Split Bills with Friends | ToolsHub">
+  <meta property="og:description" content="Free expense splitter for groups.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/expense-splitter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/4caf50/ffffff?text=Expense%20Splitter%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .es-app{max-width:700px;margin:0 auto}
+    .es-people{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+    .es-person{display:flex;align-items:center;gap:.35rem;padding:.4rem .7rem;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.8rem;color:var(--text)}
+    .es-person button{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.7rem;padding:.2rem}
+    .es-person button:hover{color:#ef5350}
+    .es-add-person{display:flex;gap:.5rem;margin-bottom:1rem}
+    .es-add-person input{flex:1;padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;min-height:44px}
+    .es-add-person input:focus{outline:none;border-color:#4caf50}
+    .es-add-person button{padding:.6rem 1rem;border:none;border-radius:8px;background:#4caf50;color:#fff;font-weight:700;min-height:44px}
+    .es-expense-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem}
+    .es-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    .es-form-grid input,.es-form-grid select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark,#0b0f19);color:var(--text);font-size:.85rem;min-height:44px}
+    .es-form-grid input:focus,.es-form-grid select:focus{outline:none;border-color:#4caf50}
+    .es-btn{padding:.7rem;border:none;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:44px;width:100%}
+    .es-btn-add{background:#4caf50;color:#fff}
+    .es-expenses{margin-bottom:1.5rem}
+    .es-expense{display:flex;align-items:center;gap:.75rem;padding:.75rem;border-bottom:1px solid var(--border);font-size:.85rem}
+    .es-expense:last-child{border-bottom:none}
+    .es-expense-info{flex:1;min-width:0}
+    .es-expense-name{font-weight:600;color:var(--text)}
+    .es-expense-detail{font-size:.75rem;color:var(--text-muted)}
+    .es-expense-amt{font-weight:700;color:#4caf50}
+    .es-expense-del{background:none;border:none;color:var(--text-muted);cursor:pointer;opacity:.6;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+    .es-settlements{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .es-settlements h4{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.75rem}
+    .es-settle{display:flex;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+    .es-settle:last-child{border-bottom:none}
+    .es-settle-from{font-weight:700;color:#ef5350}
+    .es-settle-to{font-weight:700;color:#4caf50}
+    .es-settle-amt{margin-left:auto;font-weight:700;color:var(--text)}
+    .es-empty{text-align:center;padding:1.5rem;color:var(--text-muted);font-size:.85rem}
+    .es-empty i{font-size:1.5rem;display:block;margin-bottom:.5rem;color:#4caf50}
+    @media(max-width:500px){.es-form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-users"></i> Expense Splitter</h1>
+        <p>Split bills with friends. Calculate who owes what instantly.</p>
+      </div>
+      <div class="es-app">
+        <div class="es-add-person fade-in fade-in-delay-1">
+          <input type="text" id="personName" placeholder="Add a person">
+          <button onclick="addPerson()"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="es-people fade-in fade-in-delay-1" id="peopleList"></div>
+        <div class="es-expense-form fade-in fade-in-delay-2">
+          <div class="es-form-grid">
+            <input type="text" id="expDesc" placeholder="Description" style="grid-column:1/-1">
+            <input type="number" id="expAmount" placeholder="Amount" min="0.01" step="0.01">
+            <select id="expPaidBy"><option value="">Paid by...</option></select>
+            <select id="expSplit"><option value="equal">Split equally</option></select>
+            <button class="es-btn es-btn-add" style="grid-column:1/-1" onclick="addExpense()"><i class="fas fa-plus"></i> Add Expense</button>
+          </div>
+        </div>
+        <div class="es-expenses fade-in fade-in-delay-2" id="expenseList"></div>
+        <div class="es-settlements fade-in fade-in-delay-3" id="settlementList"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    let people=JSON.parse(localStorage.getItem('es-people')||'[]');
+    let expenses=JSON.parse(localStorage.getItem('es-expenses')||'[]');
+
+    function save(){localStorage.setItem('es-people',JSON.stringify(people));localStorage.setItem('es-expenses',JSON.stringify(expenses))}
+
+    function addPerson(){
+      const name=document.getElementById('personName').value.trim();
+      if(!name||people.includes(name))return;
+      people.push(name);save();render();document.getElementById('personName').value='';
+    }
+
+    function removePerson(name){people=people.filter(p=>p!==name);expenses=expenses.filter(e=>e.paidBy!==name);save();render()}
+
+    function addExpense(){
+      const desc=document.getElementById('expDesc').value.trim();
+      const amount=parseFloat(document.getElementById('expAmount').value);
+      const paidBy=document.getElementById('expPaidBy').value;
+      if(!desc||!amount||amount<=0||!paidBy)return;
+      expenses.unshift({id:Date.now(),desc,amount,paidBy});
+      save();render();document.getElementById('expDesc').value='';document.getElementById('expAmount').value='';
+    }
+
+    function removeExpense(id){expenses=expenses.filter(e=>e.id!==id);save();render()}
+
+    function calculateSettlements(){
+      if(people.length<2||expenses.length===0)return[];
+      const balances={};people.forEach(p=>balances[p]=0);
+      expenses.forEach(e=>{const share=e.amount/people.length;people.forEach(p=>{balances[p]-=share});balances[e.paidBy]+=e.amount});
+      const debtors=people.filter(p=>balances[p]<-0.01).map(p=>({name:p,amount:-balances[p]})).sort((a,b)=>b.amount-a.amount);
+      const creditors=people.filter(p=>balances[p]>0.01).map(p=>({name:p,amount:balances[p]})).sort((a,b)=>b.amount-a.amount);
+      const settlements=[];
+      let di=0,ci=0;
+      while(di<debtors.length&&ci<creditors.length){
+        const amount=Math.min(debtors[di].amount,creditors[ci].amount);
+        if(amount>0.01)settlements.push({from:debtors[di].name,to:creditors[ci].name,amount:Math.round(amount*100)/100});
+        debtors[di].amount-=amount;creditors[ci].amount-=amount;
+        if(debtors[di].amount<0.01)di++;if(creditors[ci].amount<0.01)ci++;
+      }
+      return settlements;
+    }
+
+    function render(){
+      let peopleHtml='';people.forEach(p=>{peopleHtml+='<div class="es-person">'+p+'<button onclick="removePerson(\''+p+'\')"><i class="fas fa-xmark"></i></button></div>'});
+      document.getElementById('peopleList').innerHTML=peopleHtml;
+
+      let paidByHtml='<option value="">Paid by...</option>';people.forEach(p=>{paidByHtml+='<option value="'+p+'">'+p+'</option>'});
+      document.getElementById('expPaidBy').innerHTML=paidByHtml;
+
+      let expHtml='';if(expenses.length===0){expHtml='<div class="es-empty"><i class="fas fa-receipt"></i>No expenses yet</div>'}
+      else{expenses.forEach(e=>{
+        expHtml+='<div class="es-expense"><div class="es-expense-info"><div class="es-expense-name">'+e.desc+'</div><div class="es-expense-detail">Paid by '+e.paidBy+'</div></div><div class="es-expense-amt">$'+e.amount.toFixed(2)+'</div><button class="es-expense-del" onclick="removeExpense('+e.id+')"><i class="fas fa-xmark"></i></button></div>'
+      })}
+      document.getElementById('expenseList').innerHTML=expHtml;
+
+      const settlements=calculateSettlements();
+      let settleHtml='<h4><i class="fas fa-exchange-alt" style="color:#4caf50"></i> Who Pays Whom</h4>';
+      if(settlements.length===0){settleHtml+='<div class="es-empty">No settlements needed</div>'}
+      else{settlements.forEach(s=>{settleHtml+='<div class="es-settle"><span class="es-settle-from">'+s.from+'</span><i class="fas fa-arrow-right" style="color:var(--text-muted)"></i><span class="es-settle-to">'+s.to+'</span><span class="es-settle-amt">$'+s.amount.toFixed(2)+'</span></div>'})}
+      document.getElementById('settlementList').innerHTML='<div class="es-settlements">'+settleHtml+'</div>';
+    }
+    render();
+  </script>
+</body>
+</html>

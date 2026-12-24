@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Comparator - Compare Two Documents Onl.. | ToolsHub</title>
+  <meta name="description" content="Free online document comparator. Compare two texts side by side, see line-by-line differences with added/removed lines highlighted. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/document-comparator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Document Comparator - Compare Two Documents Online Free","url":"https://kabirmahmud.xyz/tools/document-comparator.html","description":"Free online document comparator. Compare two texts side by side, see line-by-line differences with added/removed lines highlighted. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Document Comparator - Compare Two Documents Online Free | ToolsHub">
+  <meta property="og:description" content="Free online document comparator. Compare two texts side by side, see line-by-line differences with added/removed lines highlighted. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/document-comparator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Document%20Comparator%20-%20Compare%20Two%20Documents%20Online%20Free%20%7C%20To">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Document Comparator - Compare Two Documents Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online document comparator. Compare two texts side by side, see line-by-line differences with added/removed lines highlighted. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Document%20Comparator%20-%20Compare%20Two%20Documents%20Online%20Free%20%7C%20To">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-not-equal"></i> Document Comparator</h1>
+        <p>Compare two documents side by side and see the differences.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:280px;">
+            <div class="form-group">
+              <label for="textA"><i class="fas fa-file"></i> Original Document</label>
+              <textarea id="textA" placeholder="Paste original text here..." rows="12"></textarea>
+            </div>
+          </div>
+          <div style="flex:1;min-width:280px;">
+            <div class="form-group">
+              <label for="textB"><i class="fas fa-file"></i> Modified Document</label>
+              <textarea id="textB" placeholder="Paste modified text here..." rows="12"></textarea>
+            </div>
+          </div>
+        </div>
+        <button class="btn primary" onclick="compare()"><i class="fas fa-not-equal"></i> Compare</button>
+        <div id="status" style="margin-top:1rem;"></div>
+        <div id="result" style="display:none;margin-top:1rem;">
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <div class="glass-card" style="text-align:center;padding:0.75rem;flex:1;min-width:100px;">
+              <div style="font-size:1.5rem;font-weight:700;color:#2ecc71;" id="addedCount">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Lines Added</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:0.75rem;flex:1;min-width:100px;">
+              <div style="font-size:1.5rem;font-weight:700;color:#e74c3c;" id="removedCount">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Lines Removed</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:0.75rem;flex:1;min-width:100px;">
+              <div style="font-size:1.5rem;font-weight:700;color:var(--text-light);" id="unchangedCount">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Unchanged</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <div style="flex:1;min-width:280px;">
+              <label style="color:#e74c3c;"><i class="fas fa-minus-circle"></i> Removed Lines</label>
+              <div id="diffA" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:0.75rem;min-height:100px;font-family:monospace;font-size:0.85rem;white-space:pre-wrap;"></div>
+            </div>
+            <div style="flex:1;min-width:280px;">
+              <label style="color:#2ecc71;"><i class="fas fa-plus-circle"></i> Added Lines</label>
+              <div id="diffB" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:0.75rem;min-height:100px;font-family:monospace;font-size:0.85rem;white-space:pre-wrap;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function compare() {
+      const textA = document.getElementById('textA').value;
+      const textB = document.getElementById('textB').value;
+
+      const linesA = textA.split('\n');
+      const linesB = textB.split('\n');
+
+      const added = [];
+      const removed = [];
+      let unchanged = 0;
+
+      const maxLen = Math.max(linesA.length, linesB.length);
+      for (let i = 0; i < maxLen; i++) {
+        const lineA = i < linesA.length ? linesA[i] : null;
+        const lineB = i < linesB.length ? linesB[i] : null;
+
+        if (lineA === null && lineB !== null) {
+          added.push({ line: i + 1, text: lineB });
+        } else if (lineA !== null && lineB === null) {
+          removed.push({ line: i + 1, text: lineA });
+        } else if (lineA !== lineB) {
+          removed.push({ line: i + 1, text: lineA });
+          added.push({ line: i + 1, text: lineB });
+        } else {
+          unchanged++;
+        }
+      }
+
+      document.getElementById('addedCount').textContent = added.length;
+      document.getElementById('removedCount').textContent = removed.length;
+      document.getElementById('unchangedCount').textContent = unchanged;
+
+      let diffAhtml = '<div style="background:rgba(231,76,60,0.1);padding:0.5rem;border-radius:4px;margin-bottom:0.5rem;font-weight:600;">Removed (' + removed.length + ')</div>';
+      for (const r of removed) {
+        diffAhtml += '<div style="background:rgba(231,76,60,0.15);padding:0.25rem 0.5rem;margin:0.125rem 0;border-radius:3px;border-left:3px solid #e74c3c;">[-' + r.line + '] ' + escapeHTML(r.text) + '</div>';
+      }
+      document.getElementById('diffA').innerHTML = diffAhtml;
+
+      let diffBhtml = '<div style="background:rgba(46,204,113,0.1);padding:0.5rem;border-radius:4px;margin-bottom:0.5rem;font-weight:600;">Added (' + added.length + ')</div>';
+      for (const a of added) {
+        diffBhtml += '<div style="background:rgba(46,204,113,0.15);padding:0.25rem 0.5rem;margin:0.125rem 0;border-radius:3px;border-left:3px solid #2ecc71;">[+' + a.line + '] ' + escapeHTML(a.text) + '</div>';
+      }
+      document.getElementById('diffB').innerHTML = diffBhtml;
+
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('status').innerHTML = '<p style="color:var(--accent);"><i class="fas fa-check-circle"></i> Comparison complete.</p>';
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>

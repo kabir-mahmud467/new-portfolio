@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to PNG - Convert PDF Pages to PNG Images On.. | ToolsHub</title>
+  <meta name="description" content="Free online PDF to PNG converter. Convert PDF pages to transparent PNG images directly in your browser. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-to-png.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to PNG - Convert PDF Pages to PNG Images Online Free","url":"https://kabirmahmud.xyz/tools/pdf-to-png.html","description":"Free online PDF to PNG converter. Convert PDF pages to transparent PNG images directly in your browser. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF to PNG - Convert PDF Pages to PNG Images Online Free | ToolsHub">
+  <meta property="og:description" content="Free online PDF to PNG converter. Convert PDF pages to transparent PNG images directly in your browser. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-to-png.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20to%20PNG%20-%20Convert%20PDF%20Pages%20to%20PNG%20Images%20Online%20Free%20%7C%20T">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to PNG - Convert PDF Pages to PNG Images Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online PDF to PNG converter. Convert PDF pages to transparent PNG images directly in your browser. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20to%20PNG%20-%20Convert%20PDF%20Pages%20to%20PNG%20Images%20Online%20Free%20%7C%20T">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-image"></i> PDF to PNG</h1>
+        <p>Convert PDF pages to transparent PNG images directly in your browser.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="imageInput"><i class="fas fa-upload"></i> Upload Image(s) to create a PDF-like PNG output</label>
+          <input type="file" id="imageInput" accept="image/*" multiple onchange="handleImages()">
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem;"><i class="fas fa-info-circle"></i> Note: Pure browser-based PDF-to-image conversion requires a PDF rendering library. As a workaround, you can convert your pages by first taking screenshots or exporting from your PDF viewer, then convert them to PNG here.</p>
+        <div id="imagePreview" style="display:none;margin-top:1rem;"></div>
+        <div id="downloadSection" style="display:none;margin-top:1rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let imageFiles = [];
+
+    function handleImages() {
+      const files = document.getElementById('imageInput').files;
+      if (!files.length) return;
+      imageFiles = Array.from(files);
+      const preview = document.getElementById('imagePreview');
+      preview.style.display = 'block';
+      preview.innerHTML = '<strong>Uploaded Images:</strong> ' + imageFiles.length + ' file(s)';
+      const downloadSection = document.getElementById('downloadSection');
+      downloadSection.style.display = 'block';
+      downloadSection.innerHTML = '';
+      imageFiles.forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.style.maxWidth = '200px';
+          img.style.margin = '0.5rem';
+          img.style.borderRadius = '8px';
+          preview.appendChild(img);
+
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const tempImg = new Image();
+          tempImg.onload = function() {
+            canvas.width = tempImg.width;
+            canvas.height = tempImg.height;
+            ctx.drawImage(tempImg, 0, 0);
+            const pngUrl = canvas.toDataURL('image/png');
+            const a = document.createElement('a');
+            a.href = pngUrl;
+            a.download = 'page-' + (i + 1) + '.png';
+            a.className = 'btn primary';
+            a.style.margin = '0.25rem';
+            a.innerHTML = '<i class="fas fa-download"></i> Download PNG ' + (i + 1);
+            downloadSection.appendChild(a);
+          };
+          tempImg.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>

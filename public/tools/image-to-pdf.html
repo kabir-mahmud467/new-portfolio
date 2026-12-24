@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to PDF - Convert Images to PDF Online | ToolsHub</title>
+  <meta name="description" content="Free online image to PDF converter. Convert multiple images into a single PDF file. Client-side only.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/image-to-pdf.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image to PDF - Convert Images to PDF Online","url":"https://kabirmahmud.xyz/tools/image-to-pdf.html","description":"Free online image to PDF converter. Convert multiple images into a single PDF file. Client-side only.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image to PDF - Convert Images to PDF Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online image to PDF converter. Convert multiple images into a single PDF file. Client-side only.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/image-to-pdf.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20to%20PDF%20-%20Convert%20Images%20to%20PDF%20Online%20%7C%20ToolsHub%20%7C%20too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image to PDF - Convert Images to PDF Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online image to PDF converter. Convert multiple images into a single PDF file. Client-side only.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20to%20PDF%20-%20Convert%20Images%20to%20PDF%20Online%20%7C%20ToolsHub%20%7C%20too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-pdf"></i> Image to PDF</h1>
+        <p>Convert one or more images into a single PDF document. All processing happens in your browser.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-images"></i> Select Images</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="imageInput" accept="image/*" multiple class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose images...</span>
+            <button class="file-input-browse" onclick="document.getElementById('imageInput').click()">Browse</button>
+          </div>
+          <p class="tool-info-text">Select multiple images to combine them into a single PDF. Order by filename.</p>
+        </div>
+        <div class="tool-form-group" id="previewContainer" style="display:none;">
+          <label class="tool-label">Selected Images (<span id="imageCount">0</span>)</label>
+          <div id="thumbnails" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;"></div>
+        </div>
+        <div id="controls" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">Page Size</label>
+            <select id="pageSizeSelect" class="tool-select">
+              <option value="A4">A4 (210 x 297 mm)</option>
+              <option value="Letter">Letter (216 x 279 mm)</option>
+              <option value="A3">A3 (297 x 420 mm)</option>
+            </select>
+          </div>
+          <div class="tool-form-group">
+            <label class="tool-label">Image Fit</label>
+            <select id="fitSelect" class="tool-select">
+              <option value="contain">Contain (maintain aspect ratio)</option>
+              <option value="cover">Cover (fill page)</option>
+            </select>
+          </div>
+          <div class="tool-form-group">
+            <button id="convertBtn" class="tool-btn tool-btn-primary"><i class="fas fa-file-pdf"></i> Convert to PDF</button>
+          </div>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <p class="tool-info-text" id="resultInfo"></p>
+          </div>
+          <div class="tool-form-group">
+            <button id="downloadBtn" class="tool-btn tool-btn-primary"><i class="fas fa-download"></i> Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const imgInput = document.getElementById('imageInput');
+      const previewContainer = document.getElementById('previewContainer');
+      const thumbnails = document.getElementById('thumbnails');
+      const imageCount = document.getElementById('imageCount');
+      const controls = document.getElementById('controls');
+      const pageSizeSelect = document.getElementById('pageSizeSelect');
+      const fitSelect = document.getElementById('fitSelect');
+      const convertBtn = document.getElementById('convertBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const resultInfo = document.getElementById('resultInfo');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      let imageFiles = [];
+      let loadedImages = [];
+      let pdfBlobUrl = null;
+
+      imgInput.addEventListener('change', function(e){
+        const files = Array.from(e.target.files);
+        if(files.length === 0) return;
+        imageFiles = files;
+        filePlaceholder.textContent = files.length + ' image(s) selected';
+        loadedImages = [];
+        thumbnails.innerHTML = '';
+        let loaded = 0;
+        files.forEach(function(file, idx){
+          const reader = new FileReader();
+          reader.onload = function(ev){
+            const img = new Image();
+            img.onload = function(){
+              loadedImages[idx] = {img: img, file: file, dataUrl: ev.target.result};
+              loaded++;
+              const thumb = document.createElement('div');
+              thumb.style.cssText = 'width:80px;height:80px;border-radius:8px;overflow:hidden;border:1px solid var(--glass-border);flex-shrink:0;';
+              const i = document.createElement('img');
+              i.src = ev.target.result;
+              i.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+              thumb.appendChild(i);
+              thumbnails.appendChild(thumb);
+              imageCount.textContent = loaded;
+              if(loaded === files.length){
+                previewContainer.style.display = 'block';
+                controls.style.display = 'block';
+                resultContainer.style.display = 'none';
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      function getPageSizeMM(){
+        const v = pageSizeSelect.value;
+        if(v === 'A4') return {w: 210, h: 297};
+        if(v === 'Letter') return {w: 216, h: 279};
+        if(v === 'A3') return {w: 297, h: 420};
+        return {w: 210, h: 297};
+      }
+
+      function mmToPt(mm){
+        return mm * 72 / 25.4;
+      }
+
+      function convertToPdf(){
+        if(loadedImages.length === 0) return;
+        const pageMM = getPageSizeMM();
+        const pageW = mmToPt(pageMM.w);
+        const pageH = mmToPt(pageMM.h);
+        const fit = fitSelect.value;
+
+        const promises = loadedImages.map(function(item){
+          return new Promise(function(resolve){
+            const canvas = document.createElement('canvas');
+            const dpr = 2;
+            canvas.width = Math.round(pageMM.w * dpr * 11.81);
+            canvas.height = Math.round(pageMM.h * dpr * 11.81);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const img = item.img;
+            const cw = canvas.width;
+            const ch = canvas.height;
+            let dw, dh, dx, dy;
+            if(fit === 'contain'){
+              const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight) * 0.9;
+              dw = img.naturalWidth * scale;
+              dh = img.naturalHeight * scale;
+              dx = (cw - dw) / 2;
+              dy = (ch - dh) / 2;
+            } else {
+              const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+              dw = img.naturalWidth * scale;
+              dh = img.naturalHeight * scale;
+              dx = (cw - dw) / 2;
+              dy = (ch - dh) / 2;
+            }
+            ctx.drawImage(img, dx, dy, dw, dh);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          });
+        });
+
+        Promise.all(promises).then(function(imageDataUrls){
+          let pdf = '%PDF-1.4\n';
+          const objects = [];
+          let objNum = 0;
+          let offset = 0;
+          const offsets = [];
+
+          function addObj(content){
+            objNum++;
+            offsets.push(offset);
+            const str = objNum + ' 0 obj\n' + content + '\nendobj\n';
+            pdf += str;
+            offset += str.length;
+            return objNum;
+          }
+
+          const pages = [];
+          imageDataUrls.forEach(function(dataUrl){
+            const binary = atob(dataUrl.split(',')[1]);
+            const len = binary.length;
+            const stream = binary;
+
+            const w = Math.round(pageW);
+            const h = Math.round(pageH);
+            const imgObj = addObj('<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + len + ' >>\nstream\n' + stream + '\nendstream');
+            const xObj = '/' + imgObj + ' 0 R';
+            const contentStream = 'q\n' + w + ' 0 0 ' + h + ' 0 0 cm\n' + xObj + ' Do\nQ\n';
+            const contentObj = addObj('<< /Length ' + contentStream.length + ' >>\nstream\n' + contentStream + '\nendstream');
+            const pageObj = addObj('<< /Type /Page /Parent 1 0 R /MediaBox [0 0 ' + w + ' ' + h + '] /Contents ' + contentObj + ' 0 R /Resources << /XObject << /Im0 ' + imgObj + ' 0 R >> >> >>');
+            pages.push(pageObj);
+          });
+
+          const pagesRef = pages.map(function(p){ return p + ' 0 R'; }).join(' ');
+          const catalogRef = 0;
+
+          const catalogOffset = offset;
+          const catalog = '1 0 obj\n<< /Type /Pages /Kids [' + pagesRef + '] /Count ' + pages.length + ' >>\nendobj\n';
+          pdf += catalog;
+          offset += catalog.length;
+
+          const catalogObj = '2 0 obj\n<< /Type /Catalog /Pages 1 0 R >>\nendobj\n';
+          pdf += catalogObj;
+          offset += catalogObj.length;
+
+          const xrefOffset = offset;
+          let xref = 'xref\n0 ' + (objNum + 1) + '\n0000000000 65535 f \n';
+          offsets.forEach(function(off){
+            const s = String(off).padStart(10, '0');
+            xref += s + ' 00000 n \n';
+          });
+          const missing = objNum + 1 - offsets.length - 1;
+          for(let i = catalogOffset; i < objNum + 1; i++){
+            const s = String(offsets[i] || 0).padStart(10, '0');
+            xref += s + ' 00000 n \n';
+          }
+          pdf += xref;
+          offset += xref.length;
+
+          pdf += 'trailer\n<< /Size ' + (objNum + 1) + ' /Root 2 0 R >>\n';
+          pdf += 'startxref\n' + xrefOffset + '\n%%EOF';
+
+          const blob = new Blob([pdf], {type: 'application/pdf'});
+          if(pdfBlobUrl) URL.revokeObjectURL(pdfBlobUrl);
+          pdfBlobUrl = URL.createObjectURL(blob);
+
+          resultInfo.textContent = 'PDF created: ' + loadedImages.length + ' page(s) | ' + (blob.size / 1024).toFixed(1) + ' KB';
+          resultContainer.style.display = 'block';
+          resultContainer.scrollIntoView({behavior:'smooth',block:'start'});
+
+          downloadBtn.onclick = function(){
+            const a = document.createElement('a');
+            a.href = pdfBlobUrl;
+            a.download = 'images.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+        });
+      }
+
+      convertBtn.addEventListener('click', convertToPdf);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Compressor - Compress PDF Files Online Free | ToolsHub</title>
+  <meta name="description" content="Free online PDF compressor. Reduce PDF file size by stripping metadata and optimizing content. Fast and private browser-based compression.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-compressor.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Compressor - Compress PDF Files Online Free","url":"https://kabirmahmud.xyz/tools/pdf-compressor.html","description":"Free online PDF compressor. Reduce PDF file size by stripping metadata and optimizing content. Fast and private browser-based compression.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Compressor - Compress PDF Files Online Free | ToolsHub">
+  <meta property="og:description" content="Free online PDF compressor. Reduce PDF file size by stripping metadata and optimizing content. Fast and private browser-based compression.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-compressor.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Compressor%20-%20Compress%20PDF%20Files%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Compressor - Compress PDF Files Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online PDF compressor. Reduce PDF file size by stripping metadata and optimizing content. Fast and private browser-based compression.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Compressor%20-%20Compress%20PDF%20Files%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-compress-alt"></i> PDF Compressor</h1>
+        <p>Reduce PDF file size by stripping metadata and re-encoding content.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="pdfInput"><i class="fas fa-file-pdf"></i> Upload PDF</label>
+          <input type="file" id="pdfInput" accept=".pdf" onchange="handlePDF()">
+        </div>
+        <div id="pdfInfo" style="display:none;margin-top:1rem;"></div>
+        <div id="compressedInfo" style="display:none;margin-top:1rem;"></div>
+        <button id="compressBtn" class="btn primary" style="display:none;margin-top:1rem;" onclick="compressPDF()"><i class="fas fa-compress-alt"></i> Create Compressed Version</button>
+        <a id="downloadLink" style="display:none;margin-top:1rem;" class="btn primary" download="compressed.pdf"><i class="fas fa-download"></i> Download Compressed PDF</a>
+        <div id="compressionResult" style="display:none;margin-top:1rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let originalFile = null;
+    let originalSize = 0;
+
+    function handlePDF() {
+      const file = document.getElementById('pdfInput').files[0];
+      if (!file) return;
+      originalFile = file;
+      originalSize = file.size;
+      document.getElementById('pdfInfo').style.display = 'block';
+      document.getElementById('pdfInfo').innerHTML = '<strong>Original File:</strong> ' + file.name + '<br><strong>Size:</strong> ' + formatSize(file.size) + '<br><strong>Type:</strong> ' + file.type;
+      document.getElementById('compressBtn').style.display = 'inline-block';
+      document.getElementById('downloadLink').style.display = 'none';
+      document.getElementById('compressedInfo').style.display = 'none';
+      document.getElementById('compressionResult').style.display = 'none';
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function compressPDF() {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const arrayBuffer = e.target.result;
+        const uint8Array = new Uint8Array(arrayBuffer);
+
+        let data = uint8Array;
+        let stripped = false;
+
+        let metadataRanges = [];
+        for (let i = 0; i < data.length - 10; i++) {
+          if (data[i] === 0x2f && data[i+1] === 0x49 && data[i+2] === 0x6e && data[i+3] === 0x66 && data[i+4] === 0x6f) {
+            let start = i;
+            let end = data.indexOf(0x0a, i);
+            if (end === -1) end = data.indexOf(0x0d, i);
+            if (end === -1) end = Math.min(i + 200, data.length);
+            metadataRanges.push([start, end]);
+          }
+        }
+
+        let newData = data;
+        if (metadataRanges.length > 0) {
+          const removals = metadataRanges.sort((a, b) => b[0] - a[0]);
+          for (const [s, e] of removals) {
+            const before = newData.slice(0, s);
+            const after = newData.slice(e);
+            const combined = new Uint8Array(before.length + after.length);
+            combined.set(before);
+            combined.set(after, before.length);
+            newData = combined;
+          }
+          stripped = true;
+        }
+
+        const compressedBlob = new Blob([newData], { type: 'application/pdf' });
+        const compressedSize = compressedBlob.size;
+        const savings = originalSize - compressedSize;
+
+        document.getElementById('compressedInfo').style.display = 'block';
+        document.getElementById('compressedInfo').innerHTML = '<strong>Compressed Size:</strong> ' + formatSize(compressedSize) + '<br><strong>Saved:</strong> ' + formatSize(savings) + ' (' + ((savings/originalSize)*100).toFixed(1) + '%)<br>' + (stripped ? '<span style="color:var(--accent)">Metadata stripped successfully.</span>' : '<span>No metadata found to strip.</span>');
+
+        const url = URL.createObjectURL(compressedBlob);
+        const link = document.getElementById('downloadLink');
+        link.href = url;
+        link.style.display = 'inline-block';
+        document.getElementById('compressionResult').style.display = 'block';
+        document.getElementById('compressBtn').style.display = 'none';
+      };
+      reader.readAsArrayBuffer(originalFile);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Metadata - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online PDF metadata reader. View PDF properties including title, author, subject, page count.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-metadata.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .meta-table { width:100%;border-collapse:collapse;margin-top:1rem; }
+    .meta-table tr { border-bottom:1px solid var(--glass-border); }
+    .meta-table tr:last-child { border-bottom:none; }
+    .meta-table td { padding:0.75rem 0.5rem;font-size:0.9rem;vertical-align:top; }
+    .meta-table td:first-child { font-weight:600;color:var(--text-muted);width:180px;white-space:nowrap; }
+    .meta-table td:last-child { color:var(--text-light);word-break:break-word; }
+    .meta-empty { color:var(--text-muted);font-style:italic; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Metadata - ToolsHub","url":"https://kabirmahmud.xyz/tools/pdf-metadata.html","description":"Free online PDF metadata reader. View PDF properties including title, author, subject, page count.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Metadata - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online PDF metadata reader. View PDF properties including title, author, subject, page count.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-metadata.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Metadata%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Metadata - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online PDF metadata reader. View PDF properties including title, author, subject, page count.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Metadata%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-info-circle"></i> PDF Metadata</h1>
+        <p>View metadata and properties of PDF files including title, author, page count.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="pdfInput"><i class="fas fa-upload"></i> Select PDF File</label>
+          <input type="file" id="pdfInput" accept=".pdf">
+        </div>
+        <div id="metaArea" style="margin-top:1rem;">
+          <p style="color:var(--text-muted);font-size:0.9rem;">Load a PDF to view its metadata.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script>
+    const input = document.getElementById('pdfInput');
+    const metaArea = document.getElementById('metaArea');
+
+    function formatDate(date) {
+      if (!date) return '<span class="meta-empty">Not set</span>';
+      const d = new Date(date);
+      return d.toLocaleString();
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    input.addEventListener('change', async function(e) {
+      const file = e.target.files[0];
+      if (!file) { metaArea.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Load a PDF to view its metadata.</p>'; return; }
+
+      metaArea.innerHTML = '<p style="color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Reading metadata...</p>';
+
+      try {
+        const buf = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+        const info = {
+          title: pdf.getTitle(),
+          author: pdf.getAuthor(),
+          subject: pdf.getSubject(),
+          keywords: pdf.getKeywords(),
+          creator: pdf.getCreator(),
+          producer: pdf.getProducer(),
+          creationDate: pdf.getCreationDate(),
+          modificationDate: pdf.getModificationDate(),
+          pageCount: pdf.getPageCount(),
+          fileSize: file.size
+        };
+
+        metaArea.innerHTML = '<table class="meta-table">' +
+          '<tr><td><i class="fas fa-heading"></i> Title</td><td>' + (info.title || '<span class="meta-empty">Not set</span>') + '</td></tr>' +
+          '<tr><td><i class="fas fa-user"></i> Author</td><td>' + (info.author || '<span class="meta-empty">Not set</span>') + '</td></tr>' +
+          '<tr><td><i class="fas fa-tag"></i> Subject</td><td>' + (info.subject || '<span class="meta-empty">Not set</span>') + '</td></tr>' +
+          '<tr><td><i class="fas fa-key"></i> Keywords</td><td>' + (info.keywords || '<span class="meta-empty">Not set</span>') + '</td></tr>' +
+          '<tr><td><i class="fas fa-paint-brush"></i> Creator</td><td>' + (info.creator || '<span class="meta-empty">Not set</span>') + '</td></tr>' +
+          '<tr><td><i class="fas fa-print"></i> Producer</td><td>' + (info.producer || '<span class="meta-empty">Not set</span>') + '</td></tr>' +
+          '<tr><td><i class="fas fa-calendar-plus"></i> Creation Date</td><td>' + formatDate(info.creationDate) + '</td></tr>' +
+          '<tr><td><i class="fas fa-calendar-check"></i> Modification Date</td><td>' + formatDate(info.modificationDate) + '</td></tr>' +
+          '<tr><td><i class="fas fa-file"></i> Page Count</td><td><strong>' + info.pageCount + '</strong></td></tr>' +
+          '<tr><td><i class="fas fa-database"></i> File Size</td><td>' + formatBytes(info.fileSize) + '</td></tr>' +
+          '</table>';
+      } catch (err) {
+        metaArea.innerHTML = '<p style="color:#ff6b6b;">Error reading metadata: ' + err.message + '</p>';
+      }
+    });
+  </script>
+</body>
+</html>

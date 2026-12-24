@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitemap Generator - Generate XML Sitemap Online | ToolsHub</title>
+  <meta name="description" content="Free online XML sitemap generator. Add multiple URLs with priority and change frequency settings. Generate and copy sitemap XML to clipboard.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/sitemap-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .url-row { display: grid; grid-template-columns: 1fr 120px 130px 40px; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+    @media (max-width: 640px) { .url-row { grid-template-columns: 1fr; } }
+    .url-row input, .url-row select { margin: 0; }
+    .sitemap-pre { background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; color: var(--text-light); border: 1px solid rgba(255,255,255,0.1); margin-top: 1rem; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sitemap Generator - Generate XML Sitemap Online","url":"https://kabirmahmud.xyz/tools/sitemap-generator.html","description":"Free online XML sitemap generator. Add multiple URLs with priority and change frequency settings. Generate and copy sitemap XML to clipboard.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sitemap Generator - Generate XML Sitemap Online | ToolsHub">
+  <meta property="og:description" content="Free online XML sitemap generator. Add multiple URLs with priority and change frequency settings. Generate and copy sitemap XML to clipboard.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/sitemap-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Sitemap%20Generator%20-%20Generate%20XML%20Sitemap%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sitemap Generator - Generate XML Sitemap Online | ToolsHub">
+  <meta name="twitter:description" content="Free online XML sitemap generator. Add multiple URLs with priority and change frequency settings. Generate and copy sitemap XML to clipboard.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Sitemap%20Generator%20-%20Generate%20XML%20Sitemap%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-sitemap"></i> Sitemap Generator</h1>
+        <p>Add URLs with priority and change frequency settings to generate a complete XML sitemap.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="baseUrl">Website Base URL</label>
+          <input type="url" id="baseUrl" placeholder="https://example.com">
+        </div>
+
+        <label style="display:block;margin:1rem 0 0.5rem;color:var(--text-light);"><i class="fas fa-link"></i> URLs</label>
+        <div id="urlList"></div>
+        <button class="btn-primary" onclick="addUrl()" style="margin-bottom:1rem;"><i class="fas fa-plus"></i> Add URL</button>
+
+        <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="generateSitemap()"><i class="fas fa-file-code"></i> Generate</button>
+        </div>
+
+        <div id="sitemapOutput" style="display:none;">
+          <div class="sitemap-pre" id="sitemapCode"></div>
+          <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;">
+            <button class="btn-primary" onclick="copySitemap()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let urlCount = 0;
+
+    function addUrl(path) {
+      const container = document.getElementById('urlList');
+      const idx = urlCount++;
+      const div = document.createElement('div');
+      div.className = 'url-row';
+      div.id = `urlRow_${idx}`;
+      div.innerHTML = `
+        <input type="text" id="urlPath_${idx}" placeholder="/page" value="${path || ''}">
+        <select id="urlPriority_${idx}">
+          <option value="1.0">1.0</option>
+          <option value="0.9">0.9</option>
+          <option value="0.8" selected>0.8</option>
+          <option value="0.7">0.7</option>
+          <option value="0.6">0.6</option>
+          <option value="0.5">0.5</option>
+          <option value="0.4">0.4</option>
+          <option value="0.3">0.3</option>
+          <option value="0.2">0.2</option>
+          <option value="0.1">0.1</option>
+          <option value="0.0">0.0</option>
+        </select>
+        <select id="urlFreq_${idx}">
+          <option value="always">always</option>
+          <option value="hourly">hourly</option>
+          <option value="daily" selected>daily</option>
+          <option value="weekly">weekly</option>
+          <option value="monthly">monthly</option>
+          <option value="yearly">yearly</option>
+          <option value="never">never</option>
+        </select>
+        <button class="btn-primary" style="padding:0.4rem 0.6rem;font-size:0.8rem;" onclick="document.getElementById('urlRow_${idx}').remove()"><i class="fas fa-times"></i></button>
+      `;
+      container.appendChild(div);
+    }
+
+    addUrl('/');
+
+    function generateSitemap() {
+      const base = document.getElementById('baseUrl').value.replace(/\/+$/, '');
+      let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+      xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+
+      const rows = document.querySelectorAll('[id^="urlRow_"]');
+      rows.forEach(row => {
+        const idx = row.id.replace('urlRow_', '');
+        const path = document.getElementById(`urlPath_${idx}`).value.trim();
+        const priority = document.getElementById(`urlPriority_${idx}`).value;
+        const freq = document.getElementById(`urlFreq_${idx}`).value;
+        if (path) {
+          const loc = base ? `${base}${path.startsWith('/') ? '' : '/'}${path}` : path;
+          xml += '  <url>\n';
+          xml += `    <loc>${loc}</loc>\n`;
+          xml += `    <changefreq>${freq}</changefreq>\n`;
+          xml += `    <priority>${priority}</priority>\n`;
+          xml += '  </url>\n';
+        }
+      });
+
+      xml += '</urlset>';
+      document.getElementById('sitemapCode').textContent = xml;
+      document.getElementById('sitemapOutput').style.display = 'block';
+    }
+
+    function copySitemap() {
+      const text = document.getElementById('sitemapCode').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('#sitemapOutput .btn-primary');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy to Clipboard'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Counter - Count Words & Characters Online | ToolsHub</title>
+  <meta name="description" content="Free online word counter tool. Count words, characters, sentences, paragraphs, and reading time in your text. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/word-counter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter - Count Words & Characters Online","url":"https://kabirmahmud.xyz/tools/word-counter.html","description":"Free online word counter tool. Count words, characters, sentences, paragraphs, and reading time in your text. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Word Counter - Count Words &amp; Characters Online | ToolsHub">
+  <meta property="og:description" content="Free online word counter tool. Count words, characters, sentences, paragraphs, and reading time in your text. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/word-counter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Word%20Counter%20-%20Count%20Words%20%26%20Characters%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word Counter - Count Words &amp; Characters Online | ToolsHub">
+  <meta name="twitter:description" content="Free online word counter tool. Count words, characters, sentences, paragraphs, and reading time in your text. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Word%20Counter%20-%20Count%20Words%20%26%20Characters%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-calculator"></i> Word Counter</h1>
+        <p>Count words, characters, sentences, paragraphs, and more in real-time.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="textInput"><i class="fas fa-pen"></i> Enter your text</label>
+          <textarea id="textInput" placeholder="Type or paste your text here..." oninput="updateCounts()"></textarea>
+        </div>
+
+        <div class="tool-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));">
+          <div class="glass-card" style="text-align:center;padding:1rem;">
+            <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="wordCount">0</div>
+            <div style="color:var(--text-muted);font-size:0.85rem;">Words</div>
+          </div>
+          <div class="glass-card" style="text-align:center;padding:1rem;">
+            <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="charCount">0</div>
+            <div style="color:var(--text-muted);font-size:0.85rem;">Characters</div>
+          </div>
+          <div class="glass-card" style="text-align:center;padding:1rem;">
+            <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="charNoSpaceCount">0</div>
+            <div style="color:var(--text-muted);font-size:0.85rem;">Chars (no space)</div>
+          </div>
+          <div class="glass-card" style="text-align:center;padding:1rem;">
+            <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="sentenceCount">0</div>
+            <div style="color:var(--text-muted);font-size:0.85rem;">Sentences</div>
+          </div>
+          <div class="glass-card" style="text-align:center;padding:1rem;">
+            <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="paraCount">0</div>
+            <div style="color:var(--text-muted);font-size:0.85rem;">Paragraphs</div>
+          </div>
+          <div class="glass-card" style="text-align:center;padding:1rem;">
+            <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="readTime">0 min</div>
+            <div style="color:var(--text-muted);font-size:0.85rem;">Reading Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function updateCounts() {
+      const text = document.getElementById('textInput').value;
+      document.getElementById('wordCount').textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('charCount').textContent = text.length;
+      document.getElementById('charNoSpaceCount').textContent = text.replace(/\s/g, '').length;
+      document.getElementById('sentenceCount').textContent = text ? (text.match(/[.!?]+/g) || []).length : 0;
+      document.getElementById('paraCount').textContent = text ? text.split(/\n\s*\n/).filter(p => p.trim()).length : 0;
+      const wpm = 200;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const mins = Math.ceil(words / wpm);
+      document.getElementById('readTime').textContent = (mins || 0) + ' min';
+    }
+  </script>
+</body>
+</html>

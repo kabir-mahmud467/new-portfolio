@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Converter - Convert Hourly Monthly Yearl.. | ToolsHub</title>
+  <meta name="description" content="Free online salary converter. Convert between hourly daily weekly monthly and yearly salary. See your earnings in different time periods.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/salary-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Salary Converter - Convert Hourly Monthly Yearly Salary Online","url":"https://kabirmahmud.xyz/tools/salary-converter.html","description":"Free online salary converter. Convert between hourly daily weekly monthly and yearly salary. See your earnings in different time periods.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Salary Converter - Convert Hourly Monthly Yearly Salary Online | ToolsHub">
+  <meta property="og:description" content="Free online salary converter. Convert between hourly daily weekly monthly and yearly salary. See your earnings in different time periods.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/salary-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Salary%20Converter%20-%20Convert%20Hourly%20Monthly%20Yearly%20Salary%20Onli">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salary Converter - Convert Hourly Monthly Yearly Salary Online | ToolsHub">
+  <meta name="twitter:description" content="Free online salary converter. Convert between hourly daily weekly monthly and yearly salary. See your earnings in different time periods.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Salary%20Converter%20-%20Convert%20Hourly%20Monthly%20Yearly%20Salary%20Onli">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-money-bill-wave"></i> Salary Converter</h1>
+        <p>Free online salary converter. Convert between hourly daily weekly monthly and yearly salary. See your earnings in different time periods.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label><i class="fas fa-money-bill"></i> Enter Salary</label>
+    <input type="number" id="salAmount" value="50000" min="0" step="100" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div class="form-group">
+    <label>Period</label>
+    <select id="salPeriod" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+      <option value="yearly">Yearly</option><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="daily">Daily</option><option value="hourly">Hourly</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="convertSalary()"><i class="fas fa-calculator"></i> Convert</button>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="number" id="salHours" value="40" min="1" max="80" style="width:4rem;padding:0.3rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:var(--text-light);text-align:center;" /> Hours/week</label>
+  </div>
+  <div id="salResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copySal(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function convertSalary(){
+  var amt=parseFloat(document.getElementById("salAmount").value)||0;
+  var period=document.getElementById("salPeriod").value;
+  var hrs=parseFloat(document.getElementById("salHours").value)||40;
+  var daysPerWeek=5,weeksPerYear=52,monthsPerYear=12;
+  var hourly=0;
+  if(period==="hourly")hourly=amt;
+  else if(period==="daily")hourly=amt/hrs;
+  else if(period==="weekly")hourly=amt/(hrs);
+  else if(period==="monthly")hourly=amt*12/(weeksPerYear*hrs);
+  else hourly=amt/(weeksPerYear*hrs);
+  var lines=[
+    "Hourly:   $"+hourly.toFixed(2),
+    "Daily:    $"+(hourly*hrs).toFixed(2),
+    "Weekly:   $"+(hourly*hrs*5).toFixed(2),
+    "Monthly:  $"+(hourly*hrs*5*weeksPerYear/monthsPerYear).toFixed(2),
+    "Yearly:   $"+(hourly*hrs*5*weeksPerYear).toFixed(2)
+  ];
+  document.getElementById("salResult").textContent=lines.join("\n");window._salText=lines.join("\n");
+}
+function copySal(b){if(!window._salText)return;window.copyFeedback(b,window._salText);}
+  </script>
+</body>
+</html>

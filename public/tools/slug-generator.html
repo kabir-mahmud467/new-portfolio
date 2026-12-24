@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slug Generator - URL Slug Creator for SEO | ToolsHub</title>
+  <meta name="description" content="Free online slug generator. Convert any text to URL-friendly slugs for blog posts and SEO-friendly URLs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/slug-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Slug Generator - URL Slug Creator for SEO","url":"https://kabirmahmud.xyz/tools/slug-generator.html","description":"Free online slug generator. Convert any text to URL-friendly slugs for blog posts and SEO-friendly URLs.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Slug Generator - URL Slug Creator for SEO | ToolsHub">
+  <meta property="og:description" content="Free online slug generator. Convert any text to URL-friendly slugs for blog posts and SEO-friendly URLs.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/slug-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Slug%20Generator%20-%20URL%20Slug%20Creator%20for%20SEO%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slug Generator - URL Slug Creator for SEO | ToolsHub">
+  <meta name="twitter:description" content="Free online slug generator. Convert any text to URL-friendly slugs for blog posts and SEO-friendly URLs.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Slug%20Generator%20-%20URL%20Slug%20Creator%20for%20SEO%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-link"></i> Slug Generator</h1>
+        <p>Convert any text into a URL-friendly slug. Perfect for blog posts and SEO.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label><i class="fas fa-pencil"></i> Enter Text</label>
+          <textarea id="slugInput" class="glass-input" placeholder="Type text to convert to a slug..." style="min-height:80px;">How to Create SEO Friendly URLs</textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Case</label>
+            <select id="slugCase" class="glass-input">
+              <option value="lowercase">Lowercase</option>
+              <option value="uppercase">Uppercase</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Separator</label>
+            <select id="slugSep" class="glass-input">
+              <option value="-">Hyphen (-)</option>
+              <option value="_">Underscore (_)</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" id="removeStopWords"> Remove Stop Words</label>
+        </div>
+        <div class="tool-output">
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">Generated Slug</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <code id="slugOutput" style="font-family:monospace;font-size:1.1rem;color:var(--accent);flex:1;word-break:break-all;">how-to-create-seo-friendly-urls</code>
+            <button class="tool-btn" onclick="copySlug()" style="white-space:nowrap;"><i class="fas fa-copy"></i></button>
+          </div>
+        </div>
+        <div class="tool-output" style="margin-top:0.8rem;">
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.3rem;">URL Preview</div>
+          <code id="urlPreview" style="font-family:monospace;font-size:0.9rem;color:var(--text-muted);word-break:break-all;">https://example.com/how-to-create-seo-friendly-urls</code>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const stopWords = new Set(['a','an','the','and','or','but','in','on','at','to','for','of','by','with','is','it','as','be','was','are','this','that','from','not','no']);
+
+    const slugInput = document.getElementById('slugInput');
+    const slugCase = document.getElementById('slugCase');
+    const slugSep = document.getElementById('slugSep');
+    const removeStopWords = document.getElementById('removeStopWords');
+    const slugOutput = document.getElementById('slugOutput');
+    const urlPreview = document.getElementById('urlPreview');
+
+    function generateSlug() {
+      let text = slugInput.value.trim().toLowerCase();
+      const separator = slugSep.value;
+      const caseVal = slugCase.value;
+
+      text = text.replace(/[^a-z0-9\s-]/g, '');
+      let words = text.split(/\s+/).filter(w => w.length > 0);
+
+      if (removeStopWords.checked) {
+        words = words.filter(w => !stopWords.has(w));
+      }
+
+      let slug = words.join(separator);
+
+      if (caseVal === 'uppercase') {
+        slug = slug.toUpperCase();
+      }
+
+      slugOutput.textContent = slug || '(empty)';
+      urlPreview.textContent = `https://example.com/${slug || '(empty)'}`;
+    }
+
+    function copySlug() {
+      const text = slugOutput.textContent;
+      if (text && text !== '(empty)') {
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = slugOutput.parentElement.querySelector('.tool-btn');
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-check"></i>';
+          setTimeout(() => btn.innerHTML = orig, 2000);
+        });
+      }
+    }
+
+    slugInput.addEventListener('input', generateSlug);
+    slugCase.addEventListener('change', generateSlug);
+    slugSep.addEventListener('change', generateSlug);
+    removeStopWords.addEventListener('change', generateSlug);
+    generateSlug();
+  </script>
+</body>
+</html>

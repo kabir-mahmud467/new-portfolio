@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor - Compress Images Online | ToolsHub</title>
+  <meta name="description" content="Free online image compressor. Reduce image file size by adjusting quality. Supports JPEG, PNG, and WebP.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/image-compressor.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor - Compress Images Online","url":"https://kabirmahmud.xyz/tools/image-compressor.html","description":"Free online image compressor. Reduce image file size by adjusting quality. Supports JPEG, PNG, and WebP.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image Compressor - Compress Images Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online image compressor. Reduce image file size by adjusting quality. Supports JPEG, PNG, and WebP.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/image-compressor.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20Compressor%20-%20Compress%20Images%20Online%20%7C%20ToolsHub%20%7C%20tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Compressor - Compress Images Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online image compressor. Reduce image file size by adjusting quality. Supports JPEG, PNG, and WebP.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20Compressor%20-%20Compress%20Images%20Online%20%7C%20ToolsHub%20%7C%20tools">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-compress-arrows-alt"></i> Image Compressor</h1>
+        <p>Compress images by adjusting quality to reduce file size. Client-side only, no uploads.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-image"></i> Upload Image</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="imageInput" accept="image/*" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose an image...</span>
+            <button class="file-input-browse" onclick="document.getElementById('imageInput').click()">Browse</button>
+          </div>
+        </div>
+        <div class="tool-form-group" id="previewContainer" style="display:none;">
+          <label class="tool-label">Original</label>
+          <div class="image-preview-container">
+            <img id="preview" class="tool-image-preview" alt="Original">
+          </div>
+          <p class="tool-info-text" id="fileInfo"></p>
+        </div>
+        <div id="controls" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">Format</label>
+            <select id="formatSelect" class="tool-select">
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </div>
+          <div class="tool-form-group">
+            <label class="tool-label">Quality: <span id="qualityValue">80%</span></label>
+            <input type="range" id="qualitySlider" class="tool-slider" min="1" max="100" value="80">
+          </div>
+          <div class="tool-form-group">
+            <button id="compressBtn" class="tool-btn tool-btn-primary"><i class="fas fa-compress-arrows-alt"></i> Compress</button>
+          </div>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;">
+              <div style="text-align:center;">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--text-light);" id="origSize">0 KB</div>
+                <div style="color:var(--text-muted);font-size:0.85rem;">Original Size</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--accent);" id="compSize">0 KB</div>
+                <div style="color:var(--text-muted);font-size:0.85rem;">Compressed Size</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--secondary);" id="savings">0%</div>
+                <div style="color:var(--text-muted);font-size:0.85rem;">Savings</div>
+              </div>
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <label class="tool-label">Compressed Preview</label>
+            <div class="image-preview-container">
+              <img id="resultPreview" class="tool-image-preview" alt="Compressed">
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <button id="downloadBtn" class="tool-btn tool-btn-primary"><i class="fas fa-download"></i> Download Compressed Image</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const imgInput = document.getElementById('imageInput');
+      const preview = document.getElementById('preview');
+      const previewContainer = document.getElementById('previewContainer');
+      const fileInfo = document.getElementById('fileInfo');
+      const controls = document.getElementById('controls');
+      const formatSelect = document.getElementById('formatSelect');
+      const qualitySlider = document.getElementById('qualitySlider');
+      const qualityValue = document.getElementById('qualityValue');
+      const compressBtn = document.getElementById('compressBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const resultPreview = document.getElementById('resultPreview');
+      const origSize = document.getElementById('origSize');
+      const compSize = document.getElementById('compSize');
+      const savings = document.getElementById('savings');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      let originalImg = null;
+      let originalFile = null;
+      let blobUrl = null;
+
+      qualitySlider.addEventListener('input', function(){
+        qualityValue.textContent = this.value + '%';
+      });
+
+      imgInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        originalFile = file;
+        filePlaceholder.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          const img = new Image();
+          img.onload = function(){
+            originalImg = img;
+            preview.src = ev.target.result;
+            previewContainer.style.display = 'block';
+            controls.style.display = 'block';
+            fileInfo.textContent = `Original: ${img.naturalWidth} \u00d7 ${img.naturalHeight} px | ${(file.size / 1024).toFixed(1)} KB | ${file.type || 'unknown'}`;
+            resultContainer.style.display = 'none';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function compress(){
+        if(!originalImg) return;
+        const format = formatSelect.value;
+        let mimeType = 'image/jpeg';
+        let ext = 'jpg';
+        if(format === 'png'){ mimeType = 'image/png'; ext = 'png'; }
+        else if(format === 'webp'){ mimeType = 'image/webp'; ext = 'webp'; }
+        const quality = parseInt(qualitySlider.value) / 100;
+        const canvas = document.createElement('canvas');
+        canvas.width = originalImg.naturalWidth;
+        canvas.height = originalImg.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if(format === 'jpeg'){
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(originalImg, 0, 0);
+        canvas.toBlob(function(blob){
+          if(blobUrl) URL.revokeObjectURL(blobUrl);
+          blobUrl = URL.createObjectURL(blob);
+          resultPreview.src = blobUrl;
+          const origKB = originalFile.size / 1024;
+          const compKB = blob.size / 1024;
+          const saving = ((1 - blob.size / originalFile.size) * 100).toFixed(1);
+          origSize.textContent = origKB.toFixed(1) + ' KB';
+          compSize.textContent = compKB.toFixed(1) + ' KB';
+          savings.textContent = saving + '%';
+          resultContainer.style.display = 'block';
+          resultContainer.scrollIntoView({behavior:'smooth',block:'start'});
+          downloadBtn.onclick = function(){
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            const name = originalFile.name.replace(/\.[^.]+$/, '');
+            a.download = name + '_compressed.' + ext;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+        }, mimeType, quality);
+      }
+
+      compressBtn.addEventListener('click', compress);
+    })();
+  </script>
+</body>
+</html>

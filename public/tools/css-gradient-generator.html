@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Gradient Generator - Create Beautiful Gradi.. | ToolsHub</title>
+  <meta name="description" content="Free online CSS gradient generator. Create beautiful linear and radial gradients with interactive controls.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/css-gradient-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .grad-preview { width:100%;height:200px;border-radius:var(--radius-sm);border:1px solid var(--glass-border);margin:1rem 0;transition:background 0.3s; }
+    .grad-code { font-family:monospace;font-size:0.85rem;word-break:break-all;background:rgba(0,0,0,0.3);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border);margin:0.5rem 0; }
+    .color-input-row { display:flex;gap:1rem;align-items:center;flex-wrap:wrap; }
+    .color-input-row input[type="color"] { width:50px;height:50px;border:none;border-radius:var(--radius-sm);cursor:pointer;background:none;padding:0; }
+    .color-input-row input[type="color"]::-webkit-color-swatch-wrapper { padding:0; }
+    .color-input-row input[type="color"]::-webkit-color-swatch { border:1px solid var(--glass-border);border-radius:var(--radius-sm); }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Gradient Generator - Create Beautiful Gradients Online","url":"https://kabirmahmud.xyz/tools/css-gradient-generator.html","description":"Free online CSS gradient generator. Create beautiful linear and radial gradients with interactive controls.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS Gradient Generator - Create Beautiful Gradients Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online CSS gradient generator. Create beautiful linear and radial gradients with interactive controls.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/css-gradient-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Gradient%20Generator%20-%20Create%20Beautiful%20Gradients%20Online%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Gradient Generator - Create Beautiful Gradients Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online CSS gradient generator. Create beautiful linear and radial gradients with interactive controls.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Gradient%20Generator%20-%20Create%20Beautiful%20Gradients%20Online%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-palette"></i> CSS Gradient Generator</h1>
+        <p>Create beautiful CSS gradients with an interactive builder. Copy the code instantly.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type</label>
+            <select id="gradType" onchange="updateGradient()">
+              <option value="linear">Linear</option>
+              <option value="radial">Radial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Direction</label>
+            <select id="gradDirection" onchange="updateGradient()">
+              <option value="to bottom">⬇ Top to Bottom</option>
+              <option value="to right">➡ Left to Right</option>
+              <option value="to bottom right">↘ Top-Left to Bottom-Right</option>
+              <option value="to top">⬆ Bottom to Top</option>
+              <option value="to left">⬅ Right to Left</option>
+              <option value="to top left">↖ Bottom-Right to Top-Left</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Color 1</label>
+            <div class="color-input-row">
+              <input type="color" id="color1" value="#6c5ce7" onchange="updateGradient();syncHex(1)">
+              <input type="text" id="hex1" class="glass-input" style="width:110px;flex:0;" value="#6c5ce7" oninput="syncColor(1)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Color 2</label>
+            <div class="color-input-row">
+              <input type="color" id="color2" value="#fd79a8" onchange="updateGradient();syncHex(2)">
+              <input type="text" id="hex2" class="glass-input" style="width:110px;flex:0;" value="#fd79a8" oninput="syncColor(2)">
+            </div>
+          </div>
+        </div>
+        <div class="grad-preview" id="gradPreview"></div>
+        <div class="form-group">
+          <label><i class="fas fa-code"></i> CSS Code</label>
+          <div class="grad-code" id="gradCode">background: linear-gradient(to bottom, #6c5ce7, #fd79a8);</div>
+          <button class="tool-btn copy-btn" onclick="copyGradientCSS()"><i class="fas fa-copy"></i> Copy CSS</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function syncColor(num) {
+      const hex = document.getElementById('hex' + num).value;
+      if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+        document.getElementById('color' + num).value = hex;
+        updateGradient();
+      }
+    }
+    function syncHex(num) {
+      document.getElementById('hex' + num).value = document.getElementById('color' + num).value;
+    }
+    function updateGradient() {
+      const type = document.getElementById('gradType').value;
+      const direction = document.getElementById('gradDirection').value;
+      const c1 = document.getElementById('color1').value;
+      const c2 = document.getElementById('color2').value;
+      let css;
+      if (type === 'linear') {
+        css = 'background: linear-gradient(' + direction + ', ' + c1 + ', ' + c2 + ');';
+      } else {
+        css = 'background: radial-gradient(circle, ' + c1 + ', ' + c2 + ');';
+      }
+      document.getElementById('gradPreview').style.background = css.replace('background: ', '');
+      document.getElementById('gradCode').textContent = css;
+    }
+    function copyGradientCSS() {
+      const text = document.getElementById('gradCode').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+    updateGradient();
+  </script>
+</body>
+</html>

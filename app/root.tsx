@@ -87,26 +87,14 @@ function SiteShell() {
   // Content and route transitions only wait for the scene once it is really
   // available — never while the chunk is still downloading.
   const [Galaxy, setGalaxy] = useState<ComponentType | null>(null);
-  // Visitors with "reduce motion" enabled get the calm static site by default,
-  // but can explicitly opt in to the 3D scene with a small button.
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [force3d, setForce3d] = useState(false);
-  // "off" lets the home page swap in its static planet index (no WebGL, or
-  // reduced motion without opting in). It stays false while the scene loads.
+  // The scene is always enabled when the browser supports WebGL; "off" is
+  // only a fallback for devices that truly cannot render it.
   const [no3d, setNo3d] = useState(false);
   useEffect(() => {
-    const reduced = prefersReducedMotion();
-    document.documentElement.classList.toggle("force-3d", force3d);
-    if (reduced && !force3d) {
-      setReducedMotion(true);
-      setNo3d(true);
-      return;
-    }
     if (!supportsWebGL()) {
       setNo3d(true);
       return;
     }
-    setReducedMotion(false);
     setNo3d(false);
     let cancelled = false;
     let idleId: number | undefined;
@@ -134,7 +122,7 @@ function SiteShell() {
       if (idleId !== undefined) window.cancelIdleCallback(idleId);
       if (timeoutId !== undefined) clearTimeout(timeoutId);
     };
-  }, [force3d]);
+  }, []);
 
   const galaxyOn = Galaxy !== null;
 
@@ -272,12 +260,6 @@ function SiteShell() {
         <ScannerHUD disabled={terminalOpen || paletteOpen} />
       ) : null}
       {isHome ? <HomeBrief disabled={terminalOpen || paletteOpen} /> : null}
-
-      {reducedMotion && mounted && !galaxyOn ? (
-        <button type="button" className="enable-3d" onClick={() => setForce3d(true)}>
-          <span aria-hidden="true">✦</span> Enable 3D scene
-        </button>
-      ) : null}
 
       <Header />
 

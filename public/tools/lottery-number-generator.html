@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lottery Generator - Generate Random Lottery Num.. | ToolsHub</title>
+  <meta name="description" content="Free online lottery number generator. Generate random lottery numbers for Powerball, Mega Millions, EuroMillions, and custom number sets.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/lottery-number-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lottery Generator - Generate Random Lottery Numbers Online","url":"https://kabirmahmud.xyz/tools/lottery-number-generator.html","description":"Free online lottery number generator. Generate random lottery numbers for Powerball, Mega Millions, EuroMillions, and custom number sets.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lottery Generator - Generate Random Lottery Numbers Online | ToolsHub">
+  <meta property="og:description" content="Free online lottery number generator. Generate random lottery numbers for Powerball, Mega Millions, EuroMillions, and custom number sets.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/lottery-number-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Lottery%20Generator%20-%20Generate%20Random%20Lottery%20Numbers%20Online%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lottery Generator - Generate Random Lottery Numbers Online | ToolsHub">
+  <meta name="twitter:description" content="Free online lottery number generator. Generate random lottery numbers for Powerball, Mega Millions, EuroMillions, and custom number sets.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Lottery%20Generator%20-%20Generate%20Random%20Lottery%20Numbers%20Online%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-ticket"></i> Lottery Generator</h1>
+        <p>Free online lottery number generator. Generate random lottery numbers for Powerball, Mega Millions, EuroMillions, and custom number sets.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Numbers Per Set</label>
+      <input type="number" id="lottoNums" value="5" min="1" max="20" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Number Range (1 to N)</label>
+      <input type="number" id="lottoRange" value="69" min="1" max="999" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Number of Sets</label>
+      <input type="number" id="lottoSets" value="5" min="1" max="20" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Bonus Ball Range (0 to skip)</label>
+      <input type="number" id="lottoBonusRange" value="26" min="0" max="99" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="generateLotto()"><i class="fas fa-sync"></i> Generate Numbers</button>
+    <button class="tool-btn-outline" onclick="lottoPreset('powerball')"><i class="fas fa-bolt"></i> Powerball</button>
+    <button class="tool-btn-outline" onclick="lottoPreset('megamillions')"><i class="fas fa-star"></i> Mega Millions</button>
+    <button class="tool-btn-outline" onclick="lottoPreset('euromillions')"><i class="fas fa-globe"></i> EuroMillions</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Generated Sets</label>
+    <div id="lottoResult" class="tool-output" style="font-family:monospace;font-size:1rem;line-height:1.8;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyLotto(this)"><i class="fas fa-copy"></i> Copy Numbers</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function generateLotto() {
+  var numsPerSet = parseInt(document.getElementById("lottoNums").value) || 5;
+  var range = parseInt(document.getElementById("lottoRange").value) || 69;
+  var sets = parseInt(document.getElementById("lottoSets").value) || 5;
+  var bonusRange = parseInt(document.getElementById("lottoBonusRange").value) || 0;
+  if (numsPerSet < 1 || range < 1 || sets < 1) return;
+  if (numsPerSet > range) { document.getElementById("lottoResult").textContent = "Error: Numbers per set cannot exceed the range."; return; }
+  var result = [];
+  for (var s = 0; s < sets; s++) {
+    var numbers = [];
+    while (numbers.length < numsPerSet) {
+      var n = Math.floor(Math.random() * range) + 1;
+      if (numbers.indexOf(n) === -1) numbers.push(n);
+    }
+    numbers.sort(function(a,b){return a-b;});
+    var line = "Set " + (s+1) + ": " + numbers.join(", ");
+    if (bonusRange > 0) {
+      var bonus = Math.floor(Math.random() * bonusRange) + 1;
+      line += "  |  Bonus: " + bonus;
+    }
+    result.push(line);
+  }
+  document.getElementById("lottoResult").textContent = result.join("\n");
+  window._lottoText = result.join("\n");
+}
+function lottoPreset(game) {
+  if (game === "powerball") {
+    document.getElementById("lottoNums").value = 5;
+    document.getElementById("lottoRange").value = 69;
+    document.getElementById("lottoBonusRange").value = 26;
+  } else if (game === "megamillions") {
+    document.getElementById("lottoNums").value = 5;
+    document.getElementById("lottoRange").value = 70;
+    document.getElementById("lottoBonusRange").value = 25;
+  } else if (game === "euromillions") {
+    document.getElementById("lottoNums").value = 5;
+    document.getElementById("lottoRange").value = 50;
+    document.getElementById("lottoBonusRange").value = 12;
+  }
+  generateLotto();
+}
+function copyLotto(btn) {
+  if (!window._lottoText) return;
+  window.copyFeedback(btn, window._lottoText);
+}
+  </script>
+</body>
+</html>

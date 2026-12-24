@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Validator - Validate JavaScript Syntax Online | ToolsHub</title>
+  <meta name="description" content="Free online JavaScript validator. Check JavaScript code syntax for common errors missing brackets and basic linting issues. Validate your JS before deployment.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/js-validator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JS Validator - Validate JavaScript Syntax Online","url":"https://kabirmahmud.xyz/tools/js-validator.html","description":"Free online JavaScript validator. Check JavaScript code syntax for common errors missing brackets and basic linting issues. Validate your JS before deployment.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JS Validator - Validate JavaScript Syntax Online | ToolsHub">
+  <meta property="og:description" content="Free online JavaScript validator. Check JavaScript code syntax for common errors missing brackets and basic linting issues. Validate your JS before deployment.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/js-validator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JS%20Validator%20-%20Validate%20JavaScript%20Syntax%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JS Validator - Validate JavaScript Syntax Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JavaScript validator. Check JavaScript code syntax for common errors missing brackets and basic linting issues. Validate your JS before deployment.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JS%20Validator%20-%20Validate%20JavaScript%20Syntax%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-check-circle"></i> JS Validator</h1>
+        <p>Free online JavaScript validator. Check JavaScript code syntax for common errors missing brackets and basic linting issues. Validate your JS before deployment.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label><i class="fab fa-js"></i> JavaScript Input</label>
+    <textarea id="jvInput" style="width:100%;min-height:200px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="8">function greet(name) {
+  console.log("Hello, " + name)
+}
+
+greet("World"</textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="validateJS()"><i class="fas fa-check-circle"></i> Validate</button>
+    <button class="tool-btn-outline" onclick="clearJV()"><i class="fas fa-eraser"></i> Clear</button>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;margin-left:0.5rem;">
+      <input type="checkbox" id="jvEs5" /> ES5 Strict Mode
+    </label>
+  </div>
+  <div id="jvResult" class="tool-output" style="font-size:0.9rem;line-height:1.8;font-family:monospace;"></div>
+  <button class="tool-btn" onclick="copyJV(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function validateJS(){
+  var input=document.getElementById("jvInput").value;
+  var es5=document.getElementById("jvEs5").checked;
+  var errors=[];
+  try{
+    if(es5)new Function("'use strict';"+input);
+    else new Function(input);
+    errors.push("✓ JavaScript syntax is valid! No errors detected.");
+  }catch(e){
+    errors.push("✗ "+e.message);
+    var ml=e.message.match(/line (\d+)/);
+    if(ml){
+      var lineNum=parseInt(ml[1]);
+      var lines=input.split("\n");
+      var start=Math.max(0,lineNum-3);
+      var end=Math.min(lines.length,lineNum+2);
+      errors.push("");errors.push("Context:");
+      for(var i=start;i<end;i++){
+        var marker=i+1===lineNum?" >>> ":"     ";
+        errors.push(marker+"Line "+(i+1)+": "+lines[i]);
+      }
+    }
+  }
+  var output=errors.join("\n");
+  document.getElementById("jvResult").textContent=output;
+  window._jvText=output;
+}
+function clearJV(){document.getElementById("jvResult").textContent="";document.getElementById("jvInput").value="";window._jvText="";}
+  </script>
+</body>
+</html>

@@ -262,9 +262,13 @@ def main() -> None:
     for entry in MANIFEST["og"]:
         make_og(entry, PUBLIC / "og" / entry["file"], initials, MANIFEST["brand"], site_url)
     make_touch_icon(PUBLIC / "apple-touch-icon.png", initials)
-    make_sitemap(MANIFEST["paths"], site_url, MANIFEST["generatedAt"])
+    tool_paths = sorted(
+        f"/tools/{p.name}" for p in (PUBLIC / "tools").glob("*.html") if p.name != "index.html"
+    )
+    paths = list(MANIFEST["paths"]) + tool_paths
+    make_sitemap(paths, site_url, MANIFEST["generatedAt"])
     make_robots(site_url)
-    print(f"[static] wrote {len(MANIFEST['og'])} OG cards, touch icon, sitemap.xml ({len(MANIFEST['paths'])} URLs), robots.txt")
+    print(f"[static] wrote {len(MANIFEST['og'])} OG cards, touch icon, sitemap.xml ({len(paths)} URLs), robots.txt")
 
 
 if __name__ == "__main__":

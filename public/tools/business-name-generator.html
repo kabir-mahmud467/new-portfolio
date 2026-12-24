@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Name Generator - Generate Business Nam.. | ToolsHub</title>
+  <meta name="description" content="Free online business name generator. Create creative business name ideas for your startup company or brand with hundreds of combinations.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/business-name-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Business Name Generator - Generate Business Name Ideas Online","url":"https://kabirmahmud.xyz/tools/business-name-generator.html","description":"Free online business name generator. Create creative business name ideas for your startup company or brand with hundreds of combinations.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Business Name Generator - Generate Business Name Ideas Online | ToolsHub">
+  <meta property="og:description" content="Free online business name generator. Create creative business name ideas for your startup company or brand with hundreds of combinations.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/business-name-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Business%20Name%20Generator%20-%20Generate%20Business%20Name%20Ideas%20Onlin">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Business Name Generator - Generate Business Name Ideas Online | ToolsHub">
+  <meta name="twitter:description" content="Free online business name generator. Create creative business name ideas for your startup company or brand with hundreds of combinations.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Business%20Name%20Generator%20-%20Generate%20Business%20Name%20Ideas%20Onlin">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-building"></i> Business Name Generator</h1>
+        <p>Free online business name generator. Create creative business name ideas for your startup company or brand with hundreds of combinations.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="bizKw"><i class="fas fa-tag"></i> Keyword / Industry</label>
+    <input type="text" id="bizKw" placeholder="e.g. tech food travel" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genBizNames()"><i class="fas fa-sync"></i> Generate Names</button>
+    <button class="tool-btn-outline" onclick="clearBiz()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="bizResult" class="tool-output" style="font-family:monospace;font-size:1rem;line-height:2;"></div>
+  <button class="tool-btn" onclick="copyBiz(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var bizSuffix=["Co.","Inc.","Labs","Studio","Works","Group","Media","Tech","Solutions","Global","Ventures","Partners","Digital","Creative","Concepts"];
+var bizPrefix=["The","","","","",""];
+function genBizNames(){
+  var kw=document.getElementById("bizKw").value.trim();
+  if(!kw){document.getElementById("bizResult").textContent="Enter a keyword first.";window._bizText="";return;}
+  var K=kw.charAt(0).toUpperCase()+kw.slice(1);
+  var seen={},r=[];
+  var templates=[
+    K+bizSuffix[Math.floor(Math.random()*bizSuffix.length)],
+    bizPrefix[Math.floor(Math.random()*bizPrefix.length)]+K+" "+bizSuffix[Math.floor(Math.random()*bizSuffix.length)],
+    K+"ify",K+"ly",K+"io",K+"hub",K+"base",K+"works",K+"lab",
+    "Next"+K,"Prime"+K,"Alpha"+K,"Nova"+K,"Vibe"+K,"Go"+K
+  ];
+  for(var i=0;i<15;i++){
+    var t=templates[Math.floor(Math.random()*templates.length)];
+    if(!seen[t]){seen[t]=true;r.push(t);}
+  }
+  document.getElementById("bizResult").textContent=r.join("\n");window._bizText=r.join("\n");
+}
+function clearBiz(){document.getElementById("bizKw").value="";document.getElementById("bizResult").textContent="";window._bizText="";}
+function copyBiz(b){if(!window._bizText)return;window.copyFeedback(b,window._bizText);}
+  </script>
+</body>
+</html>

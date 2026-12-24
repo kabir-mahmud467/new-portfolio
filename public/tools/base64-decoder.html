@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 Encoder / Decoder - Encode & Decode Base.. | ToolsHub</title>
+  <meta name="description" content="Free online Base64 encoder and decoder. Encode text to Base64 or decode Base64 to text. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/base64-decoder.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 Encoder / Decoder - Encode & Decode Base64 Online","url":"https://kabirmahmud.xyz/tools/base64-decoder.html","description":"Free online Base64 encoder and decoder. Encode text to Base64 or decode Base64 to text. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Base64 Encoder / Decoder - Encode &amp; Decode Base64 Online | ToolsHub">
+  <meta property="og:description" content="Free online Base64 encoder and decoder. Encode text to Base64 or decode Base64 to text. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/base64-decoder.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Base64%20Encoder%20%2F%20Decoder%20-%20Encode%20%26%20Decode%20Base64%20Online%20%7C%20T">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Base64 Encoder / Decoder - Encode &amp; Decode Base64 Online | ToolsHub">
+  <meta name="twitter:description" content="Free online Base64 encoder and decoder. Encode text to Base64 or decode Base64 to text. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Base64%20Encoder%20%2F%20Decoder%20-%20Encode%20%26%20Decode%20Base64%20Online%20%7C%20T">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-exchange-alt"></i> Base64 Encoder / Decoder</h1>
+        <p>Encode text to Base64 or decode Base64 strings back to text.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:0.5rem;margin-bottom:1rem;">
+          <button id="decodeBtn" class="btn btn-primary" onclick="setMode('decode')"><i class="fas fa-download"></i> Decode</button>
+          <button id="encodeBtn" class="btn btn-secondary" onclick="setMode('encode')"><i class="fas fa-upload"></i> Encode</button>
+        </div>
+        <div class="form-group">
+          <label for="base64Input" id="inputLabel"><i class="fas fa-pen"></i> Base64 to Decode</label>
+          <textarea id="base64Input" placeholder="Enter Base64 string here..." style="font-family:monospace;min-height:150px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="processBase64()" class="btn btn-primary" id="actionBtn"><i class="fas fa-download"></i> Decode</button>
+          <button onclick="swapMode()" class="btn btn-secondary"><i class="fas fa-arrows-left-right"></i> Swap</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="base64Output" id="outputLabel"><i class="fas fa-output"></i> Decoded Result</label>
+          <textarea id="base64Output" readonly style="font-family:monospace;min-height:150px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let mode = 'decode';
+
+    function setMode(m) {
+      mode = m;
+      const decodeBtn = document.getElementById('decodeBtn');
+      const encodeBtn = document.getElementById('encodeBtn');
+      const inputLabel = document.getElementById('inputLabel');
+      const outputLabel = document.getElementById('outputLabel');
+      const actionBtn = document.getElementById('actionBtn');
+      const input = document.getElementById('base64Input');
+      const output = document.getElementById('base64Output');
+
+      if (m === 'decode') {
+        decodeBtn.className = 'btn btn-primary';
+        encodeBtn.className = 'btn btn-secondary';
+        inputLabel.innerHTML = '<i class="fas fa-pen"></i> Base64 to Decode';
+        outputLabel.innerHTML = '<i class="fas fa-output"></i> Decoded Result';
+        actionBtn.innerHTML = '<i class="fas fa-download"></i> Decode';
+        input.placeholder = 'Enter Base64 string here...';
+      } else {
+        decodeBtn.className = 'btn btn-secondary';
+        encodeBtn.className = 'btn btn-primary';
+        inputLabel.innerHTML = '<i class="fas fa-pen"></i> Text to Encode';
+        outputLabel.innerHTML = '<i class="fas fa-output"></i> Base64 Result';
+        actionBtn.innerHTML = '<i class="fas fa-upload"></i> Encode';
+        input.placeholder = 'Enter text to encode...';
+      }
+      output.value = '';
+    }
+
+    function processBase64() {
+      const input = document.getElementById('base64Input').value;
+      const output = document.getElementById('base64Output');
+      try {
+        if (mode === 'decode') {
+          output.value = atob(input);
+        } else {
+          output.value = btoa(input);
+        }
+      } catch (e) {
+        output.value = 'Error: ' + e.message;
+      }
+    }
+
+    function swapMode() {
+      const input = document.getElementById('base64Input');
+      const output = document.getElementById('base64Output');
+      if (input.value || output.value) {
+        const temp = input.value;
+        input.value = output.value;
+        output.value = '';
+      }
+      setMode(mode === 'decode' ? 'encode' : 'decode');
+    }
+
+    function clearAll() {
+      document.getElementById('base64Input').value = '';
+      document.getElementById('base64Output').value = '';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('base64Output');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

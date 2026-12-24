@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pace Calculator - Running Pace Distance Time Ca.. | ToolsHub</title>
+  <meta name="description" content="Free online running pace calculator. Calculate pace distance or time for running cycling and walking. Perfect for race planning and training.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pace-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pace Calculator - Running Pace Distance Time Calculator Online","url":"https://kabirmahmud.xyz/tools/pace-calculator.html","description":"Free online running pace calculator. Calculate pace distance or time for running cycling and walking. Perfect for race planning and training.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pace Calculator - Running Pace Distance Time Calculator Online | ToolsHub">
+  <meta property="og:description" content="Free online running pace calculator. Calculate pace distance or time for running cycling and walking. Perfect for race planning and training.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pace-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Pace%20Calculator%20-%20Running%20Pace%20Distance%20Time%20Calculator%20Onli">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pace Calculator - Running Pace Distance Time Calculator Online | ToolsHub">
+  <meta name="twitter:description" content="Free online running pace calculator. Calculate pace distance or time for running cycling and walking. Perfect for race planning and training.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Pace%20Calculator%20-%20Running%20Pace%20Distance%20Time%20Calculator%20Onli">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-person-running"></i> Pace Calculator</h1>
+        <p>Free online running pace calculator. Calculate pace distance or time for running cycling and walking. Perfect for race planning and training.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Distance (km)</label>
+      <input type="number" id="paceDist" value="10" min="0.1" step="0.1" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Time (minutes)</label>
+      <input type="number" id="paceTime" value="50" min="0.1" step="0.1" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="calcPace()"><i class="fas fa-calculator"></i> Calculate Pace</button>
+    <button class="tool-btn-outline" onclick="calcPaceDist()"><i class="fas fa-arrows-alt-h"></i> Calculate from Pace</button>
+    <button class="tool-btn-outline" onclick="clearPace()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="paceResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copyPace(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function calcPace(){
+  var d=parseFloat(document.getElementById("paceDist").value)||0;
+  var t=parseFloat(document.getElementById("paceTime").value)||0;
+  if(d<=0||t<=0){document.getElementById("paceResult").textContent="Enter valid distance and time.";window._paceText="";return;}
+  var pace=t/d;
+  var paceMin=Math.floor(pace),paceSec=Math.round((pace-paceMin)*60);
+  var speed=d/(t/60);
+  var lines=[
+    "Distance: "+d.toFixed(1)+" km",
+    "Time:     "+t.toFixed(1)+" min ("+formatTime(t*60)+")",
+    "Pace:     "+paceMin+":"+String(paceSec).padStart(2,"0")+" /km",
+    "Speed:    "+speed.toFixed(2)+" km/h"
+  ];
+  document.getElementById("paceResult").textContent=lines.join("\n");window._paceText=lines.join("\n");
+}
+function calcPaceDist(){
+  var d=parseFloat(document.getElementById("paceDist").value)||0;
+  var t=parseFloat(document.getElementById("paceTime").value)||0;
+  if(d>0&&t>0){calcPace();return;}
+  document.getElementById("paceResult").textContent="Enter a distance and time, or use standard calculation.";window._paceText="";
+}
+function formatTime(s){
+  var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),se=Math.round(s%60);
+  return h+"h "+m+"m "+se+"s";
+}
+function clearPace(){window._paceText="";document.getElementById("paceResult").textContent="";}
+  </script>
+</body>
+</html>

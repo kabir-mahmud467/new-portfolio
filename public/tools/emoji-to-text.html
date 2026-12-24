@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emoji to Text Converter - Convert Emojis to Tex.. | ToolsHub</title>
+  <meta name="description" content="Free online emoji to text converter. Convert emojis to text descriptions like :smiley: or convert :smiley: back to emoji. Supports 100+ common emojis.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/emoji-to-text.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .mode-toggle { display: flex; gap: 1rem; margin-bottom: 1rem; }
+    .mode-toggle label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; color: var(--text-muted); }
+    .mode-toggle input[type="radio"]:checked + span { color: var(--text-light); }
+    .output-text { background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; min-height: 100px; white-space: pre-wrap; word-break: break-all; font-size: 1.1rem; color: var(--text-light); border: 1px solid rgba(255,255,255,0.1); margin-top: 1rem; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Emoji to Text Converter - Convert Emojis to Text Descriptions","url":"https://kabirmahmud.xyz/tools/emoji-to-text.html","description":"Free online emoji to text converter. Convert emojis to text descriptions like :smiley: or convert :smiley: back to emoji. Supports 100+ common emojis.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Emoji to Text Converter - Convert Emojis to Text Descriptions | ToolsHub">
+  <meta property="og:description" content="Free online emoji to text converter. Convert emojis to text descriptions like :smiley: or convert :smiley: back to emoji. Supports 100+ common emojis.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/emoji-to-text.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Emoji%20to%20Text%20Converter%20-%20Convert%20Emojis%20to%20Text%20Description">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Emoji to Text Converter - Convert Emojis to Text Descriptions | ToolsHub">
+  <meta name="twitter:description" content="Free online emoji to text converter. Convert emojis to text descriptions like :smiley: or convert :smiley: back to emoji. Supports 100+ common emojis.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Emoji%20to%20Text%20Converter%20-%20Convert%20Emojis%20to%20Text%20Description">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-smile"></i> Emoji to Text Converter</h1>
+        <p>Convert emojis to text descriptions like :smiley: or convert text like :smiley: back to emoji.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="mode-toggle">
+          <label><input type="radio" name="mode" value="emojiToText" checked onchange="updatePlaceholder()"> <span><i class="fas fa-arrow-right"></i> Emoji to Text</span></label>
+          <label><input type="radio" name="mode" value="textToEmoji" onchange="updatePlaceholder()"> <span><i class="fas fa-arrow-left"></i> Text to Emoji</span></label>
+        </div>
+
+        <div class="form-group">
+          <label for="emojiInput"><i class="fas fa-pen"></i> Input</label>
+          <textarea id="emojiInput" placeholder="Paste text with emojis here..." rows="6"></textarea>
+        </div>
+
+        <button class="btn-primary" onclick="convertEmoji()"><i class="fas fa-exchange-alt"></i> Convert</button>
+
+        <div class="output-text" id="emojiOutput"></div>
+        <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:0.5rem;">
+          <button class="btn-primary" onclick="copyEmojiOutput()"><i class="fas fa-copy"></i> Copy Result</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    const emojiMap = {
+      '😀': ':grinning:', '😃': ':smiley:', '😄': ':smile:', '😁': ':grin:', '😆': ':laughing:', '😅': ':sweat_smile:',
+      '😂': ':joy:', '🤣': ':rofl:', '😊': ':blush:', '😇': ':innocent:', '🙂': ':slightly_smiling:', '😉': ':wink:',
+      '😌': ':relieved:', '😍': ':heart_eyes:', '🥰': ':smiling_face_with_3_hearts:', '😘': ':kissing_heart:',
+      '😗': ':kissing:', '😙': ':kissing_smiling_eyes:', '😚': ':kissing_closed_eyes:', '😋': ':yum:',
+      '😛': ':stuck_out_tongue:', '😜': ':stuck_out_tongue_winking_eye:', '🤪': ':zany:', '😝': ':stuck_out_tongue_closed_eyes:',
+      '🤑': ':money_mouth:', '🤗': ':hugs:', '🤭': ':hand_over_mouth:', '🤫': ':shushing:', '🤔': ':thinking:',
+      '😐': ':neutral:', '😑': ':expressionless:', '😶': ':no_mouth:', '😏': ':smirk:', '😒': ':unamused:',
+      '🙄': ':roll_eyes:', '😬': ':grimacing:', '🤥': ':lying:', '😌': ':relieved:', '😔': ':pensive:',
+      '😪': ':sleepy:', '🤤': ':drooling:', '😴': ':sleeping:', '😷': ':mask:', '🤒': ':face_with_thermometer:',
+      '🤕': ':face_with_head_bandage:', '🤢': ':nauseated:', '🤮': ':vomiting:', '🤧': ':sneeze:',
+      '🥵': ':hot_face:', '🥶': ':cold_face:', '😵': ':dizzy:', '🤯': ':exploding_head:', '🤠': ':cowboy:',
+      '🥳': ':partying:', '😎': ':sunglasses:', '🤓': ':nerd:', '🧐': ':monocle:', '😕': ':confused:',
+      '😟': ':worried:', '🙁': ':slightly_frowning:', '😮': ':open_mouth:', '😯': ':hushed:', '😲': ':astonished:',
+      '😳': ':flushed:', '🥺': ':pleading:', '😢': ':cry:', '😭': ':sob:', '😤': ':triumph:', '😠': ':angry:',
+      '😡': ':rage:', '🤬': ':cursing:', '💀': ':skull:', '☠️': ':skull_crossbones:', '💩': ':poop:',
+      '🤡': ':clown:', '👹': ':ogre:', '👺': ':goblin:', '👻': ':ghost:', '👽': ':alien:', '🤖': ':robot:',
+      '💖': ':sparkling_heart:', '💗': ':heartpulse:', '💓': ':heartbeat:', '💞': ':revolving_hearts:', '💕': ':two_hearts:',
+      '❤️': ':heart:', '🧡': ':orange_heart:', '💛': ':yellow_heart:', '💚': ':green_heart:', '💙': ':blue_heart:',
+      '💜': ':purple_heart:', '🖤': ':black_heart:', '🤍': ':white_heart:', '🤎': ':brown_heart:', '💔': ':broken_heart:',
+      '❣️': ':heart_exclamation:', '💘': ':cupid:', '💝': ':gift_heart:', '👍': ':thumbsup:', '👎': ':thumbsdown:',
+      '👊': ':fist:', '✊': ':raised_fist:', '🤛': ':left_fist:', '🤜': ':right_fist:', '👏': ':clap:',
+      '🙌': ':raised_hands:', '👐': ':open_hands:', '🤲': ':palms_up:', '🤝': ':handshake:', '🙏': ':pray:',
+      '✌️': ':v:', '🤞': ':crossed_fingers:', '🤟': ':love_you:', '🤘': ':metal:', '🤙': ':call_me:',
+      '👋': ':wave:', '🤚': ':raised_back_of_hand:', '🖐️': ':hand_splayed:', '✋': ':raised_hand:', '🖖': ':vulcan:',
+      '💪': ':muscle:', '🦵': ':leg:', '🦶': ':foot:', '👀': ':eyes:', '👁️': ':eye:', '👅': ':tongue:',
+      '👄': ':lips:', '🧠': ':brain:', '🫀': ':anatomical_heart:', '🫁': ':lungs:', '💋': ':kiss:',
+      '⭐': ':star:', '🌟': ':star2:', '✨': ':sparkles:', '💫': ':dizzy:', '🔥': ':fire:', '💯': ':100:',
+      '🎉': ':tada:', '🎊': ':confetti:', '🎈': ':balloon:', '🎁': ':gift:', '🏆': ':trophy:', '🥇': ':first_place:',
+      '🥈': ':second_place:', '🥉': ':third_place:', '✅': ':white_check_mark:', '❌': ':x:', '❓': ':question:',
+      '❗': ':exclamation:', '‼️': ':bangbang:', '⁉️': ':interrobang:', '🔴': ':red_circle:', '🟠': ':orange_circle:',
+      '🟡': ':yellow_circle:', '🟢': ':green_circle:', '🔵': ':blue_circle:', '🟣': ':purple_circle:', '⚫': ':black_circle:',
+      '⚪': ':white_circle:', '🔶': ':large_orange_diamond:', '🔷': ':large_blue_diamond:', '🔸': ':small_orange_diamond:',
+      '🔹': ':small_blue_diamond:', '🔺': ':small_red_triangle:', '🔻': ':small_red_triangle_down:'
+    };
+
+    function buildReverseMap() {
+      const rev = {};
+      for (const [emoji, text] of Object.entries(emojiMap)) rev[text] = emoji;
+      return rev;
+    }
+    const textToEmojiMap = buildReverseMap();
+
+    function updatePlaceholder() {
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      document.getElementById('emojiInput').placeholder = mode === 'emojiToText' ? 'Paste text with emojis here...' : 'Paste text like :smiley: :heart: here...';
+    }
+
+    function convertEmoji() {
+      const text = document.getElementById('emojiInput').value;
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      const output = document.getElementById('emojiOutput');
+
+      if (mode === 'emojiToText') {
+        let result = text;
+        for (const [emoji, desc] of Object.entries(emojiMap)) {
+          result = result.split(emoji).join(desc);
+        }
+        output.textContent = result;
+      } else {
+        let result = text;
+        const sortedKeys = Object.keys(textToEmojiMap).sort((a, b) => b.length - a.length);
+        for (const key of sortedKeys) {
+          result = result.split(key).join(textToEmojiMap[key]);
+        }
+        output.textContent = result;
+      }
+    }
+
+    function copyEmojiOutput() {
+      const text = document.getElementById('emojiOutput').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.btn-row .btn-primary');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy Result'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

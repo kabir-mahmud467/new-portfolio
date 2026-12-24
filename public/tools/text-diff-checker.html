@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Diff Checker - Compare Text Differences | ToolsHub</title>
+  <meta name="description" content="Free online text diff checker. Compare two texts and see highlighted differences.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/text-diff-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .diff-wrap { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }\n    @media (max-width:768px){ .diff-wrap { grid-template-columns:1fr !important; } }
+    .diff-wrap textarea { min-height:250px;font-family:monospace;font-size:0.9rem; }
+    .diff-output { margin-top:1.5rem;padding:1.2rem;background:rgba(0,0,0,0.3);border-radius:var(--radius-sm);border:1px solid var(--glass-border);min-height:150px;max-height:400px;overflow:auto;font-family:monospace;font-size:0.85rem;line-height:1.6;white-space:pre-wrap; }
+    .diff-added { background:rgba(85,239,196,0.2);color:#55efc4; }
+    .diff-removed { background:rgba(255,107,107,0.2);color:#ff6b6b;text-decoration:line-through; }
+    .diff-unchanged { color:var(--text-muted); }
+    .diff-line { padding:2px 4px;border-radius:3px;margin:1px 0; }
+    @media(max-width:768px){ .diff-wrap { grid-template-columns:1fr; } }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Text Diff Checker - Compare Text Differences Online","url":"https://kabirmahmud.xyz/tools/text-diff-checker.html","description":"Free online text diff checker. Compare two texts and see highlighted differences.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text Diff Checker - Compare Text Differences Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online text diff checker. Compare two texts and see highlighted differences.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/text-diff-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20Diff%20Checker%20-%20Compare%20Text%20Differences%20Online%20%7C%20ToolsH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Diff Checker - Compare Text Differences Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online text diff checker. Compare two texts and see highlighted differences.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20Diff%20Checker%20-%20Compare%20Text%20Differences%20Online%20%7C%20ToolsH">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-not-equal"></i> Text Diff Checker</h1>
+        <p>Compare two texts and see the differences highlighted side by side.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="diff-wrap">
+          <div class="form-group">
+            <label for="diffOriginal"><i class="fas fa-file"></i> Original Text</label>
+            <textarea id="diffOriginal" placeholder="Original text here...">Hello world
+This is a test
+Third line here</textarea>
+          </div>
+          <div class="form-group">
+            <label for="diffModified"><i class="fas fa-file-pen"></i> Modified Text</label>
+            <textarea id="diffModified" placeholder="Modified text here...">Hello world
+This is a modified test
+Fourth line added</textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1rem 0;">
+          <button class="tool-btn" onclick="computeDiff()"><i class="fas fa-not-equal"></i> Compare</button>
+          <button class="tool-btn tool-btn-outline" onclick="clearDiff()"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-list"></i> Differences</label>
+          <div class="diff-output" id="diffOutput">
+            <span style="color:var(--text-muted);">Click "Compare" to see differences.</span>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:0.5rem;font-size:0.85rem;flex-wrap:wrap;">
+            <span><span style="display:inline-block;width:12px;height:12px;background:rgba(85,239,196,0.4);border-radius:3px;vertical-align:middle;"></span> Added</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:rgba(255,107,107,0.4);border-radius:3px;vertical-align:middle;"></span> Removed</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:rgba(255,255,255,0.1);border-radius:3px;vertical-align:middle;"></span> Unchanged</span>
+            <span>Changes: <strong id="diffCount">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function computeDiff() {
+      const original = document.getElementById('diffOriginal').value;
+      const modified = document.getElementById('diffModified').value;
+      const origLines = original.split('\n');
+      const modLines = modified.split('\n');
+      const output = document.getElementById('diffOutput');
+      const countEl = document.getElementById('diffCount');
+
+      const lcs = computeLCS(origLines, modLines);
+      let result = '';
+      let oi = 0, mi = 0, li = 0;
+      let changes = 0;
+
+      while (oi < origLines.length || mi < modLines.length) {
+        if (li < lcs.length && oi < origLines.length && mi < modLines.length && origLines[oi] === lcs[li] && modLines[mi] === lcs[li]) {
+          result += '<div class="diff-line diff-unchanged">  ' + escHtml(origLines[oi]) + '</div>';
+          oi++; mi++; li++;
+        } else if (mi < modLines.length && (li >= lcs.length || modLines[mi] !== lcs[li])) {
+          result += '<div class="diff-line diff-added">+ ' + escHtml(modLines[mi]) + '</div>';
+          mi++;
+          changes++;
+        } else if (oi < origLines.length && (li >= lcs.length || origLines[oi] !== lcs[li])) {
+          result += '<div class="diff-line diff-removed">- ' + escHtml(origLines[oi]) + '</div>';
+          oi++;
+          changes++;
+        } else {
+          if (oi < origLines.length) { result += '<div class="diff-line diff-removed">- ' + escHtml(origLines[oi]) + '</div>'; oi++; changes++; }
+          if (mi < modLines.length) { result += '<div class="diff-line diff-added">+ ' + escHtml(modLines[mi]) + '</div>'; mi++; changes++; }
+        }
+      }
+
+      output.innerHTML = result || '<span style="color:var(--text-muted);">No differences found.</span>';
+      countEl.textContent = changes;
+    }
+
+    function computeLCS(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (a[i - 1] === b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;
+          else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+      const result = [];
+      let i = m, j = n;
+      while (i > 0 && j > 0) {
+        if (a[i - 1] === b[j - 1]) { result.unshift(a[i - 1]); i--; j--; }
+        else if (dp[i - 1][j] > dp[i][j - 1]) i--;
+        else j--;
+      }
+      return result;
+    }
+
+    function escHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function clearDiff() {
+      document.getElementById('diffOriginal').value = '';
+      document.getElementById('diffModified').value = '';
+      document.getElementById('diffOutput').innerHTML = '<span style="color:var(--text-muted);">Click "Compare" to see differences.</span>';
+      document.getElementById('diffCount').textContent = '0';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAML to JSON - Convert YAML to JSON Online | ToolsHub</title>
+  <meta name="description" content="Free online YAML to JSON converter. Convert YAML data to JSON format instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/yaml-to-json.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .y2j-wrap { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }\n    @media (max-width:768px){ .y2j-wrap { grid-template-columns:1fr !important; } }
+    .y2j-wrap textarea { min-height:350px;font-family:monospace;font-size:0.9rem; }
+    @media(max-width:768px){ .y2j-wrap { grid-template-columns:1fr; } }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"YAML to JSON - Convert YAML to JSON Online","url":"https://kabirmahmud.xyz/tools/yaml-to-json.html","description":"Free online YAML to JSON converter. Convert YAML data to JSON format instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YAML to JSON - Convert YAML to JSON Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online YAML to JSON converter. Convert YAML data to JSON format instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/yaml-to-json.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=YAML%20to%20JSON%20-%20Convert%20YAML%20to%20JSON%20Online%20%7C%20ToolsHub%20%7C%20tool">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YAML to JSON - Convert YAML to JSON Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online YAML to JSON converter. Convert YAML data to JSON format instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=YAML%20to%20JSON%20-%20Convert%20YAML%20to%20JSON%20Online%20%7C%20ToolsHub%20%7C%20tool">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-exchange-alt"></i> YAML to JSON</h1>
+        <p>Convert YAML data to JSON format instantly with validation.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="y2j-wrap">
+          <div class="form-group">
+            <label for="yamlInput"><i class="fas fa-pen"></i> YAML Input</label>
+            <textarea id="yamlInput" placeholder="name: John Doe&#10;age: 30&#10;skills:&#10;  - JavaScript&#10;  - Python&#10;address:&#10;  city: New York&#10;  zip: 10001">name: John Doe
+age: 30
+skills:
+  - JavaScript
+  - Python
+address:
+  city: New York
+  zip: 10001</textarea>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-code"></i> JSON Output</label>
+            <textarea id="jsonOutput" readonly style="font-family:monospace;font-size:0.9rem;min-height:350px;"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem;">
+          <button class="tool-btn" onclick="convertYamlToJson()"><i class="fas fa-exchange-alt"></i> Convert</button>
+          <button class="tool-btn tool-btn-outline" onclick="copyJsonOutput()"><i class="fas fa-copy"></i> Copy JSON</button>
+        </div>
+        <div id="yamlError" style="color:#ff6b6b;margin-top:0.8rem;display:none;"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function parseYaml(yamlText) {
+      const lines = yamlText.split('\n');
+      const root = {};
+      const stack = [{ obj: root, indent: -1 }];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.replace(/^\s+/, '');
+        if (!trimmed || trimmed.startsWith('#')) continue;
+
+        const indent = line.length - trimmed.length;
+        const isList = trimmed.startsWith('- ');
+        let key, value;
+
+        if (isList) {
+          const rest = trimmed.substring(2).trim();
+          const colonIdx = rest.indexOf(':');
+          if (colonIdx > 0) {
+            key = rest.substring(0, colonIdx).trim();
+            value = rest.substring(colonIdx + 1).trim();
+          } else {
+            key = null;
+            value = rest;
+          }
+        } else {
+          const colonIdx = trimmed.indexOf(':');
+          if (colonIdx === -1) continue;
+          key = trimmed.substring(0, colonIdx).trim();
+          value = trimmed.substring(colonIdx + 1).trim();
+        }
+
+        while (stack.length > 1 && indent <= stack[stack.length - 1].indent) {
+          stack.pop();
+        }
+
+        let currentObj = stack[stack.length - 1].obj;
+
+        if (isList && key === null) {
+          if (!Array.isArray(currentObj)) {
+            const parent = stack[stack.length - 2]?.obj;
+            if (parent && stack.length >= 2) {
+              const lastKey = Object.keys(parent).find(k => parent[k] === currentObj);
+              if (lastKey) {
+                parent[lastKey] = [];
+                currentObj = parent[lastKey];
+                stack[stack.length - 1].obj = currentObj;
+              }
+            }
+          }
+          if (Array.isArray(currentObj)) {
+            if (value === '' || value === undefined) {
+              const newObj = {};
+              currentObj.push(newObj);
+              stack.push({ obj: newObj, indent });
+            } else {
+              currentObj.push(parseScalar(value));
+            }
+          }
+          continue;
+        }
+
+        if (value === '' || value === undefined) {
+          const newObj = {};
+          if (Array.isArray(currentObj)) {
+            currentObj.push(newObj);
+          } else {
+            currentObj[key] = newObj;
+          }
+          stack.push({ obj: newObj, indent });
+        } else {
+          if (Array.isArray(currentObj)) {
+            const item = {};
+            item[key] = parseScalar(value);
+            currentObj.push(item);
+          } else {
+            currentObj[key] = parseScalar(value);
+          }
+        }
+      }
+      return root;
+    }
+
+    function parseScalar(val) {
+      val = val.trim();
+      if (val === 'null' || val === '~') return null;
+      if (val === 'true') return true;
+      if (val === 'false') return false;
+      if (val === '') return '';
+      const num = Number(val);
+      if (!isNaN(num) && val !== '') return num;
+      if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
+        return val.slice(1, -1);
+      }
+      return val;
+    }
+
+    function convertYamlToJson() {
+      const yaml = document.getElementById('yamlInput').value;
+      const errorEl = document.getElementById('yamlError');
+      try {
+        const parsed = parseYaml(yaml);
+        if (Object.keys(parsed).length === 0) {
+          document.getElementById('jsonOutput').value = '{}';
+        } else {
+          document.getElementById('jsonOutput').value = JSON.stringify(parsed, null, 2);
+        }
+        errorEl.style.display = 'none';
+      } catch (e) {
+        errorEl.textContent = 'Error: ' + e.message;
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function copyJsonOutput() {
+      const text = document.getElementById('jsonOutput').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target.closest('button');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

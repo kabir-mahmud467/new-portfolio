@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XML Minifier - Minify and Compress XML Online | ToolsHub</title>
+  <meta name="description" content="Free online XML minifier. Remove whitespace comments and line breaks from XML to reduce file size. Perfect for optimizing XML data transfer.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/xml-minifier.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"XML Minifier - Minify and Compress XML Online","url":"https://kabirmahmud.xyz/tools/xml-minifier.html","description":"Free online XML minifier. Remove whitespace comments and line breaks from XML to reduce file size. Perfect for optimizing XML data transfer.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XML Minifier - Minify and Compress XML Online | ToolsHub">
+  <meta property="og:description" content="Free online XML minifier. Remove whitespace comments and line breaks from XML to reduce file size. Perfect for optimizing XML data transfer.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/xml-minifier.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=XML%20Minifier%20-%20Minify%20and%20Compress%20XML%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XML Minifier - Minify and Compress XML Online | ToolsHub">
+  <meta name="twitter:description" content="Free online XML minifier. Remove whitespace comments and line breaks from XML to reduce file size. Perfect for optimizing XML data transfer.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=XML%20Minifier%20-%20Minify%20and%20Compress%20XML%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-compress"></i> XML Minifier</h1>
+        <p>Free online XML minifier. Remove whitespace comments and line breaks from XML to reduce file size. Perfect for optimizing XML data transfer.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="xmComments" checked /> Remove Comments</label>
+    <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text-muted);font-size:0.85rem;"><input type="checkbox" id="xmWhitespace" checked /> Remove Whitespace</label>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-code"></i> XML Input</label>
+    <textarea id="xmInput" style="width:100%;min-height:180px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="8"><?xml version="1.0"?>
+<root>
+  <!-- Note: user data -->
+  <user id="1">
+    <name> John </name>
+    <email>john@example.com</email>
+  </user>
+</root></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="minifyXML()"><i class="fas fa-compress"></i> Minify</button>
+    <button class="tool-btn-outline" onclick="prettifyXML()"><i class="fas fa-expand"></i> Prettify</button>
+  </div>
+  <div class="form-group"><label>Minified XML Output</label><textarea id="xmOutput" readonly style="width:100%;min-height:180px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="8"></textarea></div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+    <button class="tool-btn" onclick="copyXM(this)"><i class="fas fa-copy"></i> Copy Output</button>
+    <span id="xmStats" style="color:var(--text-muted);font-size:0.85rem;display:flex;align-items:center;"></span>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function minifyXML(){
+  var input=document.getElementById("xmInput").value;
+  var output=input;
+  if(document.getElementById("xmComments").checked)output=output.replace(/<!--[\s\S]*?-->/g,"");
+  if(document.getElementById("xmWhitespace").checked){
+    output=output.replace(/>\s+</g,"><").replace(/>\s+/g,">").replace(/\s+</g,"<");
+    output=output.replace(/\n/g,"").replace(/  +/g," ");
+  }
+  output=output.trim();
+  document.getElementById("xmOutput").value=output;
+  window._xmText=output;
+  document.getElementById("xmStats").textContent="Original: "+input.length+" chars | Minified: "+output.length+" chars ("+Math.round((1-output.length/input.length)*100)+"% reduction)";
+}
+function prettifyXML(){
+  var input=document.getElementById("xmInput").value;
+  input=input.replace(/<!--[\s\S]*?-->/g,"").trim();
+  input=input.replace(/>\s+</g,"><");
+  var indent=0,output="";
+  input.replace(/(<\/?[^>]+>)/g,function(m){var closing=m.indexOf("</")===0;var selfClose=m.indexOf("/>")>0;if(closing||selfClose)indent--;if(indent<0)indent=0;output+="  ".repeat(indent)+m+"\n";if(!closing&&!selfClose)indent++;return m;});
+  document.getElementById("xmOutput").value=output.trim();
+  window._xmText=output.trim();
+  document.getElementById("xmStats").textContent="Prettified XML";
+}
+function copyXM(b){if(!window._xmText)return;window.copyFeedback(b,window._xmText);}
+  </script>
+</body>
+</html>

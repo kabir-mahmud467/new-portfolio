@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text to PDF - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online text to PDF converter. Convert plain text to PDF with custom formatting.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/text-to-pdf.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .options-row { display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin-bottom:1rem; }
+    .options-row .form-group { flex:1;min-width:150px;margin-bottom:0; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Text to PDF - ToolsHub","url":"https://kabirmahmud.xyz/tools/text-to-pdf.html","description":"Free online text to PDF converter. Convert plain text to PDF with custom formatting.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text to PDF - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online text to PDF converter. Convert plain text to PDF with custom formatting.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/text-to-pdf.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20to%20PDF%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text to PDF - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online text to PDF converter. Convert plain text to PDF with custom formatting.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20to%20PDF%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-export"></i> Text to PDF</h1>
+        <p>Convert plain text into a downloadable PDF document with custom formatting.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="titleInput"><i class="fas fa-heading"></i> Document Title</label>
+          <input type="text" id="titleInput" placeholder="My Document" value="My Document">
+        </div>
+        <div class="options-row">
+          <div class="form-group">
+            <label for="fontSize"><i class="fas fa-text-height"></i> Font Size</label>
+            <select id="fontSize">
+              <option value="10">10 px</option>
+              <option value="12" selected>12 px</option>
+              <option value="14">14 px</option>
+              <option value="16">16 px</option>
+              <option value="18">18 px</option>
+              <option value="20">20 px</option>
+              <option value="24">24 px</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lineHeight"><i class="fas fa-arrows-alt-v"></i> Line Height</label>
+            <select id="lineHeight">
+              <option value="1">1x</option>
+              <option value="1.5" selected>1.5x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="textInput"><i class="fas fa-align-left"></i> Enter Text</label>
+          <textarea id="textInput" placeholder="Enter your text here..." style="min-height:250px;">This is a sample document.
+
+You can write anything here and it will be converted to a PDF.
+
+- Lists are supported
+- Multiple paragraphs
+- And more!</textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+          <button id="generateBtn" class="btn-primary"><i class="fas fa-file-pdf"></i> Generate PDF</button>
+          <button id="clearBtn" class="btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script>
+    const textInput = document.getElementById('textInput');
+    const titleInput = document.getElementById('titleInput');
+    const fontSize = document.getElementById('fontSize');
+    const lineHeight = document.getElementById('lineHeight');
+    const generateBtn = document.getElementById('generateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    generateBtn.addEventListener('click', async function() {
+      const text = textInput.value.trim();
+      if (!text) { alert('Please enter some text.'); return; }
+
+      generateBtn.disabled = true;
+      generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+      try {
+        const pdfDoc = await PDFLib.PDFDocument.create();
+        const title = titleInput.value.trim() || 'Document';
+        const size = parseInt(fontSize.value);
+        const lh = parseFloat(lineHeight.value);
+        const margin = 50;
+        const pageWidth = 612;
+        const pageHeight = 792;
+        const maxWidth = pageWidth - margin * 2;
+        const lineSpacing = size * lh;
+        const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+        const fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+
+        const titleSize = Math.min(size + 8, 30);
+
+        function getLines(text, font, size, maxWidth) {
+          const words = text.split(' ');
+          const lines = [];
+          let current = '';
+          for (const word of words) {
+            const test = current ? current + ' ' + word : word;
+            const w = font.widthOfTextAtSize(test, size);
+            if (w > maxWidth && current) {
+              lines.push(current);
+              current = word;
+            } else {
+              current = test;
+            }
+          }
+          if (current) lines.push(current);
+          return lines;
+        }
+
+        const paragraphs = text.split('\n');
+        let page = pdfDoc.addPage([pageWidth, pageHeight]);
+        let y = pageHeight - margin - titleSize - 10;
+
+        page.drawText(title, {
+          x: margin,
+          y: pageHeight - margin - titleSize,
+          size: titleSize,
+          font: fontBold,
+          color: PDFLib.rgb(0, 0, 0)
+        });
+
+        page.drawLine({
+          start: { x: margin, y: y + 5 },
+          end: { x: pageWidth - margin, y: y + 5 },
+          thickness: 1,
+          color: PDFLib.rgb(0.8, 0.8, 0.8)
+        });
+
+        y -= 15;
+
+        for (const para of paragraphs) {
+          if (y < margin + 20) {
+            page = pdfDoc.addPage([pageWidth, pageHeight]);
+            y = pageHeight - margin;
+          }
+
+          if (para.trim() === '') {
+            y -= lineSpacing;
+            continue;
+          }
+
+          const isBullet = para.trimStart().startsWith('- ');
+          const textContent = isBullet ? para.trimStart().substring(2) : para.trim();
+          const indent = isBullet ? 20 : 0;
+          const lines = getLines(textContent, font, size, maxWidth - indent);
+
+          for (const line of lines) {
+            if (y < margin + 10) {
+              page = pdfDoc.addPage([pageWidth, pageHeight]);
+              y = pageHeight - margin;
+            }
+            page.drawText((isBullet && lines.indexOf(line) === 0 ? '\u2022 ' : '') + line, {
+              x: margin + indent,
+              y: y,
+              size: size,
+              font: font,
+              color: PDFLib.rgb(0.2, 0.2, 0.2)
+            });
+            y -= lineSpacing;
+          }
+          y -= size * 0.5;
+        }
+
+        const bytes = await pdfDoc.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = title.toLowerCase().replace(/\s+/g, '-') + '.pdf';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert('Error generating PDF: ' + err.message);
+      }
+
+      generateBtn.disabled = false;
+      generateBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Generate PDF';
+    });
+
+    clearBtn.addEventListener('click', function() {
+      textInput.value = '';
+      titleInput.value = 'My Document';
+      fontSize.value = '12';
+      lineHeight.value = '1.5';
+    });
+  </script>
+</body>
+</html>

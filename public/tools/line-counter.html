@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Line Counter - Count Lines Words Characters | ToolsHub</title>
+  <meta name="description" content="Free online line counter. Count lines, words, characters, and get detailed text statistics with per-line analysis.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/line-counter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Line Counter - Count Lines Words Characters","url":"https://kabirmahmud.xyz/tools/line-counter.html","description":"Free online line counter. Count lines, words, characters, and get detailed text statistics with per-line analysis.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Line Counter - Count Lines Words Characters | ToolsHub">
+  <meta property="og:description" content="Free online line counter. Count lines, words, characters, and get detailed text statistics with per-line analysis.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/line-counter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Line%20Counter%20-%20Count%20Lines%20Words%20Characters%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Line Counter - Count Lines Words Characters | ToolsHub">
+  <meta name="twitter:description" content="Free online line counter. Count lines, words, characters, and get detailed text statistics with per-line analysis.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Line%20Counter%20-%20Count%20Lines%20Words%20Characters%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-list-ol"></i> Line Counter</h1>
+        <p>Count lines, words, characters, and more in your text with detailed statistics.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label><i class="fas fa-pencil"></i> Enter Your Text</label>
+          <textarea id="lineInput" class="glass-input" placeholder="Paste or type your text here..." style="min-height:200px;">This is line one.
+This is the second line.
+And here is line three.
+Line four is short.
+Finally, the fifth line.</textarea>
+        </div>
+        <div class="tool-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.8rem;">
+          <div class="glass-card" style="padding:1rem;text-align:center;"><div style="font-size:0.8rem;color:var(--text-muted);">Total Lines</div><div style="font-size:1.5rem;font-weight:700;color:var(--text-light);font-family:monospace;" id="statTotalLines">5</div></div>
+          <div class="glass-card" style="padding:1rem;text-align:center;"><div style="font-size:0.8rem;color:var(--text-muted);">Non-Empty</div><div style="font-size:1.5rem;font-weight:700;color:var(--text-light);font-family:monospace;" id="statNonEmpty">5</div></div>
+          <div class="glass-card" style="padding:1rem;text-align:center;"><div style="font-size:0.8rem;color:var(--text-muted);">Words</div><div style="font-size:1.5rem;font-weight:700;color:var(--text-light);font-family:monospace;" id="statWords">20</div></div>
+          <div class="glass-card" style="padding:1rem;text-align:center;"><div style="font-size:0.8rem;color:var(--text-muted);">Characters</div><div style="font-size:1.5rem;font-weight:700;color:var(--text-light);font-family:monospace;" id="statChars">107</div></div>
+          <div class="glass-card" style="padding:1rem;text-align:center;"><div style="font-size:0.8rem;color:var(--text-muted);">Max Line Length</div><div style="font-size:1.5rem;font-weight:700;color:var(--text-light);font-family:monospace;" id="statMaxLen">27</div></div>
+          <div class="glass-card" style="padding:1rem;text-align:center;"><div style="font-size:0.8rem;color:var(--text-muted);">Avg Line Length</div><div style="font-size:1.5rem;font-weight:700;color:var(--text-light);font-family:monospace;" id="statAvgLen">20.2</div></div>
+        </div>
+        <div class="tool-output" style="margin-top:1rem;">
+          <div style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.5rem;">Per-Line Breakdown</div>
+          <div id="lineBreakdown" style="font-family:monospace;font-size:0.85rem;max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const lineInput = document.getElementById('lineInput');
+
+    function updateStats() {
+      const text = lineInput.value;
+      const lines = text.split('\n');
+      const totalLines = lines.length;
+      const nonEmpty = lines.filter(l => l.trim().length > 0).length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const chars = text.length;
+      const lineLengths = lines.map(l => l.length);
+      const maxLen = lineLengths.length ? Math.max(...lineLengths) : 0;
+      const totalLineLen = lineLengths.reduce((a, b) => a + b, 0);
+      const avgLen = totalLines ? (totalLineLen / totalLines) : 0;
+
+      document.getElementById('statTotalLines').textContent = totalLines;
+      document.getElementById('statNonEmpty').textContent = nonEmpty;
+      document.getElementById('statWords').textContent = words;
+      document.getElementById('statChars').textContent = chars;
+      document.getElementById('statMaxLen').textContent = maxLen;
+      document.getElementById('statAvgLen').textContent = avgLen.toFixed(1);
+
+      let breakdown = '';
+      lines.forEach((line, i) => {
+        const len = line.length;
+        const preview = line.length > 60 ? line.slice(0, 60) + '...' : line;
+        breakdown += `<div style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:0.8rem;"><span style="color:var(--text-muted);min-width:2.5rem;">${i + 1}.</span><span style="color:var(--primary-light);min-width:3rem;text-align:right;">${len} chars</span><span style="color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${preview || '<span style="color:var(--text-muted);font-style:italic;">(empty line)</span>'}</span></div>`;
+      });
+      document.getElementById('lineBreakdown').innerHTML = breakdown || '<div style="color:var(--text-muted);">No lines</div>';
+    }
+
+    lineInput.addEventListener('input', updateStats);
+    updateStats();
+  </script>
+</body>
+</html>

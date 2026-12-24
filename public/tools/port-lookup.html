@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Lookup - Common TCP/UDP Port Numbers Refer.. | ToolsHub</title>
+  <meta name="description" content="Free online port number lookup. Find information about common TCP and UDP port numbers used by popular services and protocols.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/port-lookup.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Port Lookup - Common TCP/UDP Port Numbers Reference","url":"https://kabirmahmud.xyz/tools/port-lookup.html","description":"Free online port number lookup. Find information about common TCP and UDP port numbers used by popular services and protocols.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Port Lookup - Common TCP/UDP Port Numbers Reference | ToolsHub">
+  <meta property="og:description" content="Free online port number lookup. Find information about common TCP and UDP port numbers used by popular services and protocols.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/port-lookup.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Port%20Lookup%20-%20Common%20TCP%2FUDP%20Port%20Numbers%20Reference%20%7C%20ToolsH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Port Lookup - Common TCP/UDP Port Numbers Reference | ToolsHub">
+  <meta name="twitter:description" content="Free online port number lookup. Find information about common TCP and UDP port numbers used by popular services and protocols.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Port%20Lookup%20-%20Common%20TCP%2FUDP%20Port%20Numbers%20Reference%20%7C%20ToolsH">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-plug"></i> Port Lookup</h1>
+        <p>Free online port number lookup. Find information about common TCP and UDP port numbers used by popular services and protocols.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="margin-bottom:1.5rem;">
+    <input type="text" id="portSearch" placeholder="Search by port number, protocol, or service name..." style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-size:0.95rem;" oninput="filterPorts()" />
+  </div>
+  <div id="portResults" class="tool-output" style="font-family:monospace;font-size:0.85rem;line-height:1.8;max-height:500px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+var ports = [
+  {port:20,name:"FTP Data",proto:"TCP",desc:"File Transfer Protocol data transfer"},
+  {port:21,name:"FTP Control",proto:"TCP",desc:"File Transfer Protocol control"},
+  {port:22,name:"SSH",proto:"TCP",desc:"Secure Shell remote login"},
+  {port:23,name:"Telnet",proto:"TCP",desc:"Unencrypted remote terminal"},
+  {port:25,name:"SMTP",proto:"TCP",desc:"Simple Mail Transfer Protocol"},
+  {port:53,name:"DNS",proto:"UDP/TCP",desc:"Domain Name System"},
+  {port:80,name:"HTTP",proto:"TCP",desc:"HyperText Transfer Protocol"},
+  {port:110,name:"POP3",proto:"TCP",desc:"Post Office Protocol v3"},
+  {port:143,name:"IMAP",proto:"TCP",desc:"Internet Message Access Protocol"},
+  {port:443,name:"HTTPS",proto:"TCP",desc:"HTTP over TLS/SSL"},
+  {port:465,name:"SMTPS",proto:"TCP",desc:"SMTP over SSL"},
+  {port:587,name:"SMTP Submission",proto:"TCP",desc:"SMTP mail submission"},
+  {port:993,name:"IMAPS",proto:"TCP",desc:"IMAP over SSL"},
+  {port:995,name:"POP3S",proto:"TCP",desc:"POP3 over SSL"},
+  {port:1433,name:"MSSQL",proto:"TCP",desc:"Microsoft SQL Server"},
+  {port:1521,name:"Oracle DB",proto:"TCP",desc:"Oracle Database listener"},
+  {port:2049,name:"NFS",proto:"UDP/TCP",desc:"Network File System"},
+  {port:2375,name:"Docker REST",proto:"TCP",desc:"Docker REST API (plain)"},
+  {port:2376,name:"Docker TLS",proto:"TCP",desc:"Docker REST API (TLS)"},
+  {port:3306,name:"MySQL",proto:"TCP",desc:"MySQL Database"},
+  {port:3389,name:"RDP",proto:"TCP",desc:"Remote Desktop Protocol"},
+  {port:5432,name:"PostgreSQL",proto:"TCP",desc:"PostgreSQL Database"},
+  {port:5900,name:"VNC",proto:"TCP",desc:"Virtual Network Computing"},
+  {port:6379,name:"Redis",proto:"TCP",desc:"Redis key-value store"},
+  {port:8080,name:"HTTP-Alt",proto:"TCP",desc:"HTTP alternate (proxy/dev)"},
+  {port:8443,name:"HTTPS-Alt",proto:"TCP",desc:"HTTPS alternate"},
+  {port:27017,name:"MongoDB",proto:"TCP",desc:"MongoDB database"}
+];
+function renderPorts(list) {
+  var html = "";
+  var colors = {"20":"#dfe6e9","21":"#dfe6e9","22":"#e17055","23":"#e17055","25":"#fdcb6e","53":"#74b9ff","80":"#00cec9","110":"#fdcb6e","143":"#fdcb6e","443":"#00cec9","465":"#fdcb6e","587":"#fdcb6e","993":"#fdcb6e","995":"#fdcb6e","1433":"#a29bfe","1521":"#a29bfe","2049":"#dfe6e9","2375":"#dfe6e9","2376":"#dfe6e9","3306":"#a29bfe","3389":"#e17055","5432":"#a29bfe","5900":"#e17055","6379":"#a29bfe","8080":"#00cec9","8443":"#00cec9","27017":"#a29bfe"};
+  list.forEach(function(p) {
+    var color = colors[String(p.port)] || "#dfe6e9";
+    html += "<div style=\"display:flex;align-items:baseline;gap:1rem;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.05);\">";
+    html += "<span style=\"color:" + color + ";font-weight:700;min-width:4rem;\">" + p.port + "</span>";
+    html += "<span style=\"color:" + color + ";min-width:2rem;font-size:0.75rem;\">" + p.proto + "</span>";
+    html += "<span style=\"color:var(--text-light);font-weight:600;min-width:10rem;\">" + p.name + "</span>";
+    html += "<span style=\"color:var(--text-muted);font-size:0.85rem;\">" + p.desc + "</span></div>";
+  });
+  document.getElementById("portResults").innerHTML = html || "<div style=\"color:var(--text-muted);padding:1rem;\">No matching ports found.</div>";
+}
+function filterPorts() {
+  var q = document.getElementById("portSearch").value.toLowerCase();
+  var list = !q ? ports : ports.filter(function(p) {
+    return String(p.port).indexOf(q) !== -1 || p.name.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1;
+  });
+  renderPorts(list);
+}
+renderPorts(ports);
+  </script>
+</body>
+</html>

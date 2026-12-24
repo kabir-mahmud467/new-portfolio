@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin Flip - Virtual Coin Toss Simulator Online | ToolsHub</title>
+  <meta name="description" content="Free online coin flip simulator. Flip a virtual coin with realistic animation. Heads or tails? Perfect for decisions, games, and probability experiments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/coin-flip.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Coin Flip - Virtual Coin Toss Simulator Online","url":"https://kabirmahmud.xyz/tools/coin-flip.html","description":"Free online coin flip simulator. Flip a virtual coin with realistic animation. Heads or tails? Perfect for decisions, games, and probability experiments.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coin Flip - Virtual Coin Toss Simulator Online | ToolsHub">
+  <meta property="og:description" content="Free online coin flip simulator. Flip a virtual coin with realistic animation. Heads or tails? Perfect for decisions, games, and probability experiments.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/coin-flip.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Coin%20Flip%20-%20Virtual%20Coin%20Toss%20Simulator%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coin Flip - Virtual Coin Toss Simulator Online | ToolsHub">
+  <meta name="twitter:description" content="Free online coin flip simulator. Flip a virtual coin with realistic animation. Heads or tails? Perfect for decisions, games, and probability experiments.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Coin%20Flip%20-%20Virtual%20Coin%20Toss%20Simulator%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-coins"></i> Coin Flip</h1>
+        <p>Free online coin flip simulator. Flip a virtual coin with realistic animation. Heads or tails? Perfect for decisions, games, and probability experiments.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 1rem;">
+    <div id="coinResult" style="font-size:5rem;margin-bottom:1.5rem;transition:transform 0.3s;">🪙</div>
+    <div id="coinText" style="font-size:2rem;font-weight:700;margin-bottom:0.5rem;color:var(--primary);">Tap to Flip</div>
+    <div style="color:var(--text-muted);margin-bottom:1.5rem;">
+      <span id="headsCount">Heads: 0</span> &nbsp;|&nbsp; <span id="tailsCount">Tails: 0</span> &nbsp;|&nbsp; <span id="totalFlips">Total: 0</span>
+    </div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <button class="tool-btn" onclick="flipCoin()" style="font-size:1.2rem;padding:0.75rem 2rem;"><i class="fas fa-coins"></i> Flip!</button>
+      <button class="tool-btn-outline" onclick="resetCoin()"><i class="fas fa-undo"></i> Reset</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var heads = 0, tails = 0, total = 0;
+function flipCoin() {
+  var isHeads = Math.random() < 0.5;
+  var coin = document.getElementById("coinResult");
+  var text = document.getElementById("coinText");
+  coin.style.transform = "rotateY(90deg)";
+  setTimeout(function() {
+    if (isHeads) { heads++; coin.textContent = "👑"; text.textContent = "HEADS!"; text.style.color = "#00cec9"; }
+    else { tails++; coin.textContent = "🦅"; text.textContent = "TAILS!"; text.style.color = "#e17055"; }
+    total++;
+    document.getElementById("headsCount").textContent = "Heads: " + heads;
+    document.getElementById("tailsCount").textContent = "Tails: " + tails;
+    document.getElementById("totalFlips").textContent = "Total: " + total;
+    coin.style.transform = "rotateY(0deg)";
+  }, 150);
+}
+function resetCoin() {
+  heads = 0; tails = 0; total = 0;
+  document.getElementById("coinResult").textContent = "🪙";
+  document.getElementById("coinResult").style.transform = "rotateY(0deg)";
+  document.getElementById("coinText").textContent = "Tap to Flip";
+  document.getElementById("coinText").style.color = "var(--primary)";
+  document.getElementById("headsCount").textContent = "Heads: 0";
+  document.getElementById("tailsCount").textContent = "Tails: 0";
+  document.getElementById("totalFlips").textContent = "Total: 0";
+}
+  </script>
+</body>
+</html>

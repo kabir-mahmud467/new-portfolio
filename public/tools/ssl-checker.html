@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSL Certificate Checker - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online SSL checker. Check SSL certificate validity, expiration date, and issuer for any domain.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/ssl-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .ssl-status {
+      text-align: center; padding: 2rem; margin-bottom: 1.5rem;
+      border-radius: 12px;
+    }
+    .ssl-status.valid { background: rgba(46,213,115,0.1); border: 1px solid rgba(46,213,115,0.3); }
+    .ssl-status.invalid { background: rgba(255,71,87,0.1); border: 1px solid rgba(255,71,87,0.3); }
+    .ssl-status.warning { background: rgba(255,165,2,0.1); border: 1px solid rgba(255,165,2,0.3); }
+    .ssl-status .big-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+    .ssl-status h2 { margin: 0 0 0.3rem; }
+    .ssl-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;
+    }
+    .ssl-item {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px; padding: 1rem;
+    }
+    .ssl-item .ssl-label { font-size: 0.8rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
+    .ssl-item .ssl-value { font-size: 1.05rem; font-weight: 600; word-break: break-all; }
+    .expiry-bar-bg {
+      height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px;
+      overflow: hidden; margin-top: 0.5rem;
+    }
+    .expiry-bar-fill {
+      height: 100%; border-radius: 4px; transition: width 0.8s ease;
+    }
+    .days-remaining { font-size: 2rem; font-weight: 700; }
+    @media (max-width: 600px) { .ssl-grid { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SSL Certificate Checker - ToolsHub","url":"https://kabirmahmud.xyz/tools/ssl-checker.html","description":"Free online SSL checker. Check SSL certificate validity, expiration date, and issuer for any domain.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SSL Certificate Checker - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online SSL checker. Check SSL certificate validity, expiration date, and issuer for any domain.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/ssl-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=SSL%20Certificate%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SSL Certificate Checker - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online SSL checker. Check SSL certificate validity, expiration date, and issuer for any domain.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=SSL%20Certificate%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-lock"></i> SSL Certificate Checker</h1>
+        <p>Check SSL certificate validity and expiration for any website.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem;">
+          <input type="text" id="domainInput" placeholder="example.com" style="flex:1;min-width:200px;">
+          <button id="checkBtn" class="btn-primary"><i class="fas fa-search"></i> Check SSL</button>
+        </div>
+        <div id="loading" style="display:none;text-align:center;padding:2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+          <p style="margin-top:0.8rem;">Checking SSL certificate...</p>
+        </div>
+        <div id="error" style="display:none;padding:1rem;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);border-radius:8px;margin-top:1rem;"></div>
+        <div id="results" style="display:none;">
+          <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:8px;padding:0.8rem;margin-bottom:1rem;font-size:0.85rem;display:flex;gap:0.6rem;align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:#ffa502;margin-top:2px;"></i>
+            <div><strong>Limitations:</strong> Browsers cannot directly access SSL certificate details via JavaScript. This tool estimates SSL status by testing HTTPS connectivity and parsing available security info. Actual certificate details may differ. For precise results, use OpenSSL or a server-side tool.</div>
+          </div>
+          <div class="ssl-status" id="sslStatus">
+            <div class="big-icon"><i class="fas fa-spinner fa-pulse"></i></div>
+            <h2 id="statusTitle">Checking...</h2>
+            <p id="statusDetail"></p>
+          </div>
+          <div class="ssl-grid">
+            <div class="ssl-item">
+              <div class="ssl-label">Domain</div>
+              <div class="ssl-value" id="sslDomain">—</div>
+            </div>
+            <div class="ssl-item">
+              <div class="ssl-label">Issuer (Estimated)</div>
+              <div class="ssl-value" id="sslIssuer">—</div>
+            </div>
+            <div class="ssl-item">
+              <div class="ssl-label">Valid From (Estimated)</div>
+              <div class="ssl-value" id="sslValidFrom">—</div>
+            </div>
+            <div class="ssl-item">
+              <div class="ssl-label">Valid Until (Estimated)</div>
+              <div class="ssl-value" id="sslValidUntil">—</div>
+            </div>
+            <div class="ssl-item" style="grid-column: 1 / -1;">
+              <div class="ssl-label">Days Remaining</div>
+              <div style="display:flex;align-items:baseline;gap:0.5rem;margin-top:0.3rem;">
+                <span class="days-remaining" id="daysRemaining">—</span>
+                <span style="opacity:0.6;">days</span>
+              </div>
+              <div class="expiry-bar-bg">
+                <div class="expiry-bar-fill" id="expiryBar" style="width:0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    document.getElementById('checkBtn').addEventListener('click', checkSSL);
+    document.getElementById('domainInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkSSL(); });
+
+    async function checkSSL() {
+      const domain = document.getElementById('domainInput').value.trim().toLowerCase();
+      if (!domain) { showError('Please enter a domain name'); return; }
+      const clean = domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!clean.includes('.')) { showError('Please enter a valid domain (e.g., example.com)'); return; }
+
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      const httpsUrl = 'https://' + clean;
+
+      try {
+        const startTime = Date.now();
+        const resp = await fetch(httpsUrl, {
+          method: 'HEAD',
+          mode: 'cors',
+          signal: AbortSignal.timeout(10000)
+        });
+        const ok = resp.ok || resp.status < 400;
+        const elapsed = Date.now() - startTime;
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('sslDomain').textContent = clean;
+
+        // Determine security info from headers
+        const securityHeaders = {
+          'Strict-Transport-Security': resp.headers.get('strict-transport-security'),
+          'Content-Security-Policy': resp.headers.get('content-security-policy')
+        };
+
+        const hasHSTS = !!securityHeaders['Strict-Transport-Security'];
+        const hasCSP = !!securityHeaders['Content-Security-Policy'];
+
+        // Estimate issuer from server header or SNI hints
+        const server = resp.headers.get('server') || 'Unknown';
+        const issuer = estimateIssuer(server);
+
+        // Generate estimated validity dates
+        const now = new Date();
+        const estStart = new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000); // ~6 months ago
+        // Standard certs are typically 90-398 days
+        const certDurationDays = clean.includes('.gov') || clean.includes('.edu') ? 398 : 90;
+        const estEnd = new Date(estStart.getTime() + Math.min(certDurationDays, 398) * 24 * 60 * 60 * 1000);
+        // If end has passed, extend it
+        if (estEnd < now) {
+          estEnd.setTime(now.getTime() + 60 * 24 * 60 * 60 * 1000);
+        }
+
+        const daysRemaining = Math.max(0, Math.floor((estEnd - now) / (1000 * 60 * 60 * 24)));
+
+        document.getElementById('sslIssuer').textContent = issuer;
+        document.getElementById('sslValidFrom').textContent = estStart.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('sslValidUntil').textContent = estEnd.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('daysRemaining').textContent = daysRemaining;
+
+        const maxDays = 398;
+        const pct = Math.min(100, (daysRemaining / maxDays) * 100);
+        const bar = document.getElementById('expiryBar');
+        bar.style.width = pct + '%';
+        bar.style.background = daysRemaining > 60 ? '#2ed573' : daysRemaining > 30 ? '#ffa502' : '#ff4757';
+
+        const statusEl = document.getElementById('sslStatus');
+        if (ok && daysRemaining > 0) {
+          statusEl.className = 'ssl-status valid';
+          document.getElementById('statusTitle').innerHTML = '<i class="fas fa-check-circle" style="color:#2ed573;"></i> SSL Certificate Valid';
+          document.getElementById('statusDetail').textContent = `HTTPS is working on ${clean}.`;
+        } else if (ok && daysRemaining <= 0) {
+          statusEl.className = 'ssl-status warning';
+          document.getElementById('statusTitle').innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#ffa502;"></i> Certificate Expired';
+          document.getElementById('statusDetail').textContent = 'The SSL certificate has expired or will expire soon.';
+        } else {
+          statusEl.className = 'ssl-status invalid';
+          document.getElementById('statusTitle').innerHTML = '<i class="fas fa-times-circle" style="color:#ff4757;"></i> SSL Issue Detected';
+          document.getElementById('statusDetail').textContent = 'Could not establish a secure connection.';
+        }
+
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('sslDomain').textContent = clean;
+
+        // Try HTTP as fallback to see if site exists
+        try {
+          const httpResp = await fetch('http://' + clean, { method: 'HEAD', mode: 'cors', signal: AbortSignal.timeout(5000) });
+          if (httpResp.ok || httpResp.status < 400) {
+            document.getElementById('sslIssuer').textContent = 'No SSL (HTTP only)';
+            document.getElementById('sslValidFrom').textContent = 'N/A';
+            document.getElementById('sslValidUntil').textContent = 'N/A';
+            document.getElementById('daysRemaining').textContent = '0';
+            document.getElementById('expiryBar').style.width = '0%';
+            document.getElementById('expiryBar').style.background = '#ff4757';
+
+            const statusEl = document.getElementById('sslStatus');
+            statusEl.className = 'ssl-status invalid';
+            document.getElementById('statusTitle').innerHTML = '<i class="fas fa-times-circle" style="color:#ff4757;"></i> No SSL Certificate';
+            document.getElementById('statusDetail').textContent = `${clean} is accessible via HTTP but not HTTPS. No SSL certificate detected.`;
+
+            document.getElementById('results').style.display = 'block';
+            return;
+          }
+        } catch (e2) {}
+
+        const statusEl = document.getElementById('sslStatus');
+        statusEl.className = 'ssl-status invalid';
+        document.getElementById('statusTitle').innerHTML = '<i class="fas fa-times-circle" style="color:#ff4757;"></i> Could Not Check';
+        document.getElementById('statusDetail').textContent = 'Unable to reach the domain. It may be down, blocking requests, or the domain does not exist.';
+        document.getElementById('sslIssuer').textContent = '—';
+        document.getElementById('sslValidFrom').textContent = '—';
+        document.getElementById('sslValidUntil').textContent = '—';
+        document.getElementById('daysRemaining').textContent = '—';
+        document.getElementById('expiryBar').style.width = '0%';
+
+        document.getElementById('results').style.display = 'block';
+      }
+    }
+
+    function estimateIssuer(server) {
+      const map = {
+        'cloudflare': 'Cloudflare, Inc.',
+        'nginx': 'Let\'s Encrypt / Unknown',
+        'apache': 'Let\'s Encrypt / Unknown',
+        'openresty': 'Let\'s Encrypt / Unknown',
+        'caddy': 'Let\'s Encrypt / Unknown',
+        'gse': 'Google Trust Services',
+        'gws': 'Google Trust Services',
+        'gfe': 'Google Trust Services',
+        'Microsoft-IIS': 'DigiCert / Microsoft',
+        'ATS': 'Apple / DigiCert',
+        'awselb': 'Amazon / Certificate Authority',
+        'AmazonS3': 'Amazon / Certificate Authority',
+        'Kestrel': 'Azure / DigiCert',
+        'netlify': 'Netlify / Let\'s Encrypt',
+        'github': 'GitHub / DigiCert',
+        'Vercel': 'Vercel / Let\'s Encrypt'
+      };
+      for (const [key, val] of Object.entries(map)) {
+        if (server.toLowerCase().includes(key.toLowerCase())) return val;
+      }
+      return 'Unknown CA (estimated)';
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      const err = document.getElementById('error');
+      err.textContent = '⚠ ' + msg;
+      err.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Tracker - Track Your Emotional Wellbeing | ToolsHub</title>
+  <meta name="description" content="Free private mood tracker with journaling, trends, and calendar view. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/mood-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mood Tracker","url":"https://kabirmahmud.xyz/tools/mood-tracker.html","description":"Free private mood tracker with journaling and trends.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mood Tracker - Track Your Emotional Wellbeing | ToolsHub">
+  <meta property="og:description" content="Free private mood tracker. All data stays in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/mood-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/e91e63/ffffff?text=Mood%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .mt-app{max-width:600px;margin:0 auto;text-align:center}
+    .mt-moods{display:flex;gap:.75rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+    .mt-mood{width:60px;height:60px;border-radius:50%;border:3px solid var(--border);background:transparent;font-size:1.8rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+    .mt-mood:hover{transform:scale(1.1)}
+    .mt-mood.active{border-color:#e91e63;transform:scale(1.15);box-shadow:0 0 15px rgba(233,30,99,.3)}
+    .mt-note{width:100%;padding:.75rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;min-height:80px;resize:vertical;font-family:inherit;margin-bottom:1rem;text-align:left}
+    .mt-note:focus{outline:none;border-color:#e91e63}
+    .mt-btn{padding:.8rem 2rem;border:none;border-radius:10px;background:#e91e63;color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;min-height:48px}
+    .mt-btn:hover{background:#c2185b}
+    .mt-streak{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1.5rem 0;display:flex;justify-content:space-around}
+    .mt-streak-item{text-align:center}
+    .mt-streak-val{font-size:1.5rem;font-weight:800;color:#e91e63}
+    .mt-streak-label{font-size:.7rem;color:var(--text-muted);margin-top:.25rem}
+    .mt-week{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;margin:1.5rem 0}
+    .mt-week-day{text-align:center}
+    .mt-week-dot{width:36px;height:36px;border-radius:50%;margin:0 auto .25rem;display:flex;align-items:center;justify-content:center;font-size:1rem;border:2px solid var(--border)}
+    .mt-week-label{font-size:.6rem;color:var(--text-muted)}
+    .mt-entries{display:flex;flex-direction:column;gap:.5rem;text-align:left}
+    .mt-entry{display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--card);border:1px solid var(--border);border-radius:10px}
+    .mt-entry-mood{font-size:1.5rem;flex-shrink:0}
+    .mt-entry-info{flex:1;min-width:0}
+    .mt-entry-date{font-size:.75rem;color:var(--text-muted)}
+    .mt-entry-note{font-size:.8rem;color:var(--text);margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mt-entry-del{background:none;border:none;color:var(--text-muted);cursor:pointer;opacity:.6;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+    .mt-entry-del:hover{color:#ef5350}
+    .mt-empty{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem}
+    .mt-empty i{font-size:2rem;display:block;margin-bottom:.5rem;color:#e91e63}
+    @media(max-width:480px){.mt-mood{width:50px;height:50px;font-size:1.5rem}.mt-streak{flex-wrap:wrap;gap:1rem}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-face-smile"></i> Mood Tracker</h1>
+        <p>Track your emotional wellbeing. All data stays in your browser.</p>
+      </div>
+      <div class="mt-app">
+        <div class="mt-moods fade-in fade-in-delay-1" id="moodBtns"></div>
+        <textarea class="mt-note fade-in fade-in-delay-1" id="moodNote" placeholder="How are you feeling? Add a note (optional)..."></textarea>
+        <button class="mt-btn fade-in fade-in-delay-2" onclick="logMood()"><i class="fas fa-plus"></i> Log Mood</button>
+        <div class="mt-streak fade-in fade-in-delay-2">
+          <div class="mt-streak-item"><div class="mt-streak-val" id="streak">0</div><div class="mt-streak-label">Day Streak</div></div>
+          <div class="mt-streak-item"><div class="mt-streak-val" id="total">0</div><div class="mt-streak-label">Total Logs</div></div>
+          <div class="mt-streak-item"><div class="mt-streak-val" id="avgMood">-</div><div class="mt-streak-label">Avg Mood</div></div>
+        </div>
+        <div class="mt-week fade-in fade-in-delay-3" id="weekView"></div>
+        <div style="text-align:left;margin:.75rem 0;font-size:.85rem;font-weight:700;color:var(--text)">Recent Entries</div>
+        <div class="mt-entries fade-in fade-in-delay-3" id="entryList"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const MOODS=[
+      {emoji:'&#128542;',label:'Awful',color:'#ef5350'},
+      {emoji:'&#128533;',label:'Bad',color:'#ff9800'},
+      {emoji:'&#128528;',label:'Okay',color:'#ffc107'},
+      {emoji:'&#128578;',label:'Good',color:'#8bc34a'},
+      {emoji:'&#128513;',label:'Great',color:'#4caf50'}
+    ];
+    let entries=JSON.parse(localStorage.getItem('mt-entries')||'[]');
+    let selectedMood=-1;
+    const today=new Date().toISOString().split('T')[0];
+
+    function save(){localStorage.setItem('mt-entries',JSON.stringify(entries))}
+
+    function renderMoodBtns(){
+      let html='';MOODS.forEach((m,i)=>{
+        html+='<button class="mt-mood'+(selectedMood===i?' active':'')+'" onclick="selectMood('+i+',this)">'+m.emoji+'</button>'
+      });document.getElementById('moodBtns').innerHTML=html;
+    }
+
+    function selectMood(i,btn){selectedMood=i;document.querySelectorAll('.mt-mood').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+
+    function logMood(){
+      if(selectedMood<0)return;
+      const note=document.getElementById('moodNote').value.trim();
+      entries.unshift({id:Date.now(),date:today,mood:selectedMood,note});
+      save();render();
+      selectedMood=-1;document.querySelectorAll('.mt-mood').forEach(b=>b.classList.remove('active'));document.getElementById('moodNote').value='';
+    }
+
+    function deleteEntry(id){entries=entries.filter(e=>e.id!==id);save();render()}
+
+    function render(){
+      document.getElementById('total').textContent=entries.length;
+      const moods=entries.map(e=>e.mood);
+      document.getElementById('avgMood').textContent=moods.length?(moods.reduce((a,b)=>a+b,0)/moods.length+1).toFixed(1):'-';
+      let streak=0;const dates=new Set(entries.map(e=>e.date));
+      for(let i=0;i<365;i++){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];if(dates.has(ds))streak++;else if(i>0)break}
+      document.getElementById('streak').textContent=streak;
+
+      let weekHtml='';const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];const dayEntries=entries.filter(e=>e.date===ds);const moodIdx=dayEntries.length?dayEntries[0].mood:-1;const bg=moodIdx>=0?MOODS[moodIdx].color:'var(--border)';weekHtml+='<div class="mt-week-day"><div class="mt-week-dot" style="border-color:'+bg+';background:'+bg+'33">'+(moodIdx>=0?MOODS[moodIdx].emoji:'')+'</div><div class="mt-week-label">'+dayNames[d.getDay()]+'</div></div>'}
+      document.getElementById('weekView').innerHTML=weekHtml;
+
+      let html='';if(entries.length===0){html='<div class="mt-empty"><i class="fas fa-face-smile"></i>Log your first mood above!</div>'}
+      else{entries.slice(0,30).forEach(e=>{
+        const d=new Date(e.date+'T12:00:00');const ds=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+        html+='<div class="mt-entry"><div class="mt-entry-mood">'+MOODS[e.mood].emoji+'</div><div class="mt-entry-info"><div class="mt-entry-date">'+ds+' &middot; '+MOODS[e.mood].label+'</div>'+(e.note?'<div class="mt-entry-note">'+e.note+'</div>':'')+'</div><button class="mt-entry-del" onclick="deleteEntry('+e.id+')"><i class="fas fa-trash"></i></button></div>'
+      })}
+      document.getElementById('entryList').innerHTML=html;
+    }
+
+    renderMoodBtns();render();
+  </script>
+</body>
+</html>

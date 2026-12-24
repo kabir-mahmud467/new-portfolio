@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Formatter - Format & Validate JSON Online | ToolsHub</title>
+  <meta name="description" content="Free online JSON formatter. Format, validate, and beautify JSON data with syntax highlighting and error detection.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/json-formatter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Formatter - Format & Validate JSON Online","url":"https://kabirmahmud.xyz/tools/json-formatter.html","description":"Free online JSON formatter. Format, validate, and beautify JSON data with syntax highlighting and error detection.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON Formatter - Format &amp; Validate JSON Online | ToolsHub">
+  <meta property="og:description" content="Free online JSON formatter. Format, validate, and beautify JSON data with syntax highlighting and error detection.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/json-formatter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20Formatter%20-%20Format%20%26%20Validate%20JSON%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Formatter - Format &amp; Validate JSON Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JSON formatter. Format, validate, and beautify JSON data with syntax highlighting and error detection.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20Formatter%20-%20Format%20%26%20Validate%20JSON%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-code"></i> JSON Formatter</h1>
+        <p>Format, validate, and beautify your JSON data.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="jsonInput"><i class="fas fa-pen"></i> Enter JSON</label>
+          <textarea id="jsonInput" placeholder='{"key": "value", "array": [1, 2, 3]}' style="font-family:monospace;font-size:0.9rem;"></textarea>
+        </div>
+
+        <div class="form-row" style="margin-bottom:1.5rem;">
+          <div class="form-group">
+            <label>Indent</label>
+            <select id="jsonIndent">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;gap:0.5rem;flex-wrap:wrap;">
+            <button class="tool-btn" onclick="formatJSON()"><i class="fas fa-wand-magic"></i> Format</button>
+            <button class="tool-btn tool-btn-outline" onclick="minifyJSON()"><i class="fas fa-compress"></i> Minify</button>
+            <button class="tool-btn tool-btn-outline" onclick="copyResult()"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Result</label>
+          <div class="tool-output" id="jsonResult" style="min-height:150px;font-family:monospace;font-size:0.85rem;overflow:auto;"></div>
+        </div>
+
+        <div id="jsonError" style="color:#ff6b6b;margin-top:0.5rem;display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function formatJSON() {
+      const input = document.getElementById('jsonInput').value;
+      const indent = document.getElementById('jsonIndent').value;
+      const errorEl = document.getElementById('jsonError');
+      try {
+        const parsed = JSON.parse(input);
+        const spaces = indent === 'tab' ? '\t' : parseInt(indent);
+        document.getElementById('jsonResult').textContent = JSON.stringify(parsed, null, spaces);
+        errorEl.style.display = 'none';
+      } catch (e) {
+        errorEl.textContent = 'Error: ' + e.message;
+        errorEl.style.display = 'block';
+      }
+    }
+    function minifyJSON() {
+      const input = document.getElementById('jsonInput').value;
+      const errorEl = document.getElementById('jsonError');
+      try {
+        const parsed = JSON.parse(input);
+        document.getElementById('jsonResult').textContent = JSON.stringify(parsed);
+        errorEl.style.display = 'none';
+      } catch (e) {
+        errorEl.textContent = 'Error: ' + e.message;
+        errorEl.style.display = 'block';
+      }
+    }
+    function copyResult() {
+      const text = document.getElementById('jsonResult').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target.closest('button');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NATO Phonetic Alphabet - Convert Text to NATO P.. | ToolsHub</title>
+  <meta name="description" content="Free online NATO phonetic alphabet converter. Convert text to NATO phonetic alphabet code words. Perfect for radio communication, spelling clarification, and aviation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/nato-phonetic.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NATO Phonetic Alphabet - Convert Text to NATO Phonetic Alphabet Online","url":"https://kabirmahmud.xyz/tools/nato-phonetic.html","description":"Free online NATO phonetic alphabet converter. Convert text to NATO phonetic alphabet code words. Perfect for radio communication, spelling clarification, and aviation.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NATO Phonetic Alphabet - Convert Text to NATO Phonetic Alphabet Online | ToolsHub">
+  <meta property="og:description" content="Free online NATO phonetic alphabet converter. Convert text to NATO phonetic alphabet code words. Perfect for radio communication, spelling clarification, and aviation.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/nato-phonetic.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=NATO%20Phonetic%20Alphabet%20-%20Convert%20Text%20to%20NATO%20Phonetic%20Alpha">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NATO Phonetic Alphabet - Convert Text to NATO Phonetic Alphabet Online | ToolsHub">
+  <meta name="twitter:description" content="Free online NATO phonetic alphabet converter. Convert text to NATO phonetic alphabet code words. Perfect for radio communication, spelling clarification, and aviation.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=NATO%20Phonetic%20Alphabet%20-%20Convert%20Text%20to%20NATO%20Phonetic%20Alpha">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-broadcast-tower"></i> NATO Phonetic Alphabet</h1>
+        <p>Free online NATO phonetic alphabet converter. Convert text to NATO phonetic alphabet code words. Perfect for radio communication, spelling clarification, and aviation.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="natoInput"><i class="fas fa-pen"></i> Enter Text</label>
+    <textarea id="natoInput" placeholder="Enter text to convert to NATO phonetic..." rows="4"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="toNato()"><i class="fas fa-arrow-right"></i> Convert to NATO</button>
+    <button class="tool-btn-outline" onclick="clearNato()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> NATO Phonetic</label>
+    <div id="natoResult" class="tool-output" style="font-family:monospace;font-size:0.95rem;line-height:1.8;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyNato(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var natoMap={a:"Alfa",b:"Bravo",c:"Charlie",d:"Delta",e:"Echo",f:"Foxtrot",g:"Golf",h:"Hotel",i:"India",j:"Juliett",k:"Kilo",l:"Lima",m:"Mike",n:"November",o:"Oscar",p:"Papa",q:"Quebec",r:"Romeo",s:"Sierra",t:"Tango",u:"Uniform",v:"Victor",w:"Whiskey",x:"X-ray",y:"Yankee",z:"Zulu","0":"Zero","1":"One","2":"Two","3":"Three","4":"Four","5":"Five","6":"Six","7":"Seven","8":"Eight","9":"Nine"};
+function toNato(){
+  var text=document.getElementById("natoInput").value.toLowerCase();
+  if(!text){document.getElementById("natoResult").textContent="";window._natoText="";return;}
+  var result=[];
+  for(var i=0;i<text.length;i++){
+    var c=text[i];
+    result.push(c+"  "+ (natoMap[c]||c));
+  }
+  var output=result.join("\n");
+  document.getElementById("natoResult").textContent=output;
+  window._natoText=output;
+}
+function clearNato(){document.getElementById("natoInput").value="";document.getElementById("natoResult").textContent="";window._natoText="";}
+function copyNato(btn){if(!window._natoText)return;window.copyFeedback(btn,window._natoText);}
+  </script>
+</body>
+</html>

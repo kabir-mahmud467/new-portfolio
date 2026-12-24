@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test - Measure Your WPM | ToolsHub</title>
+  <meta name="description" content="Free typing speed test. Measure your WPM, accuracy, and consistency with detailed per-character analysis.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/typing-speed-test.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Typing Speed Test","url":"https://kabirmahmud.xyz/tools/typing-speed-test.html","description":"Free typing speed test measuring WPM, accuracy, and consistency.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Typing Speed Test - Measure Your WPM | ToolsHub">
+  <meta property="og:description" content="Free typing speed test. Measure your WPM, accuracy, and consistency.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/typing-speed-test.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/3f51b5/ffffff?text=Typing%20Speed%20Test%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .ts-app{max-width:700px;margin:0 auto}
+    .ts-modes{display:flex;gap:.5rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+    .ts-mode{padding:.5rem 1rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;min-height:44px}
+    .ts-mode.active{background:#3f51b5;border-color:#3f51b5;color:#fff}
+    .ts-text-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem;font-size:1rem;line-height:2;min-height:80px;position:relative;cursor:text;font-family:'Courier New',monospace;overflow:hidden;word-break:break-all}
+    .ts-text-box .char{color:var(--text-muted);transition:color .05s}
+    .ts-text-box .char.correct{color:#4caf50}
+    .ts-text-box .char.incorrect{color:#ef5350;background:rgba(239,83,80,.15);border-radius:2px}
+    .ts-text-box .char.current{border-bottom:2px solid #3f51b5}
+    .ts-input{width:100%;padding:.75rem;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;font-family:'Courier New',monospace;transition:border-color .2s;min-height:48px}
+    .ts-input:focus{outline:none;border-color:#3f51b5}
+    .ts-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.5rem 0}
+    .ts-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem .5rem;text-align:center}
+    .ts-stat-val{font-size:1.5rem;font-weight:800;color:#3f51b5}
+    .ts-stat-label{font-size:.65rem;color:var(--text-muted);margin-top:.25rem;text-transform:uppercase;letter-spacing:.05em}
+    .ts-btn{padding:.75rem 1.5rem;border:none;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;min-height:48px}
+    .ts-btn-restart{background:#3f51b5;color:#fff}
+    .ts-btn-restart:hover{background:#303f9f}
+    .ts-result{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin-top:1rem;display:none}
+    .ts-result.show{display:block}
+    .ts-result h3{font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:.5rem}
+    .ts-result .big-wpm{font-size:3rem;font-weight:800;color:#3f51b5}
+    .ts-mobile-hint{display:none;text-align:center;font-size:.8rem;color:var(--text-muted);margin-bottom:.75rem;padding:.75rem;background:var(--card);border:1px solid var(--border);border-radius:8px}
+    @media(max-width:500px){.ts-stats{grid-template-columns:repeat(2,1fr)}.ts-text-box{font-size:.9rem;padding:1rem;min-height:70px}.ts-mobile-hint{display:block}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-keyboard"></i> Typing Speed Test</h1>
+        <p>Measure your typing speed with WPM, accuracy, and consistency.</p>
+      </div>
+      <div class="ts-app">
+        <div class="ts-mobile-hint"><i class="fas fa-mobile-screen-button"></i> Tap the text box below to start typing</div>
+        <div class="ts-modes fade-in fade-in-delay-1">
+          <button class="ts-mode active" onclick="setMode(30,this)">30s</button>
+          <button class="ts-mode" onclick="setMode(60,this)">60s</button>
+          <button class="ts-mode" onclick="setMode(120,this)">120s</button>
+        </div>
+        <div class="ts-text-box fade-in fade-in-delay-1" id="textBox" onclick="focusInput()"></div>
+        <input class="ts-input fade-in fade-in-delay-2" id="input" placeholder="Start typing here..." oninput="onInput()" onkeydown="onKey(event)" onpaste="return false" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="ts-stats fade-in fade-in-delay-2">
+          <div class="ts-stat"><div class="ts-stat-val" id="wpm">0</div><div class="ts-stat-label">WPM</div></div>
+          <div class="ts-stat"><div class="ts-stat-val" id="accuracy">100%</div><div class="ts-stat-label">Accuracy</div></div>
+          <div class="ts-stat"><div class="ts-stat-val" id="timer">30</div><div class="ts-stat-label">Seconds</div></div>
+          <div class="ts-stat"><div class="ts-stat-val" id="chars">0</div><div class="ts-stat-label">Characters</div></div>
+        </div>
+        <div style="text-align:center;margin-bottom:1rem"><button class="ts-btn ts-btn-restart" onclick="restart()"><i class="fas fa-rotate-right"></i> Restart (Tab)</button></div>
+        <div class="ts-result" id="result"><h3>Test Complete!</h3><div class="big-wpm" id="finalWpm">0</div><div style="color:var(--text-muted);margin-top:.5rem">words per minute</div><div id="finalStats" style="margin-top:1rem;font-size:.85rem;color:var(--text-muted)"></div></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const WORDS="the quick brown fox jumps over lazy dog aeiou bcdfg hjklm npqrst vwxyz technology computer keyboard programming developer interface application database server network protocol algorithm function variable constant method class object array string integer boolean return import export default async await promise callback closure prototype inheritance scope hoisting modulo arithmetic".split(' ');
+    let targetText='',typed='',startTime=null,timerInterval=null,duration=30,timeLeft=30,finished=false,totalKeystrokes=0,correctKeystrokes=0,prevLen=0;
+
+    function genText(){let t=[];for(let i=0;i<60;i++)t.push(WORDS[Math.floor(Math.random()*WORDS.length)]);return t.join(' ')}
+    function renderText(){
+      let h='';for(let i=0;i<targetText.length;i++){
+        let cls='char';if(i<typed.length){cls+=typed[i]===targetText[i]?' correct':' incorrect'}else if(i===typed.length)cls+=' current';
+        h+='<span class="'+cls+'">'+(targetText[i]===' '?'&nbsp;':targetText[i])+'</span>';
+      }document.getElementById('textBox').innerHTML=h;
+    }
+    function setMode(d,btn){if(!finished&&startTime)return;duration=d;timeLeft=d;document.querySelectorAll('.ts-mode').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('timer').textContent=d;restart()}
+
+    function restart(){
+      clearInterval(timerInterval);startTime=null;finished=false;timeLeft=duration;totalKeystrokes=0;correctKeystrokes=0;typed='';prevLen=0;
+      targetText=genText();renderText();document.getElementById('input').value='';document.getElementById('input').disabled=false;
+      document.getElementById('wpm').textContent='0';document.getElementById('accuracy').textContent='100%';document.getElementById('timer').textContent=duration;document.getElementById('chars').textContent='0';
+      document.getElementById('result').classList.remove('show');focusInput();
+    }
+
+    function focusInput(){document.getElementById('input').focus()}
+
+    function onInput(){
+      if(finished)return;
+      const input=document.getElementById('input').value;
+      const newLen=input.length;
+      if(!startTime&&newLen>0){startTime=Date.now();timerInterval=setInterval(tick,100)}
+      if(newLen>prevLen){totalKeystrokes+=(newLen-prevLen);for(let i=prevLen;i<newLen;i++){if(input[i]===targetText[i])correctKeystrokes++}}
+      prevLen=newLen;
+      typed=input;renderText();updateStats();
+      if(input.length>=targetText.length)finishTest();
+    }
+
+    function onKey(e){
+      if(e.key==='Tab'){e.preventDefault();restart();return}
+      if(e.key==='Backspace'){prevLen=Math.max(0,prevLen-1)}
+    }
+
+    function tick(){
+      timeLeft=Math.max(0,duration-((Date.now()-startTime)/1000));
+      document.getElementById('timer').textContent=Math.ceil(timeLeft);
+      if(timeLeft<=0)finishTest();
+    }
+
+    function updateStats(){
+      if(!startTime)return;
+      const mins=(Date.now()-startTime)/60000;
+      const words=typed.trim().split(/\s+/).filter(w=>w).length;
+      const wpm=mins>0?Math.round(words/mins):0;
+      const acc=totalKeystrokes>0?Math.round(correctKeystrokes/totalKeystrokes*100):100;
+      document.getElementById('wpm').textContent=wpm;document.getElementById('accuracy').textContent=acc+'%';document.getElementById('chars').textContent=typed.length;
+    }
+
+    function finishTest(){
+      finished=true;clearInterval(timerInterval);document.getElementById('input').disabled=true;
+      const elapsed=(Date.now()-startTime)/60000;const words=typed.trim().split(/\s+/).filter(w=>w).length;
+      const wpm=elapsed>0?Math.round(words/elapsed):0;const acc=totalKeystrokes>0?Math.round(correctKeystrokes/totalKeystrokes*100):100;
+      const correctChars=[...typed].filter((c,i)=>c===targetText[i]).length;
+      document.getElementById('finalWpm').textContent=wpm;
+      document.getElementById('finalStats').innerHTML='Accuracy: '+acc+'% &middot; Characters: '+typed.length+' &middot; Correct: '+correctChars;
+      document.getElementById('result').classList.add('show');
+    }
+
+    restart();
+  </script>
+</body>
+</html>

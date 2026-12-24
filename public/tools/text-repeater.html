@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Repeater - Repeat Text Online Free | ToolsHub</title>
+  <meta name="description" content="Free online text repeater. Repeat any text multiple times with custom separators, line breaks, and numbering.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/text-repeater.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Text Repeater - Repeat Text Online Free","url":"https://kabirmahmud.xyz/tools/text-repeater.html","description":"Free online text repeater. Repeat any text multiple times with custom separators, line breaks, and numbering.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text Repeater - Repeat Text Online Free | ToolsHub">
+  <meta property="og:description" content="Free online text repeater. Repeat any text multiple times with custom separators, line breaks, and numbering.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/text-repeater.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20Repeater%20-%20Repeat%20Text%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Repeater - Repeat Text Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online text repeater. Repeat any text multiple times with custom separators, line breaks, and numbering.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20Repeater%20-%20Repeat%20Text%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-repeat"></i> Text Repeater</h1>
+        <p>Repeat any text multiple times with optional separator, line breaks, and numbering.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label><i class="fas fa-font"></i> Text to Repeat</label>
+          <textarea id="repeatText" class="glass-input" placeholder="Enter text to repeat..." style="min-height:80px;">Hello World</textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Number of Repetitions</label>
+            <input type="number" id="repeatCount" class="glass-input" value="5" min="1" max="1000">
+          </div>
+          <div class="form-group">
+            <label>Separator</label>
+            <select id="repeatSeparator" class="glass-input">
+              <option value="space">Space</option>
+              <option value="newline">New Line</option>
+              <option value="comma">Comma</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="form-group" id="customSepGroup" style="display:none;">
+            <label>Custom Separator</label>
+            <input type="text" id="customSeparator" class="glass-input" value=" | ">
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" id="addNumbering"> Add Numbering</label>
+        </div>
+        <button class="tool-btn" onclick="generateRepeated()" style="width:100%;justify-content:center;margin-bottom:1rem;"><i class="fas fa-play"></i> Generate</button>
+        <div class="form-group">
+          <label><i class="fas fa-file-alt"></i> Output (<span id="outputCharCount">0</span> characters)</label>
+          <textarea id="repeatedOutput" class="glass-input" readonly style="min-height:180px;"></textarea>
+          <button class="tool-btn tool-btn-outline" onclick="copyRepeated()" style="margin-top:0.5rem;width:100%;justify-content:center;"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    document.getElementById('repeatSeparator').addEventListener('change', function() {
+      document.getElementById('customSepGroup').style.display = this.value === 'custom' ? 'block' : 'none';
+    });
+
+    function getSeparator() {
+      const sel = document.getElementById('repeatSeparator').value;
+      if (sel === 'space') return ' ';
+      if (sel === 'newline') return '\n';
+      if (sel === 'comma') return ', ';
+      return document.getElementById('customSeparator').value;
+    }
+
+    function generateRepeated() {
+      const text = document.getElementById('repeatText').value;
+      const count = parseInt(document.getElementById('repeatCount').value) || 0;
+      const sep = getSeparator();
+      const addNum = document.getElementById('addNumbering').checked;
+
+      if (!text) { document.getElementById('repeatedOutput').value = ''; document.getElementById('outputCharCount').textContent = '0'; return; }
+
+      let parts = [];
+      for (let i = 0; i < count; i++) {
+        parts.push(addNum ? `${i + 1}. ${text}` : text);
+      }
+      const output = parts.join(sep);
+      document.getElementById('repeatedOutput').value = output;
+      document.getElementById('outputCharCount').textContent = output.length;
+    }
+
+    function copyRepeated() {
+      const ta = document.getElementById('repeatedOutput');
+      navigator.clipboard.writeText(ta.value).then(() => {
+        const btn = document.querySelector('.tool-btn-outline');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+
+    generateRepeated();
+  </script>
+</body>
+</html>

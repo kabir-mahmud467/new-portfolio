@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Username Generator - Generate Random Usernames | ToolsHub</title>
+  <meta name="description" content="Free online username generator. Create unique random usernames for social media gaming and forums. Customizable styles.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/username-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Username Generator - Generate Random Usernames Online","url":"https://kabirmahmud.xyz/tools/username-generator.html","description":"Free online username generator. Create unique random usernames for social media gaming and forums. Customizable styles.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Username Generator - Generate Random Usernames Online | ToolsHub">
+  <meta property="og:description" content="Free online username generator. Create unique random usernames for social media gaming and forums. Customizable styles.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/username-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Username%20Generator%20-%20Generate%20Random%20Usernames%20Online%20%7C%20Tool">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Username Generator - Generate Random Usernames Online | ToolsHub">
+  <meta name="twitter:description" content="Free online username generator. Create unique random usernames for social media gaming and forums. Customizable styles.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Username%20Generator%20-%20Generate%20Random%20Usernames%20Online%20%7C%20Tool">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-user-plus"></i> Username Generator</h1>
+        <p>Free online username generator. Create unique random usernames for social media gaming and forums. Customizable styles.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Style</label>
+      <select id="unStyle" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="adjective_noun">Adjective + Noun</option>
+        <option value="gamer_tag">Gamer Tag</option>
+        <option value="random_name">Random Name</option>
+        <option value="coded">Coded (leet style)</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Number of Usernames</label>
+      <input type="number" id="unCount" value="5" min="1" max="50" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genUsernames()"><i class="fas fa-sync"></i> Generate</button>
+  </div>
+  <div id="unResult" class="tool-output" style="font-family:monospace;font-size:1rem;line-height:2;"></div>
+  <button class="tool-btn" onclick="copyUN(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var adjWords=["Cool","Fast","Epic","Dark","Neon","Cyber","Mega","Ultra","Super","Hyper","Wild","Frost","Blaze","Storm","Shadow","Crimson","Azure","Phantom","Thunder","Iron","Venom","Stealth","Arcane","Fury","Ghost","Pixel","Cosmic","Solar","Lunar","Omega","Alpha","Prime","Turbo","Elite","Rapid","Swift","Radical","Savage","Brave","Noble","Secret","Atomic","Crystal","Volt","Chaos","Nova","Quantum","Zero"];
+var nounWords=["Wolf","Fox","Hawk","Phoenix","Dragon","Tiger","Eagle","Viper","Panther","Falcon","Raven","Shark","Lynx","Puma","Cobra","Mustang","Bison","Cheetah","Onyx","Blade","Storm","Fury","Shadow","Ghost","Thunder","Lightning","Saber","Axel","Neon","Pixel","Knight","Ranger","Sniper","Vortex","Rocket","Jet","Nova","Comet","Cosmos","Orbit","Titan","Venom","Steel","Cipher","Echo","Ozone","Virus","Matrix","Core","Mech"];
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function genUsernames(){
+  var st=document.getElementById("unStyle").value;
+  var ct=parseInt(document.getElementById("unCount").value)||5;
+  var na=[];
+  for(var i=0;i<ct;i++){
+    var n="";
+    if(st==="adjective_noun") n=pick(adjWords)+pick(nounWords);
+    else if(st==="gamer_tag") n=pick(adjWords)+(Math.floor(Math.random()*999));
+    else if(st==="random_name"){
+      var s=String.fromCharCode(65+Math.floor(Math.random()*26));
+      var l=3+Math.floor(Math.random()*4);
+      var v="aeiou";var c="bcdfghjklmnpqrstvwxyz";
+      for(var j=0;j<l;j++) n+=j%2===0?c[Math.floor(Math.random()*c.length)]:v[Math.floor(Math.random()*v.length)];
+      n=s+n;
+    }
+    na.push(n);
+  }
+  document.getElementById("unResult").textContent=na.join("\n");
+  window._unText=na.join("\n");
+}
+function copyUN(b){if(!window._unText)return;window.copyFeedback(b,window._unText);}
+  </script>
+</body>
+</html>

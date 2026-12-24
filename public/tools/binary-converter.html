@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Converter - Text to Binary Converter | ToolsHub</title>
+  <meta name="description" content="Free online binary converter. Convert text to binary code and binary to text instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/binary-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Binary Converter - Text to Binary Converter Online","url":"https://kabirmahmud.xyz/tools/binary-converter.html","description":"Free online binary converter. Convert text to binary code and binary to text instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Binary Converter - Text to Binary Converter Online | ToolsHub">
+  <meta property="og:description" content="Free online binary converter. Convert text to binary code and binary to text instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/binary-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Binary%20Converter%20-%20Text%20to%20Binary%20Converter%20Online%20%7C%20ToolsHu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Binary Converter - Text to Binary Converter Online | ToolsHub">
+  <meta name="twitter:description" content="Free online binary converter. Convert text to binary code and binary to text instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Binary%20Converter%20-%20Text%20to%20Binary%20Converter%20Online%20%7C%20ToolsHu">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-code"></i> Binary Converter</h1>
+        <p>Convert text to binary and binary back to text instantly.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="binInput"><i class="fas fa-pen"></i> Input</label>
+          <textarea id="binInput" placeholder="Enter text or binary (e.g. 01001000 01101001)..." rows="5"></textarea>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <button class="tool-btn" onclick="textToBinary()"><i class="fas fa-arrow-right"></i> Text → Binary</button>
+          <button class="tool-btn-outline" onclick="binaryToText()"><i class="fas fa-arrow-left"></i> Binary → Text</button>
+          <button class="tool-btn-outline" onclick="clearBin()"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <div class="form-group">
+          <label for="binOutput"><i class="fas fa-file-lines"></i> Output</label>
+          <textarea id="binOutput" placeholder="Result will appear here..." rows="5" readonly></textarea>
+        </div>
+        <button class="tool-btn" onclick="copyBinOutput(this)"><i class="fas fa-copy"></i> Copy Output</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function textToBinary() {
+      const input = document.getElementById('binInput').value;
+      if (!input) return;
+      const output = Array.from(input).map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+      document.getElementById('binOutput').value = output;
+    }
+    function binaryToText() {
+      const input = document.getElementById('binInput').value.trim();
+      if (!input) return;
+      const bytes = input.split(/\s+/);
+      let output = '';
+      for (const b of bytes) {
+        if (/^[01]+$/.test(b)) output += String.fromCharCode(parseInt(b, 2));
+        else output += b;
+      }
+      document.getElementById('binOutput').value = output;
+    }
+    function clearBin() {
+      document.getElementById('binInput').value = '';
+      document.getElementById('binOutput').value = '';
+    }
+    function copyBinOutput(btn) {
+      const o = document.getElementById('binOutput');
+      if (!o.value) return;
+      window.copyFeedback(btn, o.value);
+    }
+  </script>
+</body>
+</html>

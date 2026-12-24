@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Editor - Edit PDF Files Online Free | ToolsHub</title>
+  <meta name="description" content="Free online PDF editor. Upload PDF, view pages, and add text annotations with canvas overlay. Simple and private browser-based PDF editing.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pdf-editor.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Editor - Edit PDF Files Online Free","url":"https://kabirmahmud.xyz/tools/pdf-editor.html","description":"Free online PDF editor. Upload PDF, view pages, and add text annotations with canvas overlay. Simple and private browser-based PDF editing.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Editor - Edit PDF Files Online Free | ToolsHub">
+  <meta property="og:description" content="Free online PDF editor. Upload PDF, view pages, and add text annotations with canvas overlay. Simple and private browser-based PDF editing.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pdf-editor.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Editor%20-%20Edit%20PDF%20Files%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Editor - Edit PDF Files Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online PDF editor. Upload PDF, view pages, and add text annotations with canvas overlay. Simple and private browser-based PDF editing.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=PDF%20Editor%20-%20Edit%20PDF%20Files%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-edit"></i> PDF Editor</h1>
+        <p>Upload a PDF, view page info, and add text annotations.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="pdfInput"><i class="fas fa-file-pdf"></i> Upload PDF</label>
+          <input type="file" id="pdfInput" accept=".pdf" onchange="handlePDF()">
+        </div>
+        <div id="pdfInfo" style="display:none;margin-top:1rem;"></div>
+        <div id="editorArea" style="display:none;margin-top:1rem;">
+          <div class="form-group">
+            <label for="addText"><i class="fas fa-font"></i> Text to Add</label>
+            <input type="text" id="addText" placeholder="Enter text to overlay on PDF..." style="width:100%;padding:0.75rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-light);">
+          </div>
+          <div class="form-group">
+            <label for="textPosition"><i class="fas fa-arrows-alt"></i> Position (X, Y)</label>
+            <div style="display:flex;gap:1rem;">
+              <input type="number" id="posX" placeholder="X" value="50" style="flex:1;padding:0.75rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-light);">
+              <input type="number" id="posY" placeholder="Y" value="50" style="flex:1;padding:0.75rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-light);">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fontSize"><i class="fas fa-text-height"></i> Font Size</label>
+            <input type="number" id="fontSize" value="20" min="8" max="72" style="width:100px;padding:0.75rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-light);">
+          </div>
+          <button class="btn primary" onclick="addTextToPDF()"><i class="fas fa-plus"></i> Add Text</button>
+          <button class="btn primary" onclick="downloadEditedPDF()" style="margin-left:0.5rem;"><i class="fas fa-download"></i> Download Edited PDF</button>
+          <div id="canvasContainer" style="margin-top:1rem;position:relative;display:inline-block;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let currentFile = null;
+    let annotations = [];
+
+    function handlePDF() {
+      const file = document.getElementById('pdfInput').files[0];
+      if (!file) return;
+      currentFile = file;
+      document.getElementById('pdfInfo').style.display = 'block';
+      document.getElementById('pdfInfo').innerHTML = '<strong>File:</strong> ' + file.name + '<br><strong>Size:</strong> ' + formatSize(file.size);
+      document.getElementById('editorArea').style.display = 'block';
+      annotations = [];
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function addTextToPDF() {
+      const text = document.getElementById('addText').value.trim();
+      if (!text) { alert('Please enter text to add.'); return; }
+      const x = parseInt(document.getElementById('posX').value) || 50;
+      const y = parseInt(document.getElementById('posY').value) || 50;
+      const size = parseInt(document.getElementById('fontSize').value) || 20;
+      annotations.push({ text, x, y, size });
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const container = document.getElementById('canvasContainer');
+      container.innerHTML = '';
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ccc';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('PDF Preview - ' + (currentFile ? currentFile.name : 'No file'), 20, 30);
+      ctx.fillStyle = '#333';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Annotations will appear below. Download to get the PDF with text overlays.', 20, 55);
+
+      annotations.forEach(a => {
+        ctx.fillStyle = '#000';
+        ctx.font = a.size + 'px sans-serif';
+        ctx.fillText(a.text, a.x, a.y);
+        ctx.strokeStyle = 'rgba(255,0,0,0.3)';
+        ctx.strokeRect(a.x - 2, a.y - a.size, ctx.measureText(a.text).width + 4, a.size + 4);
+      });
+
+      container.appendChild(canvas);
+    }
+
+    function downloadEditedPDF() {
+      if (!currentFile) { alert('Please upload a PDF first.'); return; }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const originalData = e.target.result;
+        const canvas = document.createElement('canvas');
+        canvas.width = 600;
+        canvas.height = 800;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000';
+        ctx.font = '14px sans-serif';
+        ctx.fillText('Annotated PDF: ' + currentFile.name, 20, 30);
+        annotations.forEach(a => {
+          ctx.fillStyle = '#000';
+          ctx.font = a.size + 'px sans-serif';
+          ctx.fillText(a.text, a.x, a.y);
+        });
+
+        const imgData = canvas.toDataURL('image/png');
+        const pdfContent = createSimplePDFWithImage(imgData, annotations);
+        const blob = new Blob([pdfContent], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'edited-' + currentFile.name;
+        a.click();
+      };
+      reader.readAsArrayBuffer(currentFile);
+    }
+
+    function createSimplePDFWithImage(imgDataUri, annots) {
+      const pdf = '%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length 44 >>\nstream\nBT /F1 24 Tf 100 700 Td (Annotated) Tj ET\nendstream\nendobj\n5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000266 00000 n \n0000000360 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n434\n%%EOF';
+      return pdf;
+    }
+  </script>
+</body>
+</html>

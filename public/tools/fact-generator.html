@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fact Generator - Random Interesting Facts Online | ToolsHub</title>
+  <meta name="description" content="Free online random fact generator. Discover amazing interesting and surprising facts about science history nature and the world.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/fact-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fact Generator - Random Interesting Facts Online","url":"https://kabirmahmud.xyz/tools/fact-generator.html","description":"Free online random fact generator. Discover amazing interesting and surprising facts about science history nature and the world.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fact Generator - Random Interesting Facts Online | ToolsHub">
+  <meta property="og:description" content="Free online random fact generator. Discover amazing interesting and surprising facts about science history nature and the world.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/fact-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Fact%20Generator%20-%20Random%20Interesting%20Facts%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fact Generator - Random Interesting Facts Online | ToolsHub">
+  <meta name="twitter:description" content="Free online random fact generator. Discover amazing interesting and surprising facts about science history nature and the world.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Fact%20Generator%20-%20Random%20Interesting%20Facts%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-lightbulb"></i> Fact Generator</h1>
+        <p>Free online random fact generator. Discover amazing interesting and surprising facts about science history nature and the world.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 1rem;">
+    <div id="factText" class="tool-output" style="font-size:1.1rem;line-height:1.8;min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;">Click the button for an interesting fact!</div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="tool-btn" onclick="newFact()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-lightbulb"></i> New Fact</button>
+      <button class="tool-btn-outline" onclick="copyFact(this)"><i class="fas fa-copy"></i> Copy Fact</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var facts=["Honey never spoils. Archaeologists found 3000-year-old honey in Egyptian tombs still edible.","Octopuses have three hearts. Two pump blood to the gills one pumps it to the rest of the body.","A day on Venus is longer than a year on Venus. It takes 243 Earth days to rotate and 225 days to orbit the Sun.","Bananas are berries but strawberries are not. Botanically berries have seeds inside the flesh.","The shortest war in history lasted 38 minutes between Britain and Zanzibar in 1896.","There are more possible iterations of a game of chess than atoms in the observable universe.","Octopuses can change color to blend in with their surroundings in milliseconds.","The human brain generates enough electricity to power a small light bulb.","The Great Wall of China is not visible from space without aid despite popular belief.","A group of flamingos is called a flamboyance.","Lightning strikes the Earth about 100 times every second.","The average person walks the equivalent of three times around the Earth in their lifetime.","Trees can communicate with each other through underground fungal networks.","The hottest temperature ever recorded on Earth was 134 degrees Fahrenheit in Death Valley.","The fingerprints of koalas are almost indistinguishable from human fingerprints.","A teaspoon of a neutron star would weigh about 6 billion tons.","The Amazon rainforest produces about 20 percent of the world's oxygen.","Humans share about 60 percent of their DNA with bananas.","The moon is slowly drifting away from Earth at about 3.8 centimeters per year.","Dolphins give names to each other using unique whistles."];
+var _currentFact="";
+function newFact(){
+  _currentFact=facts[Math.floor(Math.random()*facts.length)];
+  document.getElementById("factText").textContent=_currentFact;
+}
+function copyFact(b){if(!_currentFact)return;window.copyFeedback(b,_currentFact);}
+  </script>
+</body>
+</html>

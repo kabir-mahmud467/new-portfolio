@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex Tester - Test Regular Expressions Online | ToolsHub</title>
+  <meta name="description" content="Free online regex tester. Test regular expressions against text with real-time match highlighting.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/regex-tester.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .regex-highlight { padding:1.2rem;background:rgba(0,0,0,0.3);border-radius:var(--radius-sm);border:1px solid var(--glass-border);line-height:1.8;white-space:pre-wrap;word-break:break-word;min-height:100px; }
+    .regex-highlight mark { background:rgba(108,92,231,0.4);color:var(--text-light);border-radius:3px;padding:0 2px; }
+    .regex-info { display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.8rem; }
+    .regex-info span { font-size:0.9rem;color:var(--text-muted); }
+    .regex-info strong { color:var(--text-light); }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Regex Tester - Test Regular Expressions Online","url":"https://kabirmahmud.xyz/tools/regex-tester.html","description":"Free online regex tester. Test regular expressions against text with real-time match highlighting.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Regex Tester - Test Regular Expressions Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online regex tester. Test regular expressions against text with real-time match highlighting.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/regex-tester.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Regex%20Tester%20-%20Test%20Regular%20Expressions%20Online%20%7C%20ToolsHub%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regex Tester - Test Regular Expressions Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online regex tester. Test regular expressions against text with real-time match highlighting.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Regex%20Tester%20-%20Test%20Regular%20Expressions%20Online%20%7C%20ToolsHub%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-code"></i> Regex Tester</h1>
+        <p>Test regular expressions against your text in real-time with match highlighting.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group" style="flex:2;">
+            <label for="regexPattern"><i class="fas fa-code"></i> Regular Expression</label>
+            <input type="text" id="regexPattern" class="glass-input" placeholder="e.g. \d+|[A-Z]\w+" value="\d+">
+          </div>
+          <div class="form-group" style="flex:0 0 auto;">
+            <label>Flags</label>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" id="flagG" checked onchange="testRegex()"> g</label>
+              <label class="checkbox-item"><input type="checkbox" id="flagI" onchange="testRegex()"> i</label>
+              <label class="checkbox-item"><input type="checkbox" id="flagM" onchange="testRegex()"> m</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regexText"><i class="fas fa-pen"></i> Test Text</label>
+          <textarea id="regexText" placeholder="Enter your test text here..." style="min-height:150px;">Hello 123 World 456
+Test ABC def 789</textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-list"></i> Result</label>
+          <div class="regex-highlight" id="regexHighlight"></div>
+          <div class="regex-info">
+            <span>Matches: <strong id="regexCount">0</strong></span>
+            <span>Pattern: <strong id="regexDisplay">/\d+/g</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function testRegex() {
+      const pattern = document.getElementById('regexPattern').value;
+      const text = document.getElementById('regexText').value;
+      const flagG = document.getElementById('flagG').checked;
+      const flagI = document.getElementById('flagI').checked;
+      const flagM = document.getElementById('flagM').checked;
+      const highlight = document.getElementById('regexHighlight');
+      const countEl = document.getElementById('regexCount');
+      const displayEl = document.getElementById('regexDisplay');
+
+      if (!pattern) {
+        highlight.innerHTML = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        countEl.textContent = '0';
+        displayEl.textContent = '//';
+        return;
+      }
+
+      let flags = '';
+      if (flagG) flags += 'g';
+      if (flagI) flags += 'i';
+      if (flagM) flags += 'm';
+
+      displayEl.textContent = '/' + pattern + '/' + flags;
+
+      try {
+        const re = new RegExp(pattern, flags);
+        const matches = text.match(re);
+        const count = matches ? matches.length : 0;
+        countEl.textContent = count;
+
+        if (!flags.includes('g')) {
+          const escText = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          const replaced = escText.replace(re, m => '<mark>' + m.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</mark>');
+          highlight.innerHTML = replaced;
+        } else {
+          const escText = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          const replaced = escText.replace(re, m => '<mark>' + m + '</mark>');
+          highlight.innerHTML = replaced;
+        }
+      } catch (e) {
+        highlight.innerHTML = '<span style="color:#ff6b6b;">Regex Error: ' + e.message + '</span>';
+        countEl.textContent = '0';
+      }
+    }
+
+    document.getElementById('regexPattern').addEventListener('input', testRegex);
+    document.getElementById('regexText').addEventListener('input', testRegex);
+    testRegex();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliment Generator - Generate Random Complime.. | ToolsHub</title>
+  <meta name="description" content="Free online compliment generator. Send or receive random heartfelt compliments. Brighten someone's day with a nice message.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/compliment-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Compliment Generator - Generate Random Compliments Online","url":"https://kabirmahmud.xyz/tools/compliment-generator.html","description":"Free online compliment generator. Send or receive random heartfelt compliments. Brighten someone's day with a nice message.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compliment Generator - Generate Random Compliments Online | ToolsHub">
+  <meta property="og:description" content="Free online compliment generator. Send or receive random heartfelt compliments. Brighten someone's day with a nice message.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/compliment-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Compliment%20Generator%20-%20Generate%20Random%20Compliments%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compliment Generator - Generate Random Compliments Online | ToolsHub">
+  <meta name="twitter:description" content="Free online compliment generator. Send or receive random heartfelt compliments. Brighten someone's day with a nice message.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Compliment%20Generator%20-%20Generate%20Random%20Compliments%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-heart"></i> Compliment Generator</h1>
+        <p>Free online compliment generator. Send or receive random heartfelt compliments. Brighten someone's day with a nice message.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 1rem;">
+    <div id="complimentText" class="tool-output" style="font-size:1.3rem;line-height:1.8;min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;">Click to receive a compliment!</div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="tool-btn" onclick="newCompliment()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-heart"></i> New Compliment</button>
+      <button class="tool-btn-outline" onclick="copyComp(this)"><i class="fas fa-copy"></i> Copy</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var comps=["You are more amazing than you realize.","Your smile lights up any room.","You have a heart of gold.","You are capable of incredible things.","The world is better with you in it.","You are stronger than you know.","Your kindness is a gift to everyone around you.","You are doing better than you think.","You make the people around you better.","Your potential is limitless.","You are wonderfully unique.","You have such a great sense of humor.","Your creativity is inspiring.","You are a true original.","You radiate positive energy.","You matter more than you will ever know.","You are making a difference just by being you.","Your ideas are valuable and worth sharing.","You are surrounded by people who care about you.","Today is a great day to be you."];
+var _currentComp="";
+function newCompliment(){
+  _currentComp=comps[Math.floor(Math.random()*comps.length)];
+  document.getElementById("complimentText").textContent=_currentComp;
+}
+function copyComp(b){if(!_currentComp)return;window.copyFeedback(b,_currentComp);}
+  </script>
+</body>
+</html>

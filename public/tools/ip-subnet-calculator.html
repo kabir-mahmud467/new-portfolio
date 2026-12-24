@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Subnet Calculator - Calculate Subnet Masks a.. | ToolsHub</title>
+  <meta name="description" content="Free online IP subnet calculator. Calculate subnet masks network addresses broadcast addresses and host ranges. Support for CIDR notation and IPv4.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/ip-subnet-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"IP Subnet Calculator - Calculate Subnet Masks and Networks Online","url":"https://kabirmahmud.xyz/tools/ip-subnet-calculator.html","description":"Free online IP subnet calculator. Calculate subnet masks network addresses broadcast addresses and host ranges. Support for CIDR notation and IPv4.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IP Subnet Calculator - Calculate Subnet Masks and Networks Online | ToolsHub">
+  <meta property="og:description" content="Free online IP subnet calculator. Calculate subnet masks network addresses broadcast addresses and host ranges. Support for CIDR notation and IPv4.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/ip-subnet-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=IP%20Subnet%20Calculator%20-%20Calculate%20Subnet%20Masks%20and%20Networks%20O">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IP Subnet Calculator - Calculate Subnet Masks and Networks Online | ToolsHub">
+  <meta name="twitter:description" content="Free online IP subnet calculator. Calculate subnet masks network addresses broadcast addresses and host ranges. Support for CIDR notation and IPv4.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=IP%20Subnet%20Calculator%20-%20Calculate%20Subnet%20Masks%20and%20Networks%20O">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-network-wired"></i> IP Subnet Calculator</h1>
+        <p>Free online IP subnet calculator. Calculate subnet masks network addresses broadcast addresses and host ranges. Support for CIDR notation and IPv4.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label><i class="fas fa-globe"></i> IP Address</label>
+      <input type="text" id="subIP" value="192.168.1.0" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Prefix (CIDR)</label>
+      <input type="number" id="subPrefix" value="24" min="0" max="32" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="calcSub()"><i class="fas fa-calculator"></i> Calculate</button>
+    <button class="tool-btn-outline" onclick="quickSub(24)">/24</button>
+    <button class="tool-btn-outline" onclick="quickSub(16)">/16</button>
+    <button class="tool-btn-outline" onclick="quickSub(8)">/8</button>
+    <button class="tool-btn-outline" onclick="quickSub(30)">/30</button>
+  </div>
+  <div id="subResult" class="tool-output" style="font-size:0.9rem;line-height:1.8;font-family:monospace;"></div>
+  <button class="tool-btn" onclick="copySub(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function quickSub(n){document.getElementById("subPrefix").value=n;calcSub();}
+function calcSub(){
+  var ipStr=document.getElementById("subIP").value.trim();
+  var prefix=parseInt(document.getElementById("subPrefix").value)||24;
+  if(prefix<0||prefix>32){document.getElementById("subResult").textContent="Invalid prefix. Must be between 0 and 32.";window._subText="";return;}
+  var parts=ipStr.split(".");
+  if(parts.length!==4){document.getElementById("subResult").textContent="Invalid IP address.";window._subText="";return;}
+  var ipNum=0;
+  for(var i=0;i<4;i++){
+    var oct=parseInt(parts[i]);
+    if(isNaN(oct)||oct<0||oct>255){document.getElementById("subResult").textContent="Invalid IP octet.";window._subText="";return;}
+    ipNum=(ipNum<<8)+oct;
+  }
+  var mask=~((1<<(32-prefix))-1)>>>0;
+  var network=(ipNum&mask)>>>0;
+  var broadcast=(network|(~mask>>>0))>>>0;
+  var hostMin=prefix<32?network+1:network;
+  var hostMax=prefix<31?broadcast-1:broadcast;
+  var hosts=prefix<31?Math.pow(2,32-prefix)-2:prefix===32?0:2;
+  function toIP(n){return[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".");}
+  var lines=[
+    "Address:         "+ipStr,
+    "Netmask:         "+toIP(mask),
+    "Wildcard:        "+toIP(~mask>>>0),
+    "Network:         "+toIP(network)+"/"+prefix,
+    "Broadcast:       "+toIP(broadcast),
+    "Host Range:      "+toIP(hostMin)+" - "+toIP(hostMax),
+    "Usable Hosts:    "+hosts
+  ];
+  document.getElementById("subResult").textContent=lines.join("\n");
+  window._subText=lines.join("\n");
+}
+function copySub(b){if(!window._subText)return;window.copyFeedback(b,window._subText);}
+  </script>
+</body>
+</html>

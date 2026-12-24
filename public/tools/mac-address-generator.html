@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAC Address Generator - Generate Random MAC Add.. | ToolsHub</title>
+  <meta name="description" content="Free online MAC address generator. Generate random MAC addresses for networking testing and development. Supports various formats and vendor prefixes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/mac-address-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MAC Address Generator - Generate Random MAC Addresses Online","url":"https://kabirmahmud.xyz/tools/mac-address-generator.html","description":"Free online MAC address generator. Generate random MAC addresses for networking testing and development. Supports various formats and vendor prefixes.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAC Address Generator - Generate Random MAC Addresses Online | ToolsHub">
+  <meta property="og:description" content="Free online MAC address generator. Generate random MAC addresses for networking testing and development. Supports various formats and vendor prefixes.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/mac-address-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=MAC%20Address%20Generator%20-%20Generate%20Random%20MAC%20Addresses%20Online">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MAC Address Generator - Generate Random MAC Addresses Online | ToolsHub">
+  <meta name="twitter:description" content="Free online MAC address generator. Generate random MAC addresses for networking testing and development. Supports various formats and vendor prefixes.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=MAC%20Address%20Generator%20-%20Generate%20Random%20MAC%20Addresses%20Online">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-network-wired"></i> MAC Address Generator</h1>
+        <p>Free online MAC address generator. Generate random MAC addresses for networking testing and development. Supports various formats and vendor prefixes.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <div class="form-group" style="flex:1;min-width:200px;">
+      <label>Quantity</label>
+      <input type="number" id="macQty" value="5" min="1" max="50" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="flex:1;min-width:200px;">
+      <label>Format</label>
+      <select id="macFormat" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="colon">XX:XX:XX:XX:XX:XX</option><option value="hyphen">XX-XX-XX-XX-XX-XX</option><option value="dot">XXXX.XXXX.XXXX</option><option value="cisco">XXXX.XXXX.XXXX</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1;min-width:200px;">
+      <label>Case</label>
+      <select id="macCase" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="upper">UPPERCASE</option><option value="lower">lowercase</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Vendor Prefix (optional)</label>
+    <input type="text" id="macPrefix" placeholder="e.g. 00:1A:2B" maxlength="17" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genMAC()"><i class="fas fa-wand-magic"></i> Generate</button>
+  </div>
+  <div class="tool-output" style="overflow-x:auto;">
+    <pre id="macResult" style="font-size:0.85rem;line-height:1.8;color:var(--primary);"></pre>
+  </div>
+  <button class="tool-btn" onclick="copyMAC(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function genMAC(){
+  var qty=parseInt(document.getElementById("macQty").value)||5;
+  var fmt=document.getElementById("macFormat").value;
+  var useCase=document.getElementById("macCase").value;
+  var prefix=document.getElementById("macPrefix").value.trim();
+  var result=[];
+  for(var i=0;i<qty;i++){
+    var mac="";
+    if(prefix){
+      var p=prefix.replace(/[:-]/g,"").replace(".","");
+      if(p.length!==6){continue;}
+      mac=p;
+    }else{mac="";}
+    while(mac.length<12){mac+=Math.floor(Math.random()*16).toString(16);}
+    mac=useCase==="upper"?mac.toUpperCase():mac.toLowerCase();
+    if(fmt==="colon") mac=mac.match(/.{1,2}/g).join(":");
+    else if(fmt==="hyphen") mac=mac.match(/.{1,2}/g).join("-");
+    else if(fmt==="dot"||fmt==="cisco") mac=mac.match(/.{1,4}/g).join(".");
+    result.push(mac);
+  }
+  document.getElementById("macResult").textContent=result.join("\n");
+  window._macText=result.join("\n");
+}
+function copyMAC(b){if(!window._macText)return;window.copyFeedback(b,window._macText);}
+  </script>
+</body>
+</html>

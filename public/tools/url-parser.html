@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Parser - Parse URLs Online | ToolsHub</title>
+  <meta name="description" content="Free online URL parser. Extract protocol, hostname, path, query parameters, hash, port, and auth from any URL. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/url-parser.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"URL Parser - Parse URLs Online","url":"https://kabirmahmud.xyz/tools/url-parser.html","description":"Free online URL parser. Extract protocol, hostname, path, query parameters, hash, port, and auth from any URL. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="URL Parser - Parse URLs Online | ToolsHub">
+  <meta property="og:description" content="Free online URL parser. Extract protocol, hostname, path, query parameters, hash, port, and auth from any URL. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/url-parser.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=URL%20Parser%20-%20Parse%20URLs%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URL Parser - Parse URLs Online | ToolsHub">
+  <meta name="twitter:description" content="Free online URL parser. Extract protocol, hostname, path, query parameters, hash, port, and auth from any URL. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=URL%20Parser%20-%20Parse%20URLs%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-link"></i> URL Parser</h1>
+        <p>Parse any URL and extract protocol, hostname, path, query parameters, and more.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="urlInput"><i class="fas fa-globe"></i> Enter URL</label>
+          <input type="text" id="urlInput" placeholder="https://example.com/page?key=value#section" onkeydown="if(event.key==='Enter')parseURL()" style="width:100%;padding:0.75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:var(--text-light);">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <button onclick="parseURL()" class="btn btn-primary"><i class="fas fa-play"></i> Parse</button>
+        </div>
+        <div id="urlResult" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function parseURL() {
+      const urlStr = document.getElementById('urlInput').value.trim();
+      const resultDiv = document.getElementById('urlResult');
+      try {
+        const url = new URL(urlStr);
+        let html = '<div class="glass-card" style="padding:1rem;">';
+
+        const parts = [
+          { label: 'Protocol', value: url.protocol },
+          { label: 'Hostname', value: url.hostname },
+          { label: 'Port', value: url.port || '(default)' },
+          { label: 'Pathname', value: url.pathname },
+          { label: 'Hash', value: url.hash || '(none)' },
+          { label: 'Origin', value: url.origin },
+          { label: 'Username', value: url.username || '(none)' },
+          { label: 'Password', value: url.password || '(none)' }
+        ];
+
+        html += '<table style="width:100%;border-collapse:collapse;">';
+        for (const part of parts) {
+          html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.05);">';
+          html += '<td style="padding:0.75rem 0.5rem;color:var(--text-muted);font-weight:600;width:120px;">' + part.label + '</td>';
+          html += '<td style="padding:0.75rem 0.5rem;color:var(--text-light);font-family:monospace;">' + escapeHtml(part.value) + '</td>';
+          html += '</tr>';
+        }
+        html += '</table>';
+
+        if (url.searchParams.toString()) {
+          html += '<h3 style="color:var(--text-light);margin:1rem 0 0.5rem;"><i class="fas fa-list"></i> Query Parameters</h3>';
+          html += '<table style="width:100%;border-collapse:collapse;">';
+          html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.1);"><th style="text-align:left;padding:0.5rem;color:var(--text-muted);">Key</th><th style="text-align:left;padding:0.5rem;color:var(--text-muted);">Value</th></tr>';
+          for (const [key, value] of url.searchParams.entries()) {
+            html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.05);">';
+            html += '<td style="padding:0.5rem;color:var(--text-light);font-family:monospace;">' + escapeHtml(key) + '</td>';
+            html += '<td style="padding:0.5rem;color:var(--text-light);font-family:monospace;">' + escapeHtml(value) + '</td>';
+            html += '</tr>';
+          }
+          html += '</table>';
+        }
+
+        html += '</div>';
+        resultDiv.innerHTML = html;
+        resultDiv.style.display = 'block';
+      } catch (e) {
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = '<div class="glass-card" style="padding:1rem;border-left:4px solid #f87171;"><span style="color:#f87171;"><i class="fas fa-times-circle"></i> Invalid URL:</span> <span style="color:var(--text-muted);">' + e.message + '</span></div>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>

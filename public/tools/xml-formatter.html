@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XML Formatter - Pretty Print XML Online | ToolsHub</title>
+  <meta name="description" content="Free online XML formatter. Pretty-print XML with proper indentation and line numbers. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/xml-formatter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"XML Formatter - Pretty Print XML Online","url":"https://kabirmahmud.xyz/tools/xml-formatter.html","description":"Free online XML formatter. Pretty-print XML with proper indentation and line numbers. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XML Formatter - Pretty Print XML Online | ToolsHub">
+  <meta property="og:description" content="Free online XML formatter. Pretty-print XML with proper indentation and line numbers. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/xml-formatter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=XML%20Formatter%20-%20Pretty%20Print%20XML%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XML Formatter - Pretty Print XML Online | ToolsHub">
+  <meta name="twitter:description" content="Free online XML formatter. Pretty-print XML with proper indentation and line numbers. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=XML%20Formatter%20-%20Pretty%20Print%20XML%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-code"></i> XML Formatter</h1>
+        <p>Pretty-print XML with proper indentation and line numbers.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="xmlInput"><i class="fas fa-pen"></i> Enter XML</label>
+          <textarea id="xmlInput" placeholder="Paste your XML here..." style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="formatXML()" class="btn btn-primary"><i class="fas fa-indent"></i> Format</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="xmlOutput"><i class="fas fa-output"></i> Formatted Output</label>
+          <textarea id="xmlOutput" readonly style="font-family:monospace;min-height:300px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function formatXML() {
+      const input = document.getElementById('xmlInput').value;
+      let formatted = '';
+      let indent = 0;
+      const lines = input
+        .replace(/>\s*</g, '>\n<')
+        .split('\n');
+      for (let line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        if (/^<\//.test(trimmed)) indent--;
+        const isSingleTag = /^<[^>]*\/>$/.test(trimmed);
+        const isSelfClosing = /^<\?/.test(trimmed) || /^<!/.test(trimmed);
+        if (!isSingleTag && !isSelfClosing) {
+          formatted += '  '.repeat(Math.max(0, indent)) + trimmed + '\n';
+          if (/^<[^\/>]*[^\/]>$/.test(trimmed) && !/^<\?/.test(trimmed) && !/^<!/.test(trimmed)) indent++;
+        } else {
+          formatted += '  '.repeat(Math.max(0, indent)) + trimmed + '\n';
+        }
+      }
+      const numbered = formatted.split('\n').map((l, i) => {
+        const lineNum = String(i + 1).padStart(3, ' ');
+        return lineNum + ': ' + l;
+      }).join('\n');
+      document.getElementById('xmlOutput').value = numbered;
+    }
+
+    function clearAll() {
+      document.getElementById('xmlInput').value = '';
+      document.getElementById('xmlOutput').value = '';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('xmlOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

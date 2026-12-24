@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Quiz - Random Trivia Questions Quiz Online | ToolsHub</title>
+  <meta name="description" content="Free online trivia quiz. Answer random general knowledge questions on history science geography and more. Multiple choice format with score tracking.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/trivia-quiz.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Trivia Quiz - Random Trivia Questions Quiz Online","url":"https://kabirmahmud.xyz/tools/trivia-quiz.html","description":"Free online trivia quiz. Answer random general knowledge questions on history science geography and more. Multiple choice format with score tracking.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trivia Quiz - Random Trivia Questions Quiz Online | ToolsHub">
+  <meta property="og:description" content="Free online trivia quiz. Answer random general knowledge questions on history science geography and more. Multiple choice format with score tracking.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/trivia-quiz.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Trivia%20Quiz%20-%20Random%20Trivia%20Questions%20Quiz%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trivia Quiz - Random Trivia Questions Quiz Online | ToolsHub">
+  <meta name="twitter:description" content="Free online trivia quiz. Answer random general knowledge questions on history science geography and more. Multiple choice format with score tracking.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Trivia%20Quiz%20-%20Random%20Trivia%20Questions%20Quiz%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-question-circle"></i> Trivia Quiz</h1>
+        <p>Free online trivia quiz. Answer random general knowledge questions on history science geography and more. Multiple choice format with score tracking.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div id="triviaStart" style="text-align:center;padding:2rem 0;">
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;">Test your knowledge with random trivia questions!</p>
+    <button class="tool-btn" onclick="loadTrivia()"><i class="fas fa-play"></i> Start Quiz</button>
+  </div>
+  <div id="triviaGame" style="display:none;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:0.9rem;color:var(--text-muted);">
+      <span>Question <span id="triviaNum">1</span>/<span id="triviaTotal">10</span></span>
+      <span>Score: <span id="triviaScore">0</span></span>
+    </div>
+    <div id="triviaQuestion" style="margin-bottom:1.5rem;font-size:1.1rem;line-height:1.6;"></div>
+    <div id="triviaOptions" style="display:grid;gap:0.5rem;"></div>
+    <div id="triviaFeedback" style="margin-top:1rem;text-align:center;font-weight:600;"></div>
+    <div style="margin-top:1.5rem;text-align:center;">
+      <button class="tool-btn-outline" onclick="nextTrivia()" id="triviaNextBtn" style="display:none;"><i class="fas fa-arrow-right"></i> Next</button>
+    </div>
+  </div>
+  <div id="triviaEnd" style="display:none;text-align:center;padding:2rem 0;"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var triviaData=[],triviaIdx=0,triviaScore=0;
+var triviaQuestions=[{"q":"What planet is known as the Red Planet?","o":["Mars","Venus","Jupiter","Saturn"],"a":0},
+  {"q":"What is the largest ocean on Earth?","o":["Atlantic","Indian","Pacific","Arctic"],"a":2},
+  {"q":"In what year did World War II end?","o":["1943","1944","1945","1946"],"a":2},
+  {"q":"What is the chemical symbol for gold?","o":["Au","Ag","Go","Gd"],"a":0},
+  {"q":"Who wrote 'Romeo and Juliet'?","o":["Dickens","Shakespeare","Hemingway","Austen"],"a":1},
+  {"q":"What is the capital of Japan?","o":["Seoul","Beijing","Bangkok","Tokyo"],"a":3},
+  {"q":"What is the fastest land animal?","o":["Lion","Cheetah","Leopard","Horse"],"a":1},
+  {"q":"What is the square root of 144?","o":["10","11","12","13"],"a":2},
+  {"q":"Which element is a liquid at room temperature?","o":["Oxygen","Mercury","Helium","Carbon"],"a":1},
+  {"q":"What is the largest mammal?","o":["Elephant","Blue Whale","Giraffe","Hippopotamus"],"a":1},
+  {"q":"What language is spoken in Brazil?","o":["Spanish","Portuguese","French","English"],"a":1},
+  {"q":"How many sides does a hexagon have?","o":["4","5","6","8"],"a":2},
+  {"q":"Who painted the Mona Lisa?","o":["Michelangelo","Leonardo da Vinci","Raphael","Donatello"],"a":1},
+  {"q":"What is the smallest continent?","o":["Europe","Antarctica","Australia","South America"],"a":2},
+  {"q":"What gas do plants absorb from the atmosphere?","o":["Oxygen","Nitrogen","Carbon Dioxide","Hydrogen"],"a":2}];
+function loadTrivia(){
+  triviaData=[...triviaQuestions].sort(function(){return Math.random()-0.5}).slice(0,10);
+  triviaIdx=0;triviaScore=0;
+  document.getElementById("triviaStart").style.display="none";
+  document.getElementById("triviaEnd").style.display="none";
+  document.getElementById("triviaGame").style.display="block";
+  showTrivia();
+}
+function showTrivia(){
+  if(triviaIdx>=triviaData.length){endTrivia();return;}
+  var q=triviaData[triviaIdx];
+  document.getElementById("triviaNum").textContent=triviaIdx+1;
+  document.getElementById("triviaTotal").textContent=triviaData.length;
+  document.getElementById("triviaQuestion").textContent=q.q;
+  var optDiv=document.getElementById("triviaOptions");
+  optDiv.innerHTML="";
+  q.o.forEach(function(o,i){
+    var btn=document.createElement("button");
+    btn.className="tool-btn-outline";
+    btn.textContent=o;
+    btn.style.margin="0";btn.style.width="100%";
+    btn.onclick=function(){answerTrivia(i);};
+    optDiv.appendChild(btn);
+  });
+  document.getElementById("triviaFeedback").textContent="";
+  document.getElementById("triviaNextBtn").style.display="none";
+}
+function answerTrivia(idx){
+  var q=triviaData[triviaIdx];
+  var btns=document.getElementById("triviaOptions").children;
+  for(var i=0;i<btns.length;i++){btns[i].disabled=true;}
+  if(idx===q.a){btns[idx].style.borderColor="#00b894";btns[idx].style.color="#00b894";triviaScore++;document.getElementById("triviaScore").textContent=triviaScore;document.getElementById("triviaFeedback").textContent="✓ Correct!";document.getElementById("triviaFeedback").style.color="#00b894";}
+  else{btns[idx].style.borderColor="#e17055";btns[idx].style.color="#e17055";btns[q.a].style.borderColor="#00b894";btns[q.a].style.color="#00b894";document.getElementById("triviaFeedback").textContent="✗ Incorrect. The answer is: "+q.o[q.a];document.getElementById("triviaFeedback").style.color="#e17055";}
+  document.getElementById("triviaNextBtn").style.display="inline-flex";
+}
+function nextTrivia(){triviaIdx++;showTrivia();}
+function endTrivia(){
+  document.getElementById("triviaGame").style.display="none";
+  document.getElementById("triviaEnd").style.display="block";
+  var pct=Math.round((triviaScore/triviaData.length)*100);
+  var grade=pct>=80?"Great job!":pct>=60?"Good effort!":pct>=40?"Not bad!":"Keep practicing!";
+  document.getElementById("triviaEnd").innerHTML='<i class="fas fa-trophy" style="font-size:3rem;color:#fdcb6e;margin-bottom:1rem;display:block;"></i><h2>Quiz Complete!</h2><p style="font-size:1.5rem;font-weight:700;color:var(--primary);">'+triviaScore+"/"+triviaData.length+"</p><p>"+grade+"</p><button class="tool-btn" onclick="resetTrivia()" style="margin-top:1rem;"><i class="fas fa-redo"></i> Play Again</button>";
+}
+function resetTrivia(){
+  document.getElementById("triviaEnd").style.display="none";
+  document.getElementById("triviaStart").style.display="block";
+}
+  </script>
+</body>
+</html>

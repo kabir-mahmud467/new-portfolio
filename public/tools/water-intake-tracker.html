@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Intake Tracker - Stay Hydrated | ToolsHub</title>
+  <meta name="description" content="Free water intake tracker with daily goals, reminders, and history. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/water-intake-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Water Intake Tracker","url":"https://kabirmahmud.xyz/tools/water-intake-tracker.html","description":"Free water intake tracker with daily goals and reminders.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Water Intake Tracker - Stay Hydrated | ToolsHub">
+  <meta property="og:description" content="Free water intake tracker. All data stays in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/water-intake-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/2196f3/ffffff?text=Water%20Intake%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .wt-app{max-width:500px;margin:0 auto;text-align:center}
+    .wt-glass{width:200px;height:280px;border:4px solid var(--border);border-radius:0 0 40px 40px;margin:0 auto 1.5rem;position:relative;overflow:hidden}
+    .wt-glass-fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,#2196f3,#42a5f5);transition:height .5s;border-radius:0 0 36px 36px}
+    .wt-glass-text{position:absolute;bottom:50%;left:50%;transform:translate(-50%,50%);font-size:1.8rem;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+    .wt-glass-ml{position:absolute;bottom:calc(50% - 30px);left:50%;transform:translateX(-50%);font-size:.75rem;color:rgba(255,255,255,.8)}
+    .wt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .wt-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem .5rem}
+    .wt-stat-val{font-size:1.2rem;font-weight:800;color:#2196f3}
+    .wt-stat-label{font-size:.65rem;color:var(--text-muted);margin-top:.25rem}
+    .wt-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .wt-btn{padding:1rem;border:none;border-radius:12px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;min-height:52px;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    .wt-btn-add{background:#2196f3;color:#fff}
+    .wt-btn-add:hover{background:#1976d2}
+    .wt-btn-undo{background:rgba(255,255,255,.1);color:var(--text-muted);border:1px solid var(--border)}
+    .wt-btn-undo:hover{border-color:#2196f3;color:#2196f3}
+    .wt-custom{display:flex;gap:.5rem;margin-bottom:1.5rem}
+    .wt-custom input{flex:1;padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;min-height:44px;text-align:center}
+    .wt-custom input:focus{outline:none;border-color:#2196f3}
+    .wt-custom button{padding:.6rem 1rem;border:none;border-radius:8px;background:#2196f3;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;min-height:44px}
+    .wt-history{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .wt-history h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.75rem;text-align:left}
+    .wt-day{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.8rem}
+    .wt-day:last-child{border-bottom:none}
+    .wt-day-date{color:var(--text-muted)}
+    .wt-day-amt{font-weight:700;color:#2196f3}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-droplet"></i> Water Intake Tracker</h1>
+        <p>Track your daily water intake and stay hydrated.</p>
+      </div>
+      <div class="wt-app">
+        <div class="wt-glass fade-in fade-in-delay-1">
+          <div class="wt-glass-fill" id="glassFill" style="height:0%"></div>
+          <div class="wt-glass-text" id="glassText">0%</div>
+          <div class="wt-glass-ml" id="glassMl">0 ml</div>
+        </div>
+        <div class="wt-stats fade-in fade-in-delay-1">
+          <div class="wt-stat"><div class="wt-stat-val" id="todayMl">0 ml</div><div class="wt-stat-label">Today</div></div>
+          <div class="wt-stat"><div class="wt-stat-val" id="goalMl">2000 ml</div><div class="wt-stat-label">Goal</div></div>
+          <div class="wt-stat"><div class="wt-stat-val" id="glasses">0</div><div class="wt-stat-label">Glasses</div></div>
+        </div>
+        <div class="wt-btns fade-in fade-in-delay-2">
+          <button class="wt-btn wt-btn-add" onclick="addWater(250)"><i class="fas fa-glass-water"></i> +250 ml</button>
+          <button class="wt-btn wt-btn-add" onclick="addWater(500)"><i class="fas fa-bottle-water"></i> +500 ml</button>
+          <button class="wt-btn wt-btn-add" onclick="addWater(1000)"><i class="fas fa-jug-detergent"></i> +1000 ml</button>
+          <button class="wt-btn wt-btn-undo" onclick="undoLast()"><i class="fas fa-rotate-left"></i> Undo</button>
+        </div>
+        <div class="wt-custom fade-in fade-in-delay-2">
+          <input type="number" id="customMl" placeholder="Custom ml" min="1" max="5000">
+          <button onclick="addCustom()"><i class="fas fa-plus"></i> Add</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+          <h4 style="font-size:.85rem;font-weight:700;color:var(--text);margin:0;text-align:left">Last 7 Days</h4>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <label style="font-size:.7rem;color:var(--text-muted)">Goal:</label>
+            <input type="number" id="goalInput" value="2000" min="500" max="5000" style="width:70px;padding:.3rem;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.8rem;text-align:center" onchange="saveGoal()">
+          </div>
+        </div>
+        <div class="wt-history fade-in fade-in-delay-3" id="history"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const today=new Date().toISOString().split('T')[0];
+    let data=JSON.parse(localStorage.getItem('wt-data')||'{}');
+    if(!data.logs)data.logs={};if(!data.goal)data.goal=2000;
+    document.getElementById('goalInput').value=data.goal;
+
+    function save(){localStorage.setItem('wt-data',JSON.stringify(data))}
+    function saveGoal(){data.goal=parseInt(document.getElementById('goalInput').value)||2000;save();render()}
+
+    function addWater(ml){
+      if(!data.logs[today])data.logs[today]={entries:[],total:0};
+      data.logs[today].entries.push({ml,time:Date.now()});
+      data.logs[today].total+=ml;save();render();
+    }
+
+    function undoLast(){
+      if(!data.logs[today]||!data.logs[today].entries.length)return;
+      const last=data.logs[today].entries.pop();
+      data.logs[today].total-=last.ml;if(data.logs[today].total<0)data.logs[today].total=0;
+      save();render();
+    }
+
+    function addCustom(){
+      const ml=parseInt(document.getElementById('customMl').value);
+      if(ml>0&&ml<=5000){addWater(ml);document.getElementById('customMl').value=''}
+    }
+
+    function render(){
+      const todayTotal=data.logs[today]?data.logs[today].total:0;
+      const pct=Math.min(100,Math.round(todayTotal/data.goal*100));
+      document.getElementById('glassFill').style.height=pct+'%';
+      document.getElementById('glassText').textContent=pct+'%';
+      document.getElementById('glassMl').textContent=todayTotal+' ml';
+      document.getElementById('todayMl').textContent=todayTotal+' ml';
+      document.getElementById('goalMl').textContent=data.goal+' ml';
+      document.getElementById('glasses').textContent=Math.round(todayTotal/250);
+
+      let html='';const days=[];
+      for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];const dayName=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});const amt=data.logs[ds]?data.logs[ds].total:0;days.push({date:dayName,amt})}
+      days.forEach(d=>{
+        html+='<div class="wt-day"><span class="wt-day-date">'+d.date+'</span><span class="wt-day-amt">'+d.amt+' ml</span></div>'
+      });
+      document.getElementById('history').innerHTML='<h4>Last 7 Days</h4>'+html;
+    }
+    render();
+  </script>
+</body>
+</html>

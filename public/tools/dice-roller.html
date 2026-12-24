@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dice Roller - Virtual Dice Roll Simulator Online | ToolsHub</title>
+  <meta name="description" content="Free online dice roller simulator. Roll D4, D6, D8, D10, D12, D20, and D100 dice. Perfect for tabletop RPGs, board games, and probability experiments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/dice-roller.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dice Roller - Virtual Dice Roll Simulator Online","url":"https://kabirmahmud.xyz/tools/dice-roller.html","description":"Free online dice roller simulator. Roll D4, D6, D8, D10, D12, D20, and D100 dice. Perfect for tabletop RPGs, board games, and probability experiments.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dice Roller - Virtual Dice Roll Simulator Online | ToolsHub">
+  <meta property="og:description" content="Free online dice roller simulator. Roll D4, D6, D8, D10, D12, D20, and D100 dice. Perfect for tabletop RPGs, board games, and probability experiments.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/dice-roller.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Dice%20Roller%20-%20Virtual%20Dice%20Roll%20Simulator%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dice Roller - Virtual Dice Roll Simulator Online | ToolsHub">
+  <meta name="twitter:description" content="Free online dice roller simulator. Roll D4, D6, D8, D10, D12, D20, and D100 dice. Perfect for tabletop RPGs, board games, and probability experiments.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Dice%20Roller%20-%20Virtual%20Dice%20Roll%20Simulator%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-dice-d20"></i> Dice Roller</h1>
+        <p>Free online dice roller simulator. Roll D4, D6, D8, D10, D12, D20, and D100 dice. Perfect for tabletop RPGs, board games, and probability experiments.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:1rem 1rem;">
+    <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+      <label style="color:var(--text-muted);font-size:1rem;">Dice Type:</label>
+      <select id="diceType" style="padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-size:1rem;">
+        <option value="4">D4</option>
+        <option value="6">D6</option>
+        <option value="8">D8</option>
+        <option value="10">D10</option>
+        <option value="12">D12</option>
+        <option value="20" selected>D20</option>
+        <option value="100">D100</option>
+      </select>
+      <label style="color:var(--text-muted);font-size:1rem;">Number of Dice:</label>
+      <input type="number" id="diceCount" value="1" min="1" max="20" style="width:4rem;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);text-align:center;font-size:1rem;" />
+    </div>
+    <div id="diceResults" style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;min-height:80px;"></div>
+    <div id="diceTotal" style="font-size:2rem;font-weight:700;margin-bottom:1.5rem;color:var(--primary);display:none;"></div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <button class="tool-btn" onclick="rollDice()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-dice"></i> Roll Dice</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function rollDice() {
+  var sides = parseInt(document.getElementById("diceType").value);
+  var count = parseInt(document.getElementById("diceCount").value) || 1;
+  if (count < 1) count = 1;
+  if (count > 20) count = 20;
+  var container = document.getElementById("diceResults");
+  var totalEl = document.getElementById("diceTotal");
+  container.innerHTML = "";
+  var total = 0;
+  var diceFaces = {4:"d4",6:"⬢",8:"d8",10:"d10",12:"d12",20:"d20",100:"d100"};
+  for (var i = 0; i < count; i++) {
+    var value = Math.floor(Math.random() * sides) + 1;
+    total += value;
+    var die = document.createElement("div");
+    die.style.cssText = "width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:rgba(108,92,231,0.15);border:2px solid var(--primary);border-radius:12px;font-size:1.5rem;font-weight:700;color:var(--text-light);animation:fadeIn 0.3s ease;";
+    die.textContent = value;
+    container.appendChild(die);
+  }
+  if (count > 1) {
+    totalEl.style.display = "block";
+    totalEl.textContent = "Total: " + total;
+  } else {
+    totalEl.style.display = "none";
+  }
+}
+  </script>
+</body>
+</html>

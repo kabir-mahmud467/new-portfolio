@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online image resizer. Resize images to custom dimensions or percentage. Client-side only.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/image-resizer.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Resizer - ToolsHub","url":"https://kabirmahmud.xyz/tools/image-resizer.html","description":"Free online image resizer. Resize images to custom dimensions or percentage. Client-side only.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image Resizer - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online image resizer. Resize images to custom dimensions or percentage. Client-side only.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/image-resizer.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20Resizer%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Resizer - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online image resizer. Resize images to custom dimensions or percentage. Client-side only.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20Resizer%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-expand-arrows-alt"></i> Image Resizer</h1>
+        <p>Resize images to exact dimensions or by percentage. Download the result.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-image"></i> Upload Image</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="imageInput" accept="image/*" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose an image...</span>
+            <button class="file-input-browse" onclick="document.getElementById('imageInput').click()">Browse</button>
+          </div>
+        </div>
+        <div class="tool-form-group" id="previewContainer" style="display:none;">
+          <label class="tool-label">Preview</label>
+          <div class="image-preview-container">
+            <img id="preview" class="tool-image-preview" alt="Preview">
+          </div>
+        </div>
+        <div id="controls" style="display:none;">
+          <div class="tool-form-row">
+            <div class="mode-selector">
+              <label class="tool-label">Mode</label>
+              <select id="modeSelect" class="tool-select">
+                <option value="exact">Exact Dimensions</option>
+                <option value="percentage">Percentage</option>
+              </select>
+            </div>
+          </div>
+          <div id="exactControls">
+            <div class="tool-form-row">
+              <div class="tool-form-group" style="flex:1;">
+                <label class="tool-label">Width (px)</label>
+                <input type="number" id="widthInput" class="tool-input" min="1" value="800">
+              </div>
+              <div class="tool-form-group" style="flex:1;">
+                <label class="tool-label">Height (px)</label>
+                <input type="number" id="heightInput" class="tool-input" min="1" value="600">
+              </div>
+            </div>
+            <div class="tool-form-group">
+              <label class="tool-checkbox">
+                <input type="checkbox" id="aspectRatio" checked>
+                <span class="checkmark"></span>
+                Maintain aspect ratio
+              </label>
+            </div>
+            <div class="tool-form-group">
+              <label class="tool-label">Preset Sizes</label>
+              <div class="preset-grid">
+                <button class="tool-btn preset-btn" data-w="640" data-h="480">640×480</button>
+                <button class="tool-btn preset-btn" data-w="800" data-h="600">800×600</button>
+                <button class="tool-btn preset-btn" data-w="1024" data-h="768">1024×768</button>
+                <button class="tool-btn preset-btn" data-w="1280" data-h="720">1280×720</button>
+                <button class="tool-btn preset-btn" data-w="1920" data-h="1080">1920×1080</button>
+                <button class="tool-btn preset-btn" data-w="2560" data-h="1440">2560×1440</button>
+              </div>
+            </div>
+          </div>
+          <div id="percentageControls" style="display:none;">
+            <div class="tool-form-group">
+              <label class="tool-label">Scale (%)</label>
+              <input type="number" id="percentageInput" class="tool-input" min="1" max="500" value="50">
+            </div>
+          </div>
+          <div class="tool-form-row">
+            <div class="tool-form-group" style="flex:1;">
+              <label class="tool-label">Format</label>
+              <select id="formatSelect" class="tool-select">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+            <div class="tool-form-group" id="qualityGroup" style="flex:1;display:none;">
+              <label class="tool-label">Quality</label>
+              <input type="range" id="qualitySlider" class="tool-slider" min="10" max="100" value="92">
+              <span id="qualityValue" class="tool-slider-value">92%</span>
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <button id="resizeBtn" class="tool-btn tool-btn-primary"><i class="fas fa-expand-arrows-alt"></i> Resize Image</button>
+          </div>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">Resized Image</label>
+            <div class="image-preview-container">
+              <img id="resultPreview" class="tool-image-preview" alt="Resized">
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <p id="resultInfo" class="tool-info-text"></p>
+          </div>
+          <div class="tool-form-group">
+            <button id="downloadBtn" class="tool-btn tool-btn-primary"><i class="fas fa-download"></i> Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const imgInput = document.getElementById('imageInput');
+      const preview = document.getElementById('preview');
+      const previewContainer = document.getElementById('previewContainer');
+      const controls = document.getElementById('controls');
+      const modeSelect = document.getElementById('modeSelect');
+      const exactControls = document.getElementById('exactControls');
+      const percentageControls = document.getElementById('percentageControls');
+      const widthInput = document.getElementById('widthInput');
+      const heightInput = document.getElementById('heightInput');
+      const aspectRatioChk = document.getElementById('aspectRatio');
+      const percentageInput = document.getElementById('percentageInput');
+      const formatSelect = document.getElementById('formatSelect');
+      const qualitySlider = document.getElementById('qualitySlider');
+      const qualityGroup = document.getElementById('qualityGroup');
+      const qualityValue = document.getElementById('qualityValue');
+      const resizeBtn = document.getElementById('resizeBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const resultPreview = document.getElementById('resultPreview');
+      const resultInfo = document.getElementById('resultInfo');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      let originalImg = null;
+      let originalFile = null;
+      let originalWidth = 0;
+      let originalHeight = 0;
+      let blobUrl = null;
+
+      imgInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        originalFile = file;
+        filePlaceholder.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          const img = new Image();
+          img.onload = function(){
+            originalImg = img;
+            originalWidth = img.naturalWidth;
+            originalHeight = img.naturalHeight;
+            preview.src = ev.target.result;
+            previewContainer.style.display = 'block';
+            controls.style.display = 'block';
+            widthInput.value = originalWidth;
+            heightInput.value = originalHeight;
+            resultContainer.style.display = 'none';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      modeSelect.addEventListener('change', function(){
+        if(this.value === 'exact'){
+          exactControls.style.display = 'block';
+          percentageControls.style.display = 'none';
+        } else {
+          exactControls.style.display = 'none';
+          percentageControls.style.display = 'block';
+        }
+      });
+
+      formatSelect.addEventListener('change', function(){
+        qualityGroup.style.display = (this.value === 'jpeg' || this.value === 'webp') ? 'block' : 'none';
+      });
+
+      qualitySlider.addEventListener('input', function(){
+        qualityValue.textContent = this.value + '%';
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          widthInput.value = this.dataset.w;
+          heightInput.value = this.dataset.h;
+          if(aspectRatioChk.checked){
+            const ratio = originalWidth / originalHeight;
+            const newW = parseInt(this.dataset.w);
+            const newH = parseInt(this.dataset.h);
+            if(newW / newH > ratio){
+              heightInput.value = Math.round(newW / ratio);
+            } else {
+              widthInput.value = Math.round(newH * ratio);
+            }
+          }
+        });
+      });
+
+      let aspectLock = false;
+      let aspectInitial = 1;
+
+      widthInput.addEventListener('input', function(){
+        if(aspectRatioChk.checked && !aspectLock && originalWidth > 0){
+          aspectLock = true;
+          const w = parseInt(this.value) || 1;
+          heightInput.value = Math.round(w / (originalWidth / originalHeight));
+          aspectLock = false;
+        }
+      });
+
+      heightInput.addEventListener('input', function(){
+        if(aspectRatioChk.checked && !aspectLock && originalWidth > 0){
+          aspectLock = true;
+          const h = parseInt(this.value) || 1;
+          widthInput.value = Math.round(h * (originalWidth / originalHeight));
+          aspectLock = false;
+        }
+      });
+
+      aspectRatioChk.addEventListener('change', function(){
+        if(this.checked && originalWidth > 0){
+          aspectInitial = originalWidth / originalHeight;
+        }
+      });
+
+      function resize(){
+        if(!originalImg) return;
+        let w, h;
+        if(modeSelect.value === 'exact'){
+          w = parseInt(widthInput.value) || originalWidth;
+          h = parseInt(heightInput.value) || originalHeight;
+        } else {
+          const pct = parseInt(percentageInput.value) || 100;
+          w = Math.round(originalWidth * pct / 100);
+          h = Math.round(originalHeight * pct / 100);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(originalImg, 0, 0, w, h);
+        const format = formatSelect.value;
+        let mimeType = 'image/png';
+        let ext = 'png';
+        if(format === 'jpeg'){ mimeType = 'image/jpeg'; ext = 'jpg'; }
+        else if(format === 'webp'){ mimeType = 'image/webp'; ext = 'webp'; }
+        const quality = (format === 'jpeg' || format === 'webp') ? parseInt(qualitySlider.value) / 100 : undefined;
+        canvas.toBlob(function(blob){
+          if(blobUrl) URL.revokeObjectURL(blobUrl);
+          blobUrl = URL.createObjectURL(blob);
+          resultPreview.src = blobUrl;
+          resultInfo.textContent = `Size: ${w} × ${h} px | Format: ${format.toUpperCase()} | File size: ${(blob.size / 1024).toFixed(1)} KB`;
+          resultContainer.style.display = 'block';
+          resultContainer.scrollIntoView({behavior:'smooth',block:'start'});
+          downloadBtn.onclick = function(){
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `resized_${w}x${h}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+        }, mimeType, quality);
+      }
+
+      resizeBtn.addEventListener('click', resize);
+
+      document.querySelectorAll('.preset-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(modeSelect.value !== 'exact'){ modeSelect.value = 'exact'; modeSelect.dispatchEvent(new Event('change')); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

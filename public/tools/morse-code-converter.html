@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morse Code Converter - Text to Morse Code Audio | ToolsHub</title>
+  <meta name="description" content="Free online Morse code converter. Convert text to Morse code and decode Morse code back to text with audio playback.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/morse-code-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Morse Code Converter - Text to Morse Code Audio","url":"https://kabirmahmud.xyz/tools/morse-code-converter.html","description":"Free online Morse code converter. Convert text to Morse code and decode Morse code back to text with audio playback.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Morse Code Converter - Text to Morse Code Audio | ToolsHub">
+  <meta property="og:description" content="Free online Morse code converter. Convert text to Morse code and decode Morse code back to text with audio playback.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/morse-code-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Morse%20Code%20Converter%20-%20Text%20to%20Morse%20Code%20Audio%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Morse Code Converter - Text to Morse Code Audio | ToolsHub">
+  <meta name="twitter:description" content="Free online Morse code converter. Convert text to Morse code and decode Morse code back to text with audio playback.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Morse%20Code%20Converter%20-%20Text%20to%20Morse%20Code%20Audio%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-circle"></i> Morse Code Converter</h1>
+        <p>Convert text to Morse code and Morse code back to text with audio playback.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="checkbox-group" style="justify-content:center;margin-bottom:1.5rem;">
+          <label class="checkbox-item"><input type="radio" name="direction" value="toMorse" checked onchange="convert()"> <i class="fas fa-arrow-right"></i> Text to Morse</label>
+          <label class="checkbox-item"><input type="radio" name="direction" value="toText" onchange="convert()"> <i class="fas fa-arrow-left"></i> Morse to Text</label>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-pencil"></i> Input</label>
+          <textarea id="morseInput" class="glass-input" placeholder="Enter text or Morse code..." style="min-height:120px;">SOS</textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-file-alt"></i> Output</label>
+          <textarea id="morseOutput" class="glass-input" readonly style="min-height:120px;"></textarea>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+            <button class="tool-btn" onclick="playMorse()" style="flex:1;justify-content:center;"><i class="fas fa-play"></i> Play Audio</button>
+            <button class="tool-btn tool-btn-outline" onclick="copyMorse()" style="flex:1;justify-content:center;"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const morseMap = {
+      'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+      'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+      'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+      'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+      'Y': '-.--', 'Z': '--..',
+      '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+      '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+      '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--',
+      '/': '-..-.', '(': '-.--.', ')': '-.--.-', '&': '.-...', ':': '---...',
+      ';': '-.-.-.', '=': '-...-', '+': '.-.-.', '-': '-....-', '_': '..--.-',
+      '"': '.-..-.', '$': '...-..-', '@': '.--.-.', ' ': '/'
+    };
+
+    const reverseMorse = {};
+    for (const [k, v] of Object.entries(morseMap)) {
+      if (k !== ' ') reverseMorse[v] = k;
+    }
+
+    let audioCtx = null;
+
+    const morseInput = document.getElementById('morseInput');
+    const morseOutput = document.getElementById('morseOutput');
+
+    function getDirection() {
+      return document.querySelector('input[name="direction"]:checked').value;
+    }
+
+    function convert() {
+      const input = morseInput.value;
+      const direction = getDirection();
+
+      if (!input.trim()) { morseOutput.value = ''; return; }
+
+      if (direction === 'toMorse') {
+        const upper = input.toUpperCase();
+        let result = '';
+        for (const ch of upper) {
+          if (morseMap[ch]) {
+            result += morseMap[ch] + ' ';
+          } else if (ch === ' ') {
+            result += '/ ';
+          }
+        }
+        morseOutput.value = result.trim();
+      } else {
+        const words = input.split('/');
+        let result = '';
+        for (const word of words) {
+          const letters = word.trim().split(/\s+/);
+          for (const letter of letters) {
+            if (reverseMorse[letter]) {
+              result += reverseMorse[letter];
+            }
+          }
+          result += ' ';
+        }
+        morseOutput.value = result.trim();
+      }
+    }
+
+    function playMorse() {
+      const morse = getDirection() === 'toMorse' ? morseOutput.value : morseInput.value;
+      if (!morse.trim()) return;
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      const dotLen = 0.08;
+      const dashLen = dotLen * 3;
+      const gap = dotLen;
+      const letterGap = dotLen * 3;
+      const wordGap = dotLen * 7;
+      const freq = 700;
+
+      let time = audioCtx.currentTime;
+
+      for (const ch of morse) {
+        if (ch === '.') {
+          playTone(time, dotLen, freq);
+          time += dotLen + gap;
+        } else if (ch === '-') {
+          playTone(time, dashLen, freq);
+          time += dashLen + gap;
+        } else if (ch === ' ') {
+          time += letterGap - gap;
+        } else if (ch === '/') {
+          time += wordGap;
+        }
+      }
+    }
+
+    function playTone(startTime, duration, freq) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.5, startTime);
+      gain.gain.setValueAtTime(0.5, startTime + duration - 0.01);
+      gain.gain.linearRampToValueAtTime(0, startTime + duration);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    function copyMorse() {
+      navigator.clipboard.writeText(morseOutput.value).then(() => {
+        const btn = document.querySelector('.tool-btn-outline');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+
+    morseInput.addEventListener('input', convert);
+    convert();
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Box Shadow Generator - Interactive Tool | ToolsHub</title>
+  <meta name="description" content="Free online CSS box shadow generator. Create custom box shadows with interactive controls and live preview.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/css-box-shadow-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Box Shadow Generator - Interactive Tool","url":"https://kabirmahmud.xyz/tools/css-box-shadow-generator.html","description":"Free online CSS box shadow generator. Create custom box shadows with interactive controls and live preview.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS Box Shadow Generator - Interactive Tool | ToolsHub">
+  <meta property="og:description" content="Free online CSS box shadow generator. Create custom box shadows with interactive controls and live preview.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/css-box-shadow-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Box%20Shadow%20Generator%20-%20Interactive%20Tool%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Box Shadow Generator - Interactive Tool | ToolsHub">
+  <meta name="twitter:description" content="Free online CSS box shadow generator. Create custom box shadows with interactive controls and live preview.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Box%20Shadow%20Generator%20-%20Interactive%20Tool%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-cube"></i> CSS Box Shadow Generator</h1>
+        <p>Create custom CSS box shadows with an interactive visual editor.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;align-items:center;justify-content:center;padding:2rem;margin-bottom:1.5rem;border-radius:var(--radius-sm);background:rgba(0,0,0,0.2);">
+          <div id="previewBox" style="width:180px;height:180px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Offset X: <span id="oxVal">10</span>px</label>
+            <input type="range" id="offsetX" min="-50" max="50" value="10" style="width:100%;accent-color:var(--primary);">
+          </div>
+          <div class="form-group">
+            <label>Offset Y: <span id="oyVal">10</span>px</label>
+            <input type="range" id="offsetY" min="-50" max="50" value="10" style="width:100%;accent-color:var(--primary);">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Blur: <span id="blurVal">20</span>px</label>
+            <input type="range" id="blurRadius" min="0" max="100" value="20" style="width:100%;accent-color:var(--primary);">
+          </div>
+          <div class="form-group">
+            <label>Spread: <span id="spreadVal">0</span>px</label>
+            <input type="range" id="spreadRadius" min="-20" max="50" value="0" style="width:100%;accent-color:var(--primary);">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;">
+            <label>Shadow Color</label>
+            <input type="color" id="shadowColor" class="glass-input" value="#000000" style="height:50px;padding:0.3rem;">
+          </div>
+          <div class="form-group" style="flex:0 0 auto;">
+            <label>&nbsp;</label>
+            <label class="checkbox-item"><input type="checkbox" id="insetCheck"> Inset</label>
+          </div>
+        </div>
+        <div class="tool-output">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <code id="cssOutput" style="font-family:monospace;font-size:0.9rem;word-break:break-all;flex:1;">box-shadow: 10px 10px 20px 0px rgba(0,0,0,1);</code>
+            <button class="tool-btn" onclick="copyCSS()" style="white-space:nowrap;"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const previewBox = document.getElementById('previewBox');
+    const offsetX = document.getElementById('offsetX');
+    const offsetY = document.getElementById('offsetY');
+    const blurRadius = document.getElementById('blurRadius');
+    const spreadRadius = document.getElementById('spreadRadius');
+    const shadowColor = document.getElementById('shadowColor');
+    const insetCheck = document.getElementById('insetCheck');
+    const cssOutput = document.getElementById('cssOutput');
+
+    const oxVal = document.getElementById('oxVal');
+    const oyVal = document.getElementById('oyVal');
+    const blurVal = document.getElementById('blurVal');
+    const spreadVal = document.getElementById('spreadVal');
+
+    function updateShadow() {
+      const ox = parseInt(offsetX.value);
+      const oy = parseInt(offsetY.value);
+      const blur = parseInt(blurRadius.value);
+      const spread = parseInt(spreadRadius.value);
+      const color = shadowColor.value;
+      const inset = insetCheck.checked ? 'inset ' : '';
+
+      oxVal.textContent = ox;
+      oyVal.textContent = oy;
+      blurVal.textContent = blur;
+      spreadVal.textContent = spread;
+
+      const css = `${inset}box-shadow: ${ox}px ${oy}px ${blur}px ${spread}px ${color};`;
+      previewBox.style.boxShadow = `${inset}${ox}px ${oy}px ${blur}px ${spread}px ${color}`;
+      cssOutput.textContent = css;
+    }
+
+    function copyCSS() {
+      navigator.clipboard.writeText(cssOutput.textContent).then(() => {
+        const btn = cssOutput.parentElement.querySelector('.tool-btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+
+    offsetX.addEventListener('input', updateShadow);
+    offsetY.addEventListener('input', updateShadow);
+    blurRadius.addEventListener('input', updateShadow);
+    spreadRadius.addEventListener('input', updateShadow);
+    shadowColor.addEventListener('input', updateShadow);
+    insetCheck.addEventListener('change', updateShadow);
+    updateShadow();
+  </script>
+</body>
+</html>

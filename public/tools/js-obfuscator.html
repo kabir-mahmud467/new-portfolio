@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Obfuscator - Obfuscate JavaScript Online | ToolsHub</title>
+  <meta name="description" content="Free online JavaScript obfuscator. Make your JS code harder to read with variable renaming, string encoding, and junk code injection.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/js-obfuscator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JS Obfuscator - Obfuscate JavaScript Online","url":"https://kabirmahmud.xyz/tools/js-obfuscator.html","description":"Free online JavaScript obfuscator. Make your JS code harder to read with variable renaming, string encoding, and junk code injection.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JS Obfuscator - Obfuscate JavaScript Online | ToolsHub">
+  <meta property="og:description" content="Free online JavaScript obfuscator. Make your JS code harder to read with variable renaming, string encoding, and junk code injection.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/js-obfuscator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JS%20Obfuscator%20-%20Obfuscate%20JavaScript%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JS Obfuscator - Obfuscate JavaScript Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JavaScript obfuscator. Make your JS code harder to read with variable renaming, string encoding, and junk code injection.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JS%20Obfuscator%20-%20Obfuscate%20JavaScript%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-eye-slash"></i> JS Obfuscator</h1>
+        <p>Obfuscate JavaScript code with variable renaming, string encoding, and junk code.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="jsInput"><i class="fas fa-pen"></i> Enter JavaScript</label>
+          <textarea id="jsInput" placeholder="Paste your JavaScript code here..." style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="obfuscate()" class="btn btn-primary"><i class="fas fa-eye-slash"></i> Obfuscate</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="jsOutput"><i class="fas fa-output"></i> Obfuscated Output</label>
+          <textarea id="jsOutput" readonly style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function obfuscate() {
+      let code = document.getElementById('jsInput').value;
+      const shortVarNames = ['_0x1','_0x2','_0x3','_0x4','_0x5','_0x6','_0x7','_0x8','_0x9','_0xa','_0xb','_0xc','_0xd','_0xe','_0xf'];
+      const varRegex = /\b(var|let|const)\s+(\w+)/g;
+      let match;
+      const varMap = {};
+      let idx = 0;
+      const matches = [];
+      while ((match = varRegex.exec(code)) !== null) {
+        const name = match[2];
+        if (name.length > 2 && !varMap[name]) {
+          varMap[name] = shortVarNames[idx % shortVarNames.length];
+          idx++;
+          matches.push({ name, replacement: varMap[name] });
+        }
+      }
+      let obfuscated = code;
+      for (const { name, replacement } of matches) {
+        const regex = new RegExp('\\b' + name + '\\b', 'g');
+        obfuscated = obfuscated.replace(regex, replacement);
+      }
+
+      const stringRegex = /"([^"\\]*(?:\\.[^"\\]*)*)"/g;
+      obfuscated = obfuscated.replace(stringRegex, (m, p1) => {
+        if (p1.length > 2) {
+          try {
+            return 'atob("' + btoa(p1) + '")';
+          } catch(e) {
+            return m;
+          }
+        }
+        return m;
+      });
+
+      const junkLines = [
+        'var _0xdead = 0xdead;',
+        'var _0xbeef = 0xbeef;',
+        'if (_0xdead !== _0xbeef) { void(0); }',
+        'function _junk() { return Math.random(); }',
+        '_junk();'
+      ];
+      obfuscated += '\n' + junkLines.join('\n');
+
+      document.getElementById('jsOutput').value = obfuscated;
+    }
+
+    function clearAll() {
+      document.getElementById('jsInput').value = '';
+      document.getElementById('jsOutput').value = '';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('jsOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

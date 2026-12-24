@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to SVG - Convert Images to SVG Online | ToolsHub</title>
+  <meta name="description" content="Free online image to SVG converter. Embed any image as base64 data URI inside an SVG file.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/image-to-svg.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .svg-code-output { font-family:monospace;font-size:0.8rem;word-break:break-all;max-height:250px;overflow:auto;white-space:pre-wrap;background:rgba(0,0,0,0.3);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border);margin-top:0.5rem; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image to SVG - Convert Images to SVG Online","url":"https://kabirmahmud.xyz/tools/image-to-svg.html","description":"Free online image to SVG converter. Embed any image as base64 data URI inside an SVG file.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image to SVG - Convert Images to SVG Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online image to SVG converter. Embed any image as base64 data URI inside an SVG file.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/image-to-svg.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20to%20SVG%20-%20Convert%20Images%20to%20SVG%20Online%20%7C%20ToolsHub%20%7C%20too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image to SVG - Convert Images to SVG Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online image to SVG converter. Embed any image as base64 data URI inside an SVG file.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20to%20SVG%20-%20Convert%20Images%20to%20SVG%20Online%20%7C%20ToolsHub%20%7C%20too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-vector-square"></i> Image to SVG</h1>
+        <p>Embed any image inside an SVG file as a base64 data URI. Perfect for web use and icons.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-image"></i> Upload Image</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="imageInput" accept="image/*" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose an image...</span>
+            <button class="file-input-browse" onclick="document.getElementById('imageInput').click()">Browse</button>
+          </div>
+        </div>
+        <div class="tool-form-group" id="previewContainer" style="display:none;">
+          <label class="tool-label">Preview</label>
+          <div class="image-preview-container">
+            <img id="preview" class="tool-image-preview" alt="Preview">
+          </div>
+          <p class="tool-info-text" id="fileInfo"></p>
+        </div>
+        <div id="controls" style="display:none;">
+          <div class="tool-form-group">
+            <button id="convertBtn" class="tool-btn tool-btn-primary"><i class="fas fa-exchange-alt"></i> Convert to SVG</button>
+          </div>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">SVG Preview</label>
+            <div class="image-preview-container" style="background:#fff;padding:1rem;border-radius:var(--radius-sm);">
+              <img id="svgPreview" class="tool-image-preview" alt="SVG Preview" style="max-width:300px;max-height:200px;">
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <label class="tool-label"><i class="fas fa-code"></i> SVG Code</label>
+            <div class="svg-code-output" id="svgCode"></div>
+          </div>
+          <div class="tool-form-group">
+            <p class="tool-info-text" id="resultInfo"></p>
+          </div>
+          <div class="tool-form-group">
+            <button id="downloadBtn" class="tool-btn tool-btn-primary"><i class="fas fa-download"></i> Download SVG</button>
+            <button id="copyBtn" class="tool-btn" style="margin-left:0.5rem;"><i class="fas fa-copy"></i> Copy SVG Code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const imgInput = document.getElementById('imageInput');
+      const preview = document.getElementById('preview');
+      const previewContainer = document.getElementById('previewContainer');
+      const fileInfo = document.getElementById('fileInfo');
+      const controls = document.getElementById('controls');
+      const convertBtn = document.getElementById('convertBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const svgPreview = document.getElementById('svgPreview');
+      const svgCode = document.getElementById('svgCode');
+      const resultInfo = document.getElementById('resultInfo');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      let originalImg = null;
+      let originalFile = null;
+      let currentSvg = '';
+
+      imgInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        originalFile = file;
+        filePlaceholder.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          const img = new Image();
+          img.onload = function(){
+            originalImg = img;
+            preview.src = ev.target.result;
+            previewContainer.style.display = 'block';
+            controls.style.display = 'block';
+            fileInfo.textContent = `Original: ${img.naturalWidth} \u00d7 ${img.naturalHeight} px | ${(file.size / 1024).toFixed(1)} KB | ${file.type || 'unknown'}`;
+            resultContainer.style.display = 'none';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function convert(){
+        if(!originalImg) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = originalImg.naturalWidth;
+        canvas.height = originalImg.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(originalImg, 0, 0);
+        const dataUri = canvas.toDataURL('image/png');
+        const w = originalImg.naturalWidth;
+        const h = originalImg.naturalHeight;
+        currentSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">\n' +
+          '  <image href="' + dataUri + '" width="' + w + '" height="' + h + '"/>\n' +
+          '</svg>';
+        svgCode.textContent = currentSvg;
+        svgPreview.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(currentSvg)));
+        resultInfo.textContent = `SVG size: ${(new Blob([currentSvg]).size / 1024).toFixed(1)} KB | Dimensions: ${w} \u00d7 ${h} px`;
+        resultContainer.style.display = 'block';
+        resultContainer.scrollIntoView({behavior:'smooth',block:'start'});
+        downloadBtn.onclick = function(){
+          const blob = new Blob([currentSvg], {type:'image/svg+xml'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const name = originalFile.name.replace(/\.[^.]+$/, '');
+          a.download = name + '.svg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        };
+      }
+
+      convertBtn.addEventListener('click', convert);
+
+      copyBtn.addEventListener('click', function(){
+        if(!currentSvg) return;
+        navigator.clipboard.writeText(currentSvg).then(function(){
+          const orig = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(function(){ copyBtn.innerHTML = orig; }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

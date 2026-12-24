@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Generator - Generate Random Teams from a L.. | ToolsHub</title>
+  <meta name="description" content="Free online team generator. Divide a list of names into random teams for classrooms workplaces and group activities.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/team-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Team Generator - Generate Random Teams from a List Online","url":"https://kabirmahmud.xyz/tools/team-generator.html","description":"Free online team generator. Divide a list of names into random teams for classrooms workplaces and group activities.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Team Generator - Generate Random Teams from a List Online | ToolsHub">
+  <meta property="og:description" content="Free online team generator. Divide a list of names into random teams for classrooms workplaces and group activities.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/team-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Team%20Generator%20-%20Generate%20Random%20Teams%20from%20a%20List%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Team Generator - Generate Random Teams from a List Online | ToolsHub">
+  <meta name="twitter:description" content="Free online team generator. Divide a list of names into random teams for classrooms workplaces and group activities.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Team%20Generator%20-%20Generate%20Random%20Teams%20from%20a%20List%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-users"></i> Team Generator</h1>
+        <p>Free online team generator. Divide a list of names into random teams for classrooms workplaces and group activities.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="teamInput"><i class="fas fa-list"></i> Enter Names (one per line)</label>
+    <textarea id="teamInput" placeholder="John
+Jane
+Bob
+Alice" rows="6"></textarea>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Number of Teams</label>
+      <input type="number" id="teamCount" value="2" min="2" max="20" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Members per Team (0 = auto)</label>
+      <input type="number" id="teamSize" value="0" min="0" max="20" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genTeams()"><i class="fas fa-users"></i> Generate Teams</button>
+    <button class="tool-btn-outline" onclick="clearTeams()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="teamResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copyTeams(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function genTeams(){
+  var t=document.getElementById("teamInput").value;
+  if(!t){document.getElementById("teamResult").textContent="";window._teamText="";return;}
+  var na=t.split("\n").filter(function(n){return n.trim();});
+  if(na.length<2){document.getElementById("teamResult").textContent="Need at least 2 names.";return;}
+  var nt=parseInt(document.getElementById("teamCount").value)||2;
+  var ts=parseInt(document.getElementById("teamSize").value)||0;
+  if(ts>0) nt=Math.ceil(na.length/ts);
+  if(nt<1) nt=1;if(nt>na.length) nt=na.length;
+  var sh=[];var ix=na.slice();
+  while(ix.length){var r=Math.floor(Math.random()*ix.length);sh.push(ix.splice(r,1)[0]);}
+  var te=[];for(var i=0;i<nt;i++)te.push([]);
+  for(var i=0;i<sh.length;i++)te[i%nt].push(sh[i]);
+  var r="";
+  for(var i=0;i<te.length;i++){
+    r+="Team "+(i+1)+" ("+te[i].length+" members):\n";
+    te[i].forEach(function(n){r+="  - "+n+"\n";});r+="\n";
+  }
+  document.getElementById("teamResult").textContent=r;window._teamText=r;
+}
+function clearTeams(){document.getElementById("teamInput").value="";document.getElementById("teamResult").textContent="";window._teamText="";}
+function copyTeams(b){if(!window._teamText)return;window.copyFeedback(b,window._teamText);}
+  </script>
+</body>
+</html>

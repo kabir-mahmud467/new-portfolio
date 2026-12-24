@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON to XML Converter - Convert JSON to XML | ToolsHub</title>
+  <meta name="description" content="Free online JSON to XML converter. Transform JSON data into well-formatted XML instantly. Supports nested objects, arrays, and custom root element names.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/json-to-xml.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to XML Converter - Convert JSON to XML Online","url":"https://kabirmahmud.xyz/tools/json-to-xml.html","description":"Free online JSON to XML converter. Transform JSON data into well-formatted XML instantly. Supports nested objects, arrays, and custom root element names.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON to XML Converter - Convert JSON to XML Online | ToolsHub">
+  <meta property="og:description" content="Free online JSON to XML converter. Transform JSON data into well-formatted XML instantly. Supports nested objects, arrays, and custom root element names.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/json-to-xml.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20to%20XML%20Converter%20-%20Convert%20JSON%20to%20XML%20Online%20%7C%20ToolsHu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON to XML Converter - Convert JSON to XML Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JSON to XML converter. Transform JSON data into well-formatted XML instantly. Supports nested objects, arrays, and custom root element names.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20to%20XML%20Converter%20-%20Convert%20JSON%20to%20XML%20Online%20%7C%20ToolsHu">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-exchange-alt"></i> JSON to XML Converter</h1>
+        <p>Free online JSON to XML converter. Transform JSON data into well-formatted XML instantly. Supports nested objects, arrays, and custom root element names.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="jsonInput"><i class="fas fa-code"></i> JSON Input</label>
+    <textarea id="jsonInput" placeholder='{"person": {"name": "John", "age": 30, "city": "New York"}}' rows="8"></textarea>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Root Element Name</label>
+      <input type="text" id="xmlRootName" value="root" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:0.5rem;padding-bottom:0.25rem;">
+      <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text-muted);font-size:0.9rem;"><input type="checkbox" id="xmlPretty" checked /> Pretty Print</label>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="jsonToXml()"><i class="fas fa-arrow-right"></i> Convert to XML</button>
+    <button class="tool-btn-outline" onclick="clearJsonXml()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="xmlOutput"><i class="fas fa-file-code"></i> XML Output</label>
+    <textarea id="xmlOutput" placeholder="Converted XML will appear here..." rows="10" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyXml(this)"><i class="fas fa-copy"></i> Copy XML</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function jsonToXml() {
+  var jsonText = document.getElementById("jsonInput").value.trim();
+  if (!jsonText) { document.getElementById("xmlOutput").value = ""; window._xmlText = ""; return; }
+  var obj;
+  try { obj = JSON.parse(jsonText); } catch(e) {
+    document.getElementById("xmlOutput").value = "Error: Invalid JSON - " + e.message; window._xmlText = ""; return;
+  }
+  var rootName = document.getElementById("xmlRootName").value.trim() || "root";
+  var pretty = document.getElementById("xmlPretty").checked;
+  function toXml(data, nodeName, indent) {
+    var indentStr = pretty ? "\n" + indent : "";
+    var innerIndent = pretty ? indent + "  " : "";
+    if (data === null || data === undefined) return indentStr + "<" + nodeName + "/>";
+    if (typeof data === "string") {
+      var escaped = data.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      return indentStr + "<" + nodeName + ">" + escaped + "</" + nodeName + ">";
+    }
+    if (typeof data === "number" || typeof data === "boolean") return indentStr + "<" + nodeName + ">" + data + "</" + nodeName + ">";
+    if (Array.isArray(data)) {
+      var result = "";
+      var itemName = nodeName.slice(-1) === "s" ? nodeName.slice(0,-1) : "item";
+      for (var i = 0; i < data.length; i++) {
+        result += toXml(data[i], itemName, innerIndent);
+      }
+      return result || indentStr + "<" + nodeName + "/>";
+    }
+    if (typeof data === "object") {
+      var result = indentStr + "<" + nodeName + ">";
+      for (var key in data) {
+        if (data.hasOwnProperty(key)) result += toXml(data[key], key, innerIndent);
+      }
+      result += (pretty ? "\n" + indent : "") + "</" + nodeName + ">";
+      return result;
+    }
+    return indentStr + "<" + nodeName + ">" + String(data) + "</" + nodeName + ">";
+  }
+  var xml = '<?xml version="1.0" encoding="UTF-8"?>' + toXml(obj, rootName, "");
+  document.getElementById("xmlOutput").value = xml;
+  window._xmlText = xml;
+}
+function clearJsonXml() {
+  document.getElementById("jsonInput").value = "";
+  document.getElementById("xmlOutput").value = "";
+  window._xmlText = "";
+}
+function copyXml(btn) {
+  if (!window._xmlText) return;
+  window.copyFeedback(btn, window._xmlText);
+}
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Tag Analyzer - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online meta tag analyzer. Analyze SEO meta tags including title, description, Open Graph, Twitter cards, and more.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/meta-tag-analyzer.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .meta-section {
+      margin: 1.2rem 0; padding: 1rem;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+    }
+    .meta-section h3 { margin: 0 0 0.8rem; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .meta-row {
+      display: flex; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.85rem;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-row .meta-key { font-weight: 600; min-width: 160px; opacity: 0.8; }
+    .meta-row .meta-val { flex: 1; word-break: break-word; }
+    .meta-row .meta-status { margin-left: 0.5rem; font-size: 0.75rem; }
+    .rec-ok { color: #2ed573; }
+    .rec-warn { color: #ffa502; }
+    .rec-fail { color: #ff4757; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.4rem; }
+    .status-dot.green { background: #2ed573; }
+    .status-dot.yellow { background: #ffa502; }
+    .status-dot.red { background: #ff4757; }
+    .tab-bar {
+      display: flex; gap: 0; margin-bottom: 1.5rem;
+      background: rgba(255,255,255,0.03); border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tab-btn {
+      flex: 1; padding: 0.7rem 1rem; text-align: center; cursor: pointer;
+      font-size: 0.85rem; transition: all 0.3s; border: none; background: transparent; color: inherit;
+    }
+    .tab-btn.active { background: rgba(54,164,255,0.15); color: #36a4ff; font-weight: 600; }
+    .tab-btn:hover:not(.active) { background: rgba(255,255,255,0.05); }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Meta Tag Analyzer - ToolsHub","url":"https://kabirmahmud.xyz/tools/meta-tag-analyzer.html","description":"Free online meta tag analyzer. Analyze SEO meta tags including title, description, Open Graph, Twitter cards, and more.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-tags"></i> Meta Tag Analyzer</h1>
+        <p>Analyze meta tags and SEO elements of any webpage. Check title, description, OG tags, and more.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="url">Fetch from URL</button>
+          <button class="tab-btn" data-tab="paste">Paste HTML</button>
+        </div>
+        <div id="urlTab">
+          <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+            <input type="url" id="urlInput" placeholder="https://example.com" style="flex:1;min-width:200px;">
+            <button id="fetchBtn" class="btn-primary"><i class="fas fa-cloud-arrow-down"></i> Fetch & Analyze</button>
+          </div>
+        </div>
+        <div id="pasteTab" style="display:none;">
+          <textarea id="htmlInput" rows="8" placeholder="Paste HTML source code here..." style="width:100%;padding:0.8rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:inherit;font-family:monospace;font-size:0.85rem;resize:vertical;box-sizing:border-box;"></textarea>
+          <button id="parseBtn" class="btn-primary" style="margin-top:0.8rem;"><i class="fas fa-code"></i> Analyze HTML</button>
+        </div>
+        <div id="loading" style="display:none;text-align:center;padding:2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+          <p style="margin-top:0.8rem;">Fetching and analyzing...</p>
+        </div>
+        <div id="error" style="display:none;padding:1rem;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);border-radius:8px;margin-top:1rem;"></div>
+        <div id="results" style="display:none;">
+          <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:8px;padding:0.8rem;margin-bottom:1rem;font-size:0.85rem;display:flex;gap:0.6rem;align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:#ffa502;margin-top:2px;"></i>
+            <div><strong>Limitations:</strong> Fetching from a URL requires the site to allow cross-origin requests (CORS). If fetching fails, try pasting the HTML source directly.</div>
+          </div>
+          <div id="metaOutput"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('urlTab').style.display = btn.dataset.tab === 'url' ? 'block' : 'none';
+        document.getElementById('pasteTab').style.display = btn.dataset.tab === 'paste' ? 'block' : 'none';
+      });
+    });
+
+    document.getElementById('fetchBtn').addEventListener('click', fetchAndAnalyze);
+    document.getElementById('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') fetchAndAnalyze(); });
+    document.getElementById('parseBtn').addEventListener('click', () => analyzeHTML(document.getElementById('htmlInput').value));
+
+    async function fetchAndAnalyze() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) { showError('Please enter a URL'); return; }
+      let normalized = url;
+      if (!/^https?:\/\//i.test(normalized)) normalized = 'https://' + normalized;
+
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      try {
+        const resp = await fetch(normalized, { mode: 'cors', signal: AbortSignal.timeout(10000) });
+        const html = await resp.text();
+        document.getElementById('loading').style.display = 'none';
+        analyzeHTML(html);
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showError('Could not fetch URL: ' + err.message + '. Try pasting the HTML source instead.');
+      }
+    }
+
+    function analyzeHTML(html) {
+      if (!html || html.trim().length < 10) { showError('Please provide valid HTML content'); return; }
+
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+
+      const output = document.getElementById('metaOutput');
+      output.innerHTML = '';
+
+      // Title
+      const title = doc.querySelector('title');
+      const titleText = title ? title.textContent.trim() : '';
+      addMetaSection('Title Tag', [
+        { key: 'Title', val: titleText || '(Not found)', status: titleText ? (titleText.length >= 30 && titleText.length <= 60 ? 'good' : 'warn') : 'bad',
+          rec: titleText ? (titleText.length < 30 ? 'Too short (min 30 chars recommended)' : titleText.length > 60 ? 'Too long (max 60 chars recommended)' : 'Good length') : 'Missing title tag - critical for SEO' }
+      ]);
+
+      // Meta description
+      const metaDesc = doc.querySelector('meta[name="description"]');
+      const descContent = metaDesc ? (metaDesc.getAttribute('content') || '').trim() : '';
+      addMetaSection('Meta Description', [
+        { key: 'Description', val: descContent || '(Not found)', status: descContent ? (descContent.length >= 120 && descContent.length <= 160 ? 'good' : 'warn') : 'bad',
+          rec: descContent ? (descContent.length < 120 ? 'Too short (min 120 chars)' : descContent.length > 160 ? 'Too long (max 160 chars)' : 'Good length') : 'Missing meta description - important for CTR' }
+      ]);
+
+      // Meta keywords
+      const metaKw = doc.querySelector('meta[name="keywords"]');
+      const kwContent = metaKw ? (metaKw.getAttribute('content') || '').trim() : '';
+      addMetaSection('Meta Keywords', [
+        { key: 'Keywords', val: kwContent || '(Not found)', status: kwContent ? 'good' : 'warn',
+          rec: kwContent ? 'Present (though less important for modern SEO)' : 'Not found (optional for modern SEO)' }
+      ]);
+
+      // Open Graph tags
+      const ogTags = doc.querySelectorAll('meta[property^="og:"]');
+      const ogMap = {};
+      ogTags.forEach(t => { ogMap[t.getAttribute('property')] = t.getAttribute('content') || ''; });
+      const ogRows = [
+        { key: 'og:title', val: ogMap['og:title'] || '(Not set)', status: ogMap['og:title'] ? 'good' : 'warn',
+          rec: ogMap['og:title'] ? 'Present' : 'Missing - important for social shares' },
+        { key: 'og:description', val: ogMap['og:description'] || '(Not set)', status: ogMap['og:description'] ? 'good' : 'warn',
+          rec: ogMap['og:description'] ? 'Present' : 'Missing' },
+        { key: 'og:image', val: ogMap['og:image'] || '(Not set)', status: ogMap['og:image'] ? 'good' : 'warn',
+          rec: ogMap['og:image'] ? 'Present' : 'Missing - social shares need an image' },
+        { key: 'og:url', val: ogMap['og:url'] || '(Not set)', status: ogMap['og:url'] ? 'good' : 'info',
+          rec: ogMap['og:url'] ? 'Present' : 'Not set (recommended)' },
+        { key: 'og:type', val: ogMap['og:type'] || '(Not set)', status: ogMap['og:type'] ? 'good' : 'info',
+          rec: ogMap['og:type'] ? 'Present' : 'Not set (defaults to "website")' }
+      ];
+      addMetaSection('Open Graph Tags', ogRows);
+
+      // Twitter Card tags
+      const twTags = doc.querySelectorAll('meta[name^="twitter:"]');
+      const twMap = {};
+      twTags.forEach(t => { twMap[t.getAttribute('name')] = t.getAttribute('content') || ''; });
+      const twRows = [
+        { key: 'twitter:card', val: twMap['twitter:card'] || '(Not set)', status: twMap['twitter:card'] ? 'good' : 'warn',
+          rec: twMap['twitter:card'] ? 'Present' : 'Missing - controls Twitter card format' },
+        { key: 'twitter:title', val: twMap['twitter:title'] || '(Not set)', status: twMap['twitter:title'] ? 'good' : 'info',
+          rec: twMap['twitter:title'] ? 'Present' : 'Not set (falls back to og:title)' },
+        { key: 'twitter:description', val: twMap['twitter:description'] || '(Not set)', status: twMap['twitter:description'] ? 'good' : 'info',
+          rec: twMap['twitter:description'] ? 'Present' : 'Not set (falls back to og:description)' },
+        { key: 'twitter:image', val: twMap['twitter:image'] || '(Not set)', status: twMap['twitter:image'] ? 'good' : 'info',
+          rec: twMap['twitter:image'] ? 'Present' : 'Not set (falls back to og:image)' }
+      ];
+      addMetaSection('Twitter Card Tags', twRows);
+
+      // Other meta
+      const canonical = doc.querySelector('link[rel="canonical"]');
+      const canonicalUrl = canonical ? (canonical.getAttribute('href') || '') : '';
+      const robots = doc.querySelector('meta[name="robots"]');
+      const robotsContent = robots ? (robots.getAttribute('content') || '') : '';
+      const viewport = doc.querySelector('meta[name="viewport"]');
+      const viewportContent = viewport ? (viewport.getAttribute('content') || '') : '';
+
+      const otherRows = [
+        { key: 'Canonical URL', val: canonicalUrl || '(Not set)', status: canonicalUrl ? 'good' : 'warn',
+          rec: canonicalUrl ? 'Present - good for avoiding duplicate content' : 'Missing - recommended for SEO' },
+        { key: 'Robots Meta', val: robotsContent || '(Not set)', status: robotsContent ? 'good' : 'info',
+          rec: robotsContent ? 'Present' : 'Not set (default: index, follow)' },
+        { key: 'Viewport Meta', val: viewportContent || '(Not set)', status: viewportContent ? 'good' : 'warn',
+          rec: viewportContent ? 'Present' : 'Missing - important for mobile responsiveness' }
+      ];
+      addMetaSection('Other Important Meta', otherRows);
+
+      // Headings structure
+      const hTags = [];
+      for (let i = 1; i <= 6; i++) {
+        const tags = doc.querySelectorAll('h' + i);
+        tags.forEach(t => hTags.push({ level: 'H' + i, text: t.textContent.trim().substring(0, 80) }));
+      }
+      const h1Count = hTags.filter(h => h.level === 'H1').length;
+      const hRows = [
+        { key: 'H1 Tags', val: h1Count.toString(), status: h1Count === 1 ? 'good' : (h1Count === 0 ? 'bad' : 'warn'),
+          rec: h1Count === 1 ? 'Perfect - exactly one H1' : h1Count === 0 ? 'Missing H1 - critical for structure' : 'Multiple H1s (' + h1Count + ') - use one H1 per page' },
+        { key: 'Headings Found', val: hTags.length + ' total', status: hTags.length > 0 ? 'good' : 'warn',
+          rec: hTags.length > 0 ? 'Good heading structure' : 'No headings found - poor structure' }
+      ];
+      if (hTags.length > 0) {
+        hRows.push({ key: 'Heading Preview', val: hTags.map(h => h.level + ': ' + escapeHtml(h.text)).join(' | ').substring(0, 200) || '—', status: 'info', rec: '' });
+      }
+      addMetaSection('Headings Structure', hRows);
+
+      // Summary / Score
+      const allRows = [...ogRows, ...twRows, ...otherRows, ...hRows];
+      let score = 0;
+      let maxScore = 0;
+      allRows.forEach(r => {
+        maxScore += 2;
+        if (r.status === 'good') score += 2;
+        else if (r.status === 'info') score += 1;
+      });
+      const pct = Math.round((score / maxScore) * 100);
+
+      const summaryDiv = document.createElement('div');
+      summaryDiv.style.cssText = 'padding:1rem;background:rgba(54,164,255,0.05);border:1px solid rgba(54,164,255,0.2);border-radius:8px;margin-top:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;';
+      summaryDiv.innerHTML = `
+        <div style="font-size:2rem;font-weight:700;color:${pct >= 80 ? '#2ed573' : pct >= 50 ? '#ffa502' : '#ff4757'};">${pct}%</div>
+        <div>
+          <div style="font-weight:600;">SEO Meta Score</div>
+          <div style="font-size:0.85rem;opacity:0.7;">${pct >= 80 ? 'Great meta tag optimization!' : pct >= 50 ? 'Room for improvement.' : 'Many important meta tags are missing.'}</div>
+        </div>
+      `;
+      output.appendChild(summaryDiv);
+
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function addMetaSection(title, rows) {
+      const output = document.getElementById('metaOutput');
+      const section = document.createElement('div');
+      section.className = 'meta-section';
+      section.innerHTML = `<h3>${escapeHtml(title)}</h3>`;
+      rows.forEach(r => {
+        const statusDot = r.status === 'good' ? 'green' : r.status === 'bad' ? 'red' : 'yellow';
+        const statusLabel = r.status === 'good' ? '✓' : r.status === 'bad' ? '✗' : '⚠';
+        const row = document.createElement('div');
+        row.className = 'meta-row';
+        row.innerHTML = `
+          <div class="meta-key"><span class="status-dot ${statusDot}"></span>${escapeHtml(r.key)}</div>
+          <div class="meta-val">
+            <div>${r.val}</div>
+            ${r.rec ? `<div style="font-size:0.75rem;opacity:0.6;margin-top:2px;">${escapeHtml(r.rec)}</div>` : ''}
+          </div>
+          <div class="meta-status ${'rec-' + r.status}">${statusLabel}</div>
+        `;
+        section.appendChild(row);
+      });
+      output.appendChild(section);
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      const err = document.getElementById('error');
+      err.textContent = '⚠ ' + msg;
+      err.style.display = 'block';
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>

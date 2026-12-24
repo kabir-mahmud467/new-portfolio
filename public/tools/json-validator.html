@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Validator - Validate & Format JSON Online | ToolsHub</title>
+  <meta name="description" content="Free online JSON validator and formatter. Check if JSON is valid, see error details, and format with proper indentation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/json-validator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Validator - Validate & Format JSON Online","url":"https://kabirmahmud.xyz/tools/json-validator.html","description":"Free online JSON validator and formatter. Check if JSON is valid, see error details, and format with proper indentation.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON Validator - Validate &amp; Format JSON Online | ToolsHub">
+  <meta property="og:description" content="Free online JSON validator and formatter. Check if JSON is valid, see error details, and format with proper indentation.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/json-validator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20Validator%20-%20Validate%20%26%20Format%20JSON%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Validator - Validate &amp; Format JSON Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JSON validator and formatter. Check if JSON is valid, see error details, and format with proper indentation.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20Validator%20-%20Validate%20%26%20Format%20JSON%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-code"></i> JSON Validator</h1>
+        <p>Validate JSON and format it with proper indentation. Get detailed error messages with line numbers.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div id="result" style="margin-bottom:1rem;display:none;"></div>
+        <div class="form-group">
+          <label for="jsonInput"><i class="fas fa-pen"></i> Enter JSON</label>
+          <textarea id="jsonInput" placeholder='Paste JSON here, e.g. {"key": "value"}' style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="validateJSON()" class="btn btn-primary"><i class="fas fa-check"></i> Validate</button>
+          <button onclick="formatJSON()" class="btn btn-secondary"><i class="fas fa-indent"></i> Format</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="jsonOutput"><i class="fas fa-output"></i> Formatted Output</label>
+          <textarea id="jsonOutput" readonly style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function validateJSON() {
+      const input = document.getElementById('jsonInput').value;
+      const resultDiv = document.getElementById('result');
+      try {
+        JSON.parse(input);
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'glass-card';
+        resultDiv.style.borderLeft = '4px solid #4ade80';
+        resultDiv.style.padding = '1rem';
+        resultDiv.innerHTML = '<span style="color:#4ade80;font-size:1.2rem;"><i class="fas fa-check-circle"></i> Valid JSON ✓</span>';
+        formatJSON();
+      } catch (e) {
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'glass-card';
+        resultDiv.style.borderLeft = '4px solid #f87171';
+        resultDiv.style.padding = '1rem';
+        const match = e.message.match(/position\s+(\d+)/);
+        let lineInfo = '';
+        if (match) {
+          const pos = parseInt(match[1]);
+          const before = input.substring(0, pos);
+          const line = (before.match(/\n/g) || []).length + 1;
+          lineInfo = ` near line ${line}`;
+        }
+        resultDiv.innerHTML = '<span style="color:#f87171;font-size:1.2rem;"><i class="fas fa-times-circle"></i> Invalid JSON</span><br><span style="color:var(--text-muted);">' + e.message + lineInfo + '</span>';
+        document.getElementById('jsonOutput').value = '';
+      }
+    }
+
+    function formatJSON() {
+      const input = document.getElementById('jsonInput').value;
+      try {
+        const parsed = JSON.parse(input);
+        document.getElementById('jsonOutput').value = JSON.stringify(parsed, null, 2);
+      } catch (e) {
+        document.getElementById('jsonOutput').value = '';
+      }
+    }
+
+    function clearAll() {
+      document.getElementById('jsonInput').value = '';
+      document.getElementById('jsonOutput').value = '';
+      document.getElementById('result').style.display = 'none';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('jsonOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

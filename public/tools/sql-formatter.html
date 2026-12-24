@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Formatter - Format SQL Queries Online | ToolsHub</title>
+  <meta name="description" content="Free online SQL formatter. Format and beautify SQL queries for readability.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/sql-formatter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SQL Formatter - Format SQL Queries Online","url":"https://kabirmahmud.xyz/tools/sql-formatter.html","description":"Free online SQL formatter. Format and beautify SQL queries for readability.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SQL Formatter - Format SQL Queries Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online SQL formatter. Format and beautify SQL queries for readability.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/sql-formatter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=SQL%20Formatter%20-%20Format%20SQL%20Queries%20Online%20%7C%20ToolsHub%20%7C%20tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL Formatter - Format SQL Queries Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online SQL formatter. Format and beautify SQL queries for readability.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=SQL%20Formatter%20-%20Format%20SQL%20Queries%20Online%20%7C%20ToolsHub%20%7C%20tools">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-database"></i> SQL Formatter</h1>
+        <p>Format and beautify your SQL queries for better readability.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="sqlInput"><i class="fas fa-pen"></i> Enter SQL</label>
+          <textarea id="sqlInput" placeholder="SELECT id, name, email FROM users WHERE active = 1 ORDER BY name ASC;" style="font-family:monospace;font-size:0.9rem;">SELECT id, name, email FROM users WHERE active = 1 ORDER BY name ASC;</textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <button class="tool-btn" onclick="formatSQL()"><i class="fas fa-wand-magic"></i> Format</button>
+          <button class="tool-btn tool-btn-outline" onclick="copySQL()"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group">
+          <label>Formatted SQL</label>
+          <textarea id="sqlOutput" readonly style="font-family:monospace;font-size:0.9rem;min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function formatSQL() {
+      const input = document.getElementById('sqlInput').value.trim();
+      if (!input) { document.getElementById('sqlOutput').value = ''; return; }
+
+      let sql = input.replace(/\s+/g, ' ').trim();
+      const keywords = ['\\bSELECT\\b', '\\bFROM\\b', '\\bWHERE\\b', '\\bAND\\b', '\\bOR\\b', '\\bORDER\\s+BY\\b', '\\bGROUP\\s+BY\\b', '\\bHAVING\\b', '\\bLIMIT\\b', '\\bOFFSET\\b', '\\bJOIN\\b', '\\bINNER\\s+JOIN\\b', '\\bLEFT\\s+JOIN\\b', '\\bRIGHT\\s+JOIN\\b', '\\bFULL\\s+JOIN\\b', '\\bCROSS\\s+JOIN\\b', '\\bON\\b', '\\bUNION\\b', '\\bINSERT\\s+INTO\\b', '\\bVALUES\\b', '\\bUPDATE\\b', '\\bSET\\b', '\\bDELETE\\b', '\\bCREATE\\b', '\\bTABLE\\b', '\\bALTER\\b', '\\bDROP\\b', '\\bINDEX\\b', '\\bAS\\b', '\\bIN\\b', '\\bIS\\b', '\\bNOT\\b', '\\bNULL\\b', '\\bLIKE\\b', '\\bBETWEEN\\b', '\\bEXISTS\\b', '\\bDISTINCT\\b', '\\bCOUNT\\b', '\\bSUM\\b', '\\bAVG\\b', '\\bMIN\\b', '\\bMAX\\b', '\\bASC\\b', '\\bDESC\\b'];
+
+      keywords.forEach(kw => {
+        const re = new RegExp(kw, 'gi');
+        sql = sql.replace(re, match => match.toUpperCase());
+      });
+
+      const clauses = ['SELECT', 'FROM', 'WHERE', 'ORDER BY', 'GROUP BY', 'HAVING', 'LIMIT', 'OFFSET', 'UNION', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE', 'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL JOIN', 'CROSS JOIN', 'ON'];
+      clauses.forEach(clause => {
+        const re = new RegExp('\\b' + clause.replace(/ /g, '\\s+') + '\\b', 'gi');
+        sql = sql.replace(re, '\n' + clause);
+      });
+
+      const logical = ['AND', 'OR'];
+      logical.forEach(op => {
+        const re = new RegExp('\\n' + op + '\\b', 'g');
+        sql = sql.replace(re, '\n  ' + op);
+      });
+
+      sql = sql.replace(/,\s*/g, ', ');
+      sql = sql.replace(/\n\s*\n/g, '\n');
+      sql = sql.trim();
+
+      document.getElementById('sqlOutput').value = sql;
+    }
+
+    function copySQL() {
+      const text = document.getElementById('sqlOutput').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target.closest('button');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

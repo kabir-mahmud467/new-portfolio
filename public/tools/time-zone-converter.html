@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Zone Converter - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online time zone converter. Convert time between different time zones worldwide.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/time-zone-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Time Zone Converter - ToolsHub","url":"https://kabirmahmud.xyz/tools/time-zone-converter.html","description":"Free online time zone converter. Convert time between different time zones worldwide.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Time Zone Converter - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online time zone converter. Convert time between different time zones worldwide.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/time-zone-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Time%20Zone%20Converter%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Time Zone Converter - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online time zone converter. Convert time between different time zones worldwide.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Time%20Zone%20Converter%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-globe"></i> Time Zone Converter</h1>
+        <p>Convert time between different time zones around the world.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="tzDateTime"><i class="fas fa-clock"></i> Date & Time</label>
+          <input type="datetime-local" id="tzDateTime" class="glass-input">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sourceTZ">From Time Zone</label>
+            <select id="sourceTZ" class="glass-input"></select>
+          </div>
+          <div class="form-group">
+            <label for="targetTZ">To Time Zone</label>
+            <select id="targetTZ" class="glass-input"></select>
+          </div>
+        </div>
+        <button class="tool-btn" onclick="convertTimeZone()"><i class="fas fa-arrow-right-arrow-left"></i> Convert</button>
+        <div class="tool-output" style="margin-top:1.5rem;text-align:center;">
+          <div style="font-size:0.85rem;color:var(--text-muted);" id="tzSourceLabel">Source Time</div>
+          <div style="font-size:1.8rem;font-weight:700;color:var(--text-light);" id="tzSourceDisplay">--</div>
+          <div style="font-size:1.2rem;color:var(--text-muted);margin:0.5rem 0;"><i class="fas fa-arrow-down"></i></div>
+          <div style="font-size:0.85rem;color:var(--text-muted);" id="tzTargetLabel">Converted Time</div>
+          <div style="font-size:2.2rem;font-weight:700;color:var(--primary-light);" id="tzTargetDisplay">--</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const timeZones = [
+      { label: 'UTC (Coordinated Universal Time)', value: 'UTC' },
+      { label: 'GMT (Greenwich Mean Time)', value: 'Europe/London' },
+      { label: 'EST (Eastern Standard Time)', value: 'America/New_York' },
+      { label: 'CST (Central Standard Time)', value: 'America/Chicago' },
+      { label: 'MST (Mountain Standard Time)', value: 'America/Denver' },
+      { label: 'PST (Pacific Standard Time)', value: 'America/Los_Angeles' },
+      { label: 'IST (India Standard Time)', value: 'Asia/Kolkata' },
+      { label: 'CET (Central European Time)', value: 'Europe/Paris' },
+      { label: 'EET (Eastern European Time)', value: 'Europe/Helsinki' },
+      { label: 'AEST (Australian Eastern Standard Time)', value: 'Australia/Sydney' },
+      { label: 'JST (Japan Standard Time)', value: 'Asia/Tokyo' },
+      { label: 'CST China (China Standard Time)', value: 'Asia/Shanghai' },
+      { label: 'BST (British Summer Time)', value: 'Europe/London' },
+      { label: 'AKST (Alaska Standard Time)', value: 'America/Anchorage' },
+      { label: 'HST (Hawaii Standard Time)', value: 'Pacific/Honolulu' },
+      { label: 'BRT (Brasilia Time)', value: 'America/Sao_Paulo' },
+      { label: 'WAT (West Africa Time)', value: 'Africa/Lagos' },
+      { label: 'CAT (Central Africa Time)', value: 'Africa/Harare' },
+      { label: 'SAST (South Africa Standard Time)', value: 'Africa/Johannesburg' },
+      { label: 'GST (Gulf Standard Time)', value: 'Asia/Dubai' },
+      { label: 'PKT (Pakistan Standard Time)', value: 'Asia/Karachi' },
+      { label: 'BST (Bangladesh Standard Time)', value: 'Asia/Dhaka' },
+      { label: 'SGT (Singapore Time)', value: 'Asia/Singapore' },
+      { label: 'NZST (New Zealand Standard Time)', value: 'Pacific/Auckland' }
+    ];
+    function populateSelects() {
+      const src = document.getElementById('sourceTZ');
+      const tgt = document.getElementById('targetTZ');
+      timeZones.forEach(tz => {
+        src.innerHTML += '<option value="' + tz.value + '">' + tz.label + '</option>';
+        tgt.innerHTML += '<option value="' + tz.value + '">' + tz.label + '</option>';
+      });
+      src.value = 'America/New_York';
+      tgt.value = 'Asia/Kolkata';
+    }
+    function convertTimeZone() {
+      const dtStr = document.getElementById('tzDateTime').value;
+      const srcTZ = document.getElementById('sourceTZ').value;
+      const tgtTZ = document.getElementById('targetTZ').value;
+      if (!dtStr) return;
+      const date = new Date(dtStr);
+      const srcOpts = { timeZone: srcTZ, year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+      const tgtOpts = { timeZone: tgtTZ, year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+      document.getElementById('tzSourceDisplay').textContent = new Intl.DateTimeFormat('en-US', srcOpts).format(date);
+      document.getElementById('tzTargetDisplay').textContent = new Intl.DateTimeFormat('en-US', tgtOpts).format(date);
+      const srcName = timeZones.find(t => t.value === srcTZ)?.label || srcTZ;
+      const tgtName = timeZones.find(t => t.value === tgtTZ)?.label || tgtTZ;
+      document.getElementById('tzSourceLabel').textContent = srcName;
+      document.getElementById('tzTargetLabel').textContent = tgtName;
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      populateSelects();
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const localISO = new Date(now.getTime() - offset * 60000).toISOString().slice(0, 16);
+      document.getElementById('tzDateTime').value = localISO;
+      convertTimeZone();
+    });
+  </script>
+</body>
+</html>

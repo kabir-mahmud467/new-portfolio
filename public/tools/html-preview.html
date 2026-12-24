@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Preview - Live HTML/CSS Preview Online | ToolsHub</title>
+  <meta name="description" content="Free online HTML preview tool. Write HTML and CSS and see the rendered output live.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/html-preview.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .html-editor-wrap { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }\n    @media (max-width:768px){ .html-editor-wrap { grid-template-columns:1fr !important; } }
+    .html-editor-wrap textarea { min-height:400px;font-family:monospace;font-size:0.9rem; }
+    .html-preview-frame { width:100%;min-height:400px;border-radius:var(--radius-sm);border:1px solid var(--glass-border);background:#fff; }
+    @media(max-width:768px){ .html-editor-wrap { grid-template-columns:1fr; } }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HTML Preview - Live HTML/CSS Preview Online","url":"https://kabirmahmud.xyz/tools/html-preview.html","description":"Free online HTML preview tool. Write HTML and CSS and see the rendered output live.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HTML Preview - Live HTML/CSS Preview Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online HTML preview tool. Write HTML and CSS and see the rendered output live.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/html-preview.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20Preview%20-%20Live%20HTML%2FCSS%20Preview%20Online%20%7C%20ToolsHub%20%7C%20too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML Preview - Live HTML/CSS Preview Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online HTML preview tool. Write HTML and CSS and see the rendered output live.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTML%20Preview%20-%20Live%20HTML%2FCSS%20Preview%20Online%20%7C%20ToolsHub%20%7C%20too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fab fa-html5"></i> HTML Preview</h1>
+        <p>Write HTML/CSS and see the live preview in real-time. Great for testing snippets.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="html-editor-wrap">
+          <div class="form-group">
+            <label for="htmlInput"><i class="fas fa-pen"></i> HTML / CSS</label>
+            <textarea id="htmlInput" placeholder="<h1>Hello World</h1>
+<p style='color:blue;'>This is a test.</p>"><h1>Hello World</h1>
+<p style="color:blue;">This is a test.</p></textarea>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-eye"></i> Live Preview</label>
+            <iframe id="previewFrame" class="html-preview-frame" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function updatePreview() {
+      const html = document.getElementById('htmlInput').value;
+      const frame = document.getElementById('previewFrame');
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open();
+      doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:system-ui,sans-serif;padding:1rem;line-height:1.6;}</style></head><body>' + html + '</body></html>');
+      doc.close();
+    }
+
+    document.getElementById('htmlInput').addEventListener('input', updatePreview);
+    updatePreview();
+  </script>
+</body>
+</html>

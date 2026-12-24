@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Deduplicator - Remove Duplicate Lines Online | ToolsHub</title>
+  <meta name="description" content="Free online text deduplicator. Remove duplicate lines from text, find unique lines, and count line frequencies. Clean up repetitive content instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/text-deduplicate.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Text Deduplicator - Remove Duplicate Lines Online","url":"https://kabirmahmud.xyz/tools/text-deduplicate.html","description":"Free online text deduplicator. Remove duplicate lines from text, find unique lines, and count line frequencies. Clean up repetitive content instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text Deduplicator - Remove Duplicate Lines Online | ToolsHub">
+  <meta property="og:description" content="Free online text deduplicator. Remove duplicate lines from text, find unique lines, and count line frequencies. Clean up repetitive content instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/text-deduplicate.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20Deduplicator%20-%20Remove%20Duplicate%20Lines%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Deduplicator - Remove Duplicate Lines Online | ToolsHub">
+  <meta name="twitter:description" content="Free online text deduplicator. Remove duplicate lines from text, find unique lines, and count line frequencies. Clean up repetitive content instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20Deduplicator%20-%20Remove%20Duplicate%20Lines%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-copy"></i> Text Deduplicator</h1>
+        <p>Free online text deduplicator. Remove duplicate lines from text, find unique lines, and count line frequencies. Clean up repetitive content instantly.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="dedupInput"><i class="fas fa-pen"></i> Enter Text (one item per line)</label>
+    <textarea id="dedupInput" placeholder="apple&#10;banana&#10;apple&#10;orange&#10;banana" rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="deduplicate('unique')"><i class="fas fa-filter"></i> Remove Duplicates</button>
+    <button class="tool-btn-outline" onclick="deduplicate('duplicates')"><i class="fas fa-layers"></i> Show Duplicates</button>
+    <button class="tool-btn-outline" onclick="deduplicate('freq')"><i class="fas fa-chart-bar"></i> Show Frequencies</button>
+    <button class="tool-btn-outline" onclick="clearDedup()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="dedupOutput"><i class="fas fa-file-lines"></i> Result</label>
+    <textarea id="dedupOutput" placeholder="Result will appear here..." rows="8" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyDedup(this)"><i class="fas fa-copy"></i> Copy Result</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function deduplicate(mode) {
+  var text = document.getElementById("dedupInput").value;
+  if (!text) { document.getElementById("dedupOutput").value = ""; window._dedupText = ""; return; }
+  var lines = text.split("\n").filter(function(l){return l.trim() !== "";});
+  var freq = {};
+  lines.forEach(function(l){freq[l] = (freq[l] || 0) + 1;});
+  var result = [];
+  if (mode === "unique") {
+    result = Object.keys(freq);
+  } else if (mode === "duplicates") {
+    result = Object.keys(freq).filter(function(l){return freq[l] > 1;});
+  } else if (mode === "freq") {
+    result = Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).map(function(l){return freq[l] + "x " + l;});
+  }
+  document.getElementById("dedupOutput").value = result.join("\n");
+  window._dedupText = result.join("\n");
+}
+function clearDedup() {
+  document.getElementById("dedupInput").value = "";
+  document.getElementById("dedupOutput").value = "";
+  window._dedupText = "";
+}
+function copyDedup(btn) {
+  if (!window._dedupText) return;
+  window.copyFeedback(btn, window._dedupText);
+}
+  </script>
+</body>
+</html>

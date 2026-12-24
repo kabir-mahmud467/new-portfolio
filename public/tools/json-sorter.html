@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Sorter - Sort JSON Arrays and Objects Online | ToolsHub</title>
+  <meta name="description" content="Free online JSON sorter. Sort JSON arrays and objects alphabetically or numerically. Indent and format your JSON data with customizable sorting options.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/json-sorter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Sorter - Sort JSON Arrays and Objects Online","url":"https://kabirmahmud.xyz/tools/json-sorter.html","description":"Free online JSON sorter. Sort JSON arrays and objects alphabetically or numerically. Indent and format your JSON data with customizable sorting options.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON Sorter - Sort JSON Arrays and Objects Online | ToolsHub">
+  <meta property="og:description" content="Free online JSON sorter. Sort JSON arrays and objects alphabetically or numerically. Indent and format your JSON data with customizable sorting options.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/json-sorter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20Sorter%20-%20Sort%20JSON%20Arrays%20and%20Objects%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Sorter - Sort JSON Arrays and Objects Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JSON sorter. Sort JSON arrays and objects alphabetically or numerically. Indent and format your JSON data with customizable sorting options.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20Sorter%20-%20Sort%20JSON%20Arrays%20and%20Objects%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-sort"></i> JSON Sorter</h1>
+        <p>Free online JSON sorter. Sort JSON arrays and objects alphabetically or numerically. Indent and format your JSON data with customizable sorting options.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Sort By</label>
+      <select id="jsSortKey" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="key">Key Name</option><option value="value">Value</option><option value="length">Array Length</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Order</label>
+      <select id="jsSortOrder" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="asc">Ascending</option><option value="desc">Descending</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-code"></i> Input JSON</label>
+    <textarea id="jsSortInput" style="width:100%;min-height:150px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="8">{"c":3,"a":1,"b":2,"d":4}</textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="sortJSON()"><i class="fas fa-sort"></i> Sort</button>
+    <button class="tool-btn-outline" onclick="document.getElementById('jsSortInput').value='';document.getElementById('jsSortOutput').value='';"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label>Output JSON</label>
+    <textarea id="jsSortOutput" readonly style="width:100%;min-height:150px;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="8"></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyJSSort(this)"><i class="fas fa-copy"></i> Copy Output</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function sortJSON(){
+  var input=document.getElementById("jsSortInput").value.trim();
+  if(!input){document.getElementById("jsSortOutput").value="Please enter valid JSON.";return;}
+  try{
+    var data=JSON.parse(input);
+    var order=document.getElementById("jsSortOrder").value;
+    if(Array.isArray(data)){
+      data.sort(function(a,b){return order==="asc"?a-b:b-a;});
+    }else if(typeof data==="object"&&data!==null){
+      var sorted={};
+      var keys=Object.keys(data);
+      var sortBy=document.getElementById("jsSortKey").value;
+      if(sortBy==="key"){keys.sort();}
+      else if(sortBy==="value"){keys.sort(function(a,b){var va=data[a],vb=data[b];if(typeof va==="number"&&typeof vb==="number")return order==="asc"?va-vb:vb-va;return order==="asc"?String(va).localeCompare(String(vb)):String(vb).localeCompare(String(va));});}
+      if(order==="desc"&&sortBy==="key")keys.reverse();
+      keys.forEach(function(k){sorted[k]=data[k];});
+      data=sorted;
+    }
+    document.getElementById("jsSortOutput").value=JSON.stringify(data,null,2);
+    window._jsSort=JSON.stringify(data,null,2);
+  }catch(e){document.getElementById("jsSortOutput").value="Invalid JSON: "+e.message;}
+}
+function copyJSSort(b){if(!window._jsSort)return;window.copyFeedback(b,window._jsSort);}
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest Calculator - Calculate Invest.. | ToolsHub</title>
+  <meta name="description" content="Free online compound interest calculator. Calculate how your investments grow over time with compound interest. See yearly breakdown of contributions and earnings.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/compound-interest-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator - Calculate Investment Growth Online","url":"https://kabirmahmud.xyz/tools/compound-interest-calculator.html","description":"Free online compound interest calculator. Calculate how your investments grow over time with compound interest. See yearly breakdown of contributions and earnings.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compound Interest Calculator - Calculate Investment Growth Online | ToolsHub">
+  <meta property="og:description" content="Free online compound interest calculator. Calculate how your investments grow over time with compound interest. See yearly breakdown of contributions and earnings.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/compound-interest-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Compound%20Interest%20Calculator%20-%20Calculate%20Investment%20Growth%20O">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compound Interest Calculator - Calculate Investment Growth Online | ToolsHub">
+  <meta name="twitter:description" content="Free online compound interest calculator. Calculate how your investments grow over time with compound interest. See yearly breakdown of contributions and earnings.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Compound%20Interest%20Calculator%20-%20Calculate%20Investment%20Growth%20O">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-chart-line"></i> Compound Interest Calculator</h1>
+        <p>Free online compound interest calculator. Calculate how your investments grow over time with compound interest. See yearly breakdown of contributions and earnings.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+    <div class="form-group" style="margin:0;">
+      <label>Initial Investment ($)</label>
+      <input type="number" id="ciPrincipal" value="10000" min="0" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Monthly Contribution ($)</label>
+      <input type="number" id="ciMonthly" value="500" min="0" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Annual Interest Rate (%)</label>
+      <input type="number" id="ciRate" value="7" step="0.1" min="0" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Time (years)</label>
+      <input type="number" id="ciYears" value="10" min="1" max="100" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div class="form-group" style="margin:0;">
+      <label>Compound Frequency</label>
+      <select id="ciFreq" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+        <option value="12">Monthly</option>
+        <option value="4">Quarterly</option>
+        <option value="1">Annually</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="calcCompound()"><i class="fas fa-calculator"></i> Calculate</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Results</label>
+    <div id="ciResult" class="tool-output" style="font-size:0.95rem;line-height:1.8;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyCI(this)"><i class="fas fa-copy"></i> Copy Results</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function calcCompound() {
+  var p = parseFloat(document.getElementById("ciPrincipal").value);
+  var m = parseFloat(document.getElementById("ciMonthly").value);
+  var r = parseFloat(document.getElementById("ciRate").value) / 100;
+  var t = parseInt(document.getElementById("ciYears").value);
+  var n = parseInt(document.getElementById("ciFreq").value);
+  if (p < 0 || m < 0 || r <= 0 || t <= 0) { document.getElementById("ciResult").textContent = "Please enter valid values."; window._ciText = ""; return; }
+  var totalContributions = p + m * 12 * t;
+  var ratePerPeriod = r / n;
+  var totalPeriods = n * t;
+  var futureValue = p * Math.pow(1 + ratePerPeriod, totalPeriods);
+  futureValue += m * ((Math.pow(1 + ratePerPeriod, totalPeriods) - 1) / ratePerPeriod) * (ratePerPeriod > 0 ? 1 : totalPeriods);
+  var totalEarnings = futureValue - totalContributions;
+  var lines = [];
+  lines.push("Final Balance:      $" + futureValue.toFixed(2));
+  lines.push("Total Contributions: $" + totalContributions.toFixed(2));
+  lines.push("Total Earnings:     $" + totalEarnings.toFixed(2));
+  lines.push("Initial Investment: $" + p.toFixed(2));
+  lines.push("Monthly Deposit:    $" + m.toFixed(2));
+  lines.push("Interest Rate:      " + (r * 100).toFixed(2) + "%");
+  lines.push("Time Period:        " + t + " years");
+  document.getElementById("ciResult").textContent = lines.join("\n");
+  window._ciText = lines.join("\n");
+}
+function copyCI(btn) {
+  if (!window._ciText) return;
+  window.copyFeedback(btn, window._ciText);
+}
+  </script>
+</body>
+</html>

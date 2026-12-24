@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV Viewer - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online CSV viewer. Display CSV data in an interactive, sortable table.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/csv-viewer.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Viewer - ToolsHub","url":"https://kabirmahmud.xyz/tools/csv-viewer.html","description":"Free online CSV viewer. Display CSV data in an interactive, sortable table.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSV Viewer - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online CSV viewer. Display CSV data in an interactive, sortable table.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/csv-viewer.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSV%20Viewer%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSV Viewer - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online CSV viewer. Display CSV data in an interactive, sortable table.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSV%20Viewer%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-table"></i> CSV Viewer</h1>
+        <p>View and format CSV data in a clean table with sorting and search.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-upload"></i> Upload CSV File</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose a CSV file...</span>
+            <button class="file-input-browse" onclick="document.getElementById('csvFileInput').click()">Browse</button>
+          </div>
+        </div>
+        <div class="tool-divider"><span>or</span></div>
+        <div class="tool-form-group">
+          <label class="tool-label">Paste CSV Data</label>
+          <textarea id="csvTextarea" class="tool-textarea" rows="6" placeholder="Paste your CSV data here..."></textarea>
+        </div>
+        <div class="tool-form-row">
+          <div class="tool-form-group">
+            <label class="tool-label">Delimiter</label>
+            <select id="delimiterSelect" class="tool-select">
+              <option value=",">Comma (,)</option>
+              <option value="\t">Tab</option>
+              <option value=";">Semicolon (;)</option>
+              <option value="|">Pipe (|)</option>
+            </select>
+          </div>
+          <div class="tool-form-group">
+            <label class="tool-label">Has Header Row</label>
+            <label class="tool-checkbox">
+              <input type="checkbox" id="hasHeader" checked>
+              <span class="checkmark"></span>
+              Yes
+            </label>
+          </div>
+        </div>
+        <div class="tool-form-group">
+          <button id="loadBtn" class="tool-btn tool-btn-primary"><i class="fas fa-play"></i> Load CSV</button>
+        </div>
+        <div id="csvInfo" style="display:none;" class="tool-form-group">
+          <p class="tool-info-text" id="statsText"></p>
+        </div>
+        <div id="csvSearch" style="display:none;" class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-search"></i> Search</label>
+          <input type="text" id="searchInput" class="tool-input" placeholder="Search rows...">
+        </div>
+        <div id="tableContainer" style="display:none;overflow-x:auto;">
+          <table id="csvTable" class="tool-table"></table>
+        </div>
+        <div id="exportContainer" style="display:none;" class="tool-form-group">
+          <button id="exportBtn" class="tool-btn"><i class="fas fa-download"></i> Export as CSV</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const csvFileInput = document.getElementById('csvFileInput');
+      const csvTextarea = document.getElementById('csvTextarea');
+      const delimiterSelect = document.getElementById('delimiterSelect');
+      const hasHeader = document.getElementById('hasHeader');
+      const loadBtn = document.getElementById('loadBtn');
+      const csvInfo = document.getElementById('csvInfo');
+      const statsText = document.getElementById('statsText');
+      const csvSearch = document.getElementById('csvSearch');
+      const searchInput = document.getElementById('searchInput');
+      const tableContainer = document.getElementById('tableContainer');
+      const csvTable = document.getElementById('csvTable');
+      const exportContainer = document.getElementById('exportContainer');
+      const exportBtn = document.getElementById('exportBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      let parsedData = [];
+      let headers = [];
+      let sortCol = -1;
+      let sortAsc = true;
+
+      function parseCSV(text, delim){
+        const lines = [];
+        let current = [];
+        let field = '';
+        let inQuotes = false;
+        for(let i=0; i<text.length; i++){
+          const ch = text[i];
+          if(inQuotes){
+            if(ch === '"'){
+              if(i+1 < text.length && text[i+1] === '"'){
+                field += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              field += ch;
+            }
+          } else {
+            if(ch === '"'){
+              inQuotes = true;
+            } else if(ch === delim){
+              current.push(field);
+              field = '';
+            } else if(ch === '\n' || (ch === '\r' && text[i+1] === '\n')){
+              current.push(field);
+              field = '';
+              if(current.length > 0 && current.some(f=>f.trim()!=='')){
+                lines.push(current);
+              }
+              current = [];
+              if(ch === '\r') i++;
+            } else if(ch === '\r'){
+              current.push(field);
+              field = '';
+              if(current.length > 0 && current.some(f=>f.trim()!=='')){
+                lines.push(current);
+              }
+              current = [];
+            } else {
+              field += ch;
+            }
+          }
+        }
+        current.push(field);
+        if(current.length > 0 && current.some(f=>f.trim()!=='')){
+          lines.push(current);
+        }
+        return lines;
+      }
+
+      function loadData(text){
+        const delim = delimiterSelect.value === '\t' ? '\t' : delimiterSelect.value;
+        const lines = parseCSV(text, delim);
+        if(lines.length === 0){
+          alert('No data found.');
+          return;
+        }
+        const hasHdr = hasHeader.checked;
+        if(hasHdr){
+          headers = lines[0];
+          parsedData = lines.slice(1);
+        } else {
+          headers = Array.from({length: lines[0].length}, (_,i) => `Col ${i+1}`);
+          parsedData = lines;
+        }
+        sortCol = -1;
+        sortAsc = true;
+        renderTable();
+        csvInfo.style.display = 'block';
+        statsText.textContent = `${parsedData.length} rows × ${headers.length} columns`;
+        csvSearch.style.display = 'block';
+        exportContainer.style.display = 'block';
+        csvSearch.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+
+      function renderTable(){
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let filteredData = parsedData;
+        if(searchTerm){
+          filteredData = parsedData.filter(row =>
+            row.some(cell => cell.toLowerCase().includes(searchTerm))
+          );
+        }
+        let thead = '<thead><tr>';
+        headers.forEach((h, i) => {
+          const arrow = i === sortCol ? (sortAsc ? ' &#9650;' : ' &#9660;') : '';
+          thead += `<th data-col="${i}">${h}${arrow}</th>`;
+        });
+        thead += '</tr></thead>';
+        let tbody = '<tbody>';
+        const displayData = sortCol >= 0 ? [...filteredData].sort((a,b) => {
+          const va = (a[sortCol]||'').toLowerCase();
+          const vb = (b[sortCol]||'').toLowerCase();
+          if(va < vb) return sortAsc ? -1 : 1;
+          if(va > vb) return sortAsc ? 1 : -1;
+          return 0;
+        }) : filteredData;
+        displayData.forEach(row => {
+          tbody += '<tr>';
+          headers.forEach((_, i) => {
+            tbody += `<td>${escapeHtml(row[i]||'')}</td>`;
+          });
+          tbody += '</tr>';
+        });
+        tbody += '</tbody>';
+        csvTable.innerHTML = thead + tbody;
+        tableContainer.style.display = 'block';
+        document.querySelectorAll('#csvTable th').forEach(th => {
+          th.addEventListener('click', function(){
+            const col = parseInt(this.dataset.col);
+            if(sortCol === col){
+              sortAsc = !sortAsc;
+            } else {
+              sortCol = col;
+              sortAsc = true;
+            }
+            renderTable();
+          });
+        });
+        statsText.textContent = `${filteredData.length} rows × ${headers.length} columns${searchTerm ? ` (filtered from ${parsedData.length})` : ''}`;
+      }
+
+      function escapeHtml(str){
+        const d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+      }
+
+      loadBtn.addEventListener('click', function(){
+        const text = csvTextarea.value.trim();
+        if(text){
+          loadData(text);
+          return;
+        }
+        alert('Paste CSV data or upload a file first.');
+      });
+
+      csvFileInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        filePlaceholder.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          csvTextarea.value = ev.target.result;
+          loadData(ev.target.result);
+        };
+        reader.readAsText(file);
+      });
+
+      searchInput.addEventListener('input', function(){
+        if(parsedData.length) renderTable();
+      });
+
+      delimiterSelect.addEventListener('change', function(){
+        if(csvTextarea.value.trim()) loadData(csvTextarea.value);
+      });
+
+      hasHeader.addEventListener('change', function(){
+        if(csvTextarea.value.trim()) loadData(csvTextarea.value);
+      });
+
+      exportBtn.addEventListener('click', function(){
+        const delim = delimiterSelect.value === '\t' ? '\t' : delimiterSelect.value;
+        let csv = '';
+        if(headers.length){
+          csv += headers.map(h => `"${h.replace(/"/g,'""')}"`).join(delim) + '\n';
+        }
+        parsedData.forEach(row => {
+          csv += row.map(c => `"${(c||'').replace(/"/g,'""')}"`).join(delim) + '\n';
+        });
+        const a = document.createElement('a');
+        a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+        a.download = 'exported.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    })();
+  </script>
+</body>
+</html>

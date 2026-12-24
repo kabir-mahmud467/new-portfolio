@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reverse Text - Reverse, Mirror & Flip Text Online | ToolsHub</title>
+  <meta name="description" content="Free online text reverser. Reverse words, reverse letters, flip text upside down, and mirror text. Multiple text transformation modes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/reverse-text.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Reverse Text - Reverse, Mirror & Flip Text Online","url":"https://kabirmahmud.xyz/tools/reverse-text.html","description":"Free online text reverser. Reverse words, reverse letters, flip text upside down, and mirror text. Multiple text transformation modes.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reverse Text - Reverse, Mirror &amp; Flip Text Online | ToolsHub">
+  <meta property="og:description" content="Free online text reverser. Reverse words, reverse letters, flip text upside down, and mirror text. Multiple text transformation modes.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/reverse-text.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Reverse%20Text%20-%20Reverse%2C%20Mirror%20%26%20Flip%20Text%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reverse Text - Reverse, Mirror &amp; Flip Text Online | ToolsHub">
+  <meta name="twitter:description" content="Free online text reverser. Reverse words, reverse letters, flip text upside down, and mirror text. Multiple text transformation modes.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Reverse%20Text%20-%20Reverse%2C%20Mirror%20%26%20Flip%20Text%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-arrows-alt-h"></i> Reverse Text</h1>
+        <p>Free online text reverser. Reverse words, reverse letters, flip text upside down, and mirror text. Multiple text transformation modes.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="revInput"><i class="fas fa-pen"></i> Enter Text</label>
+    <textarea id="revInput" placeholder="Type or paste text here to reverse..." rows="5"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="reverseText('full')"><i class="fas fa-arrow-right"></i> Reverse All</button>
+    <button class="tool-btn-outline" onclick="reverseText('words')"><i class="fas fa-words"></i> Reverse Words</button>
+    <button class="tool-btn-outline" onclick="reverseText('letters')"><i class="fas fa-font"></i> Reverse Letters</button>
+    <button class="tool-btn-outline" onclick="reverseText('mirror')"><i class="fas fa-axe"></i> Mirror Text</button>
+    <button class="tool-btn-outline" onclick="clearRev()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="revOutput"><i class="fas fa-file-lines"></i> Result</label>
+    <textarea id="revOutput" placeholder="Transformed text will appear here..." rows="5" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyRev(this)"><i class="fas fa-copy"></i> Copy Result</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function reverseText(mode) {
+  var text = document.getElementById("revInput").value;
+  if (!text) { document.getElementById("revOutput").value = ""; return; }
+  var result = "";
+  if (mode === "full") result = text.split("").reverse().join("");
+  else if (mode === "words") result = text.split(" ").reverse().join(" ");
+  else if (mode === "letters") result = text.split("").reverse().join("");
+  else if (mode === "mirror") {
+    var map = {a:"ɐ",b:"q",c:"ɔ",d:"p",e:"ǝ",f:"ɟ",g:"ɓ",h:"ɥ",i:"ᴉ",j:"ɾ",k:"ʞ",l:"l",m:"ɯ",n:"u",o:"o",p:"d",q:"b",r:"ɹ",s:"s",t:"ʇ",u:"n",v:"ʌ",w:"ʍ",x:"x",y:"ʎ",z:"z",A:"∀",B:"B",C:"Ɔ",D:"D",E:"Ǝ",F:"Ⅎ",G:"⅁",H:"H",I:"I",J:"ſ",K:"K",L:"˥",M:"M",N:"N",O:"O",P:"Ԁ",Q:"Q",R:"R",S:"S",T:"⊥",U:"∩",V:"Λ",W:"M",X:"X",Y:"⅄",Z:"Z","0":"0","1":"Ɩ","2":"2","3":"Ɛ","4":"ᔭ","5":"5","6":"9","7":"Ɫ","8":"8","9":"6","!":"¡","?":"¿",".":"˙",",":"'","'":",",'"':"''", "(":")", ")":"(","[":"]","]":"[","{":"}","}":"{","<":">",">":"<","&":"⅋","_":"‾"," ":" "};
+    result = text.split("").map(function(c) { return map[c] || c; }).reverse().join("");
+  }
+  document.getElementById("revOutput").value = result;
+  window._revText = result;
+}
+function clearRev() {
+  document.getElementById("revInput").value = "";
+  document.getElementById("revOutput").value = "";
+  window._revText = "";
+}
+function copyRev(btn) {
+  if (!window._revText) return;
+  window.copyFeedback(btn, window._revText);
+}
+  </script>
+</body>
+</html>

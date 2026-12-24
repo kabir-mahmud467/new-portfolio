@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS to SCSS Converter - Convert CSS to SCSS | ToolsHub</title>
+  <meta name="description" content="Free online CSS to SCSS converter. Convert plain CSS to SCSS with variables, nesting, and mixins. Fast and private.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/css-to-scss.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS to SCSS Converter - Convert CSS to SCSS Online","url":"https://kabirmahmud.xyz/tools/css-to-scss.html","description":"Free online CSS to SCSS converter. Convert plain CSS to SCSS with variables, nesting, and mixins. Fast and private.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS to SCSS Converter - Convert CSS to SCSS Online | ToolsHub">
+  <meta property="og:description" content="Free online CSS to SCSS converter. Convert plain CSS to SCSS with variables, nesting, and mixins. Fast and private.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/css-to-scss.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20to%20SCSS%20Converter%20-%20Convert%20CSS%20to%20SCSS%20Online%20%7C%20ToolsHu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS to SCSS Converter - Convert CSS to SCSS Online | ToolsHub">
+  <meta name="twitter:description" content="Free online CSS to SCSS converter. Convert plain CSS to SCSS with variables, nesting, and mixins. Fast and private.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20to%20SCSS%20Converter%20-%20Convert%20CSS%20to%20SCSS%20Online%20%7C%20ToolsHu">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-sass"></i> CSS to SCSS Converter</h1>
+        <p>Convert plain CSS to SCSS with variables, nesting, and mixins.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="cssInput"><i class="fas fa-pen"></i> Enter CSS</label>
+          <textarea id="cssInput" placeholder="Paste your CSS here..." style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="convert()" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Convert</button>
+          <button onclick="clearAll()" class="btn btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+          <button onclick="copyOutput()" class="btn btn-secondary"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="scssOutput"><i class="fas fa-output"></i> SCSS Output</label>
+          <textarea id="scssOutput" readonly style="font-family:monospace;min-height:200px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    function convert() {
+      let css = document.getElementById('cssInput').value;
+      const colorVarMap = {};
+      let varCounter = 1;
+      const hexRegex = /(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))/g;
+      let match;
+      while ((match = hexRegex.exec(css)) !== null) {
+        const hex = match[1];
+        if (!colorVarMap[hex]) {
+          colorVarMap[hex] = '$color' + varCounter++;
+        }
+      }
+      let scss = css;
+      for (const [hex, varName] of Object.entries(colorVarMap)) {
+        scss = scss.replace(new RegExp(hex.replace('#', '\\#'), 'g'), varName);
+      }
+      const varDeclarations = Object.entries(colorVarMap).map(([hex, varName]) => varName + ': ' + hex + ';').join('\n');
+      if (varDeclarations) scss = varDeclarations + '\n\n' + scss;
+
+      const vendorPrefixed = {};
+      const vpRegex = /(-webkit-|-moz-|-ms-|-o-)([a-z-]+)\s*:\s*([^;]+);/g;
+      while ((match = vpRegex.exec(css)) !== null) {
+        const prop = match[2];
+        const val = match[3];
+        if (!vendorPrefixed[prop + ': ' + val]) {
+          vendorPrefixed[prop + ': ' + val] = true;
+        }
+      }
+      for (const key of Object.keys(vendorPrefixed)) {
+        const [prop, val] = key.split(': ');
+        const mixinName = prop.replace(/-/g, '_');
+        const mixin = '@mixin ' + mixinName + ' {\n  @each $prefix in -webkit-, -moz-, -ms-, -o- {\n    #{$prefix}' + prop + ': ' + val + ';\n  }\n  ' + prop + ': ' + val + ';\n}\n\n';
+        scss = mixin + scss;
+        scss = scss.replace(new RegExp('-webkit-' + prop + '\\s*:\\s*' + val + ';?-moz-' + prop + '\\s*:\\s*' + val + ';?-ms-' + prop + '\\s*:\\s*' + val + ';?-o-' + prop + '\\s*:\\s*' + val + ';?', 'g'), '@include ' + mixinName + ';');
+      }
+
+      const nestingMap = {};
+      const ruleRegex = /([^\n{]+)\{([^}]+)\}/g;
+      while ((match = ruleRegex.exec(css)) !== null) {
+        const selector = match[1].trim();
+        const body = match[2].trim();
+        const parentMatch = selector.match(/^(\S+)\s+(\S+)$/);
+        if (parentMatch && body) {
+          const parent = parentMatch[1];
+          const child = parentMatch[2];
+          if (!nestingMap[parent]) nestingMap[parent] = [];
+          nestingMap[parent].push({ child, body });
+        }
+      }
+      for (const [parent, children] of Object.entries(nestingMap)) {
+        const parentRegex = new RegExp(parent.replace(/\./g, '\\.').replace(/#/g, '\\#') + '\\s*\\{[^}]+\\}', 'g');
+        let nestedBody = children.map(c => '  ' + c.child + ' {\n    ' + c.body.split(';').filter(Boolean).map(b => '    ' + b.trim() + ';').join('\n') + '\n  }').join('\n');
+        scss = scss.replace(parentRegex, parent + ' {\n' + nestedBody + '\n}');
+      }
+
+      document.getElementById('scssOutput').value = scss;
+    }
+
+    function clearAll() {
+      document.getElementById('cssInput').value = '';
+      document.getElementById('scssOutput').value = '';
+    }
+
+    function copyOutput() {
+      const out = document.getElementById('scssOutput');
+      out.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+</html>

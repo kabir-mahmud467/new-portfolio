@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Converter - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online image converter. Convert images between PNG, JPEG, WebP, and GIF formats.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/image-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Converter - ToolsHub","url":"https://kabirmahmud.xyz/tools/image-converter.html","description":"Free online image converter. Convert images between PNG, JPEG, WebP, and GIF formats.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image Converter - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online image converter. Convert images between PNG, JPEG, WebP, and GIF formats.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/image-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20Converter%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Converter - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online image converter. Convert images between PNG, JPEG, WebP, and GIF formats.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20Converter%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-exchange-alt"></i> Image Converter</h1>
+        <p>Convert images between PNG, JPEG, WebP, and GIF formats.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-image"></i> Upload Image</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="imageInput" accept="image/*" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose an image...</span>
+            <button class="file-input-browse" onclick="document.getElementById('imageInput').click()">Browse</button>
+          </div>
+        </div>
+        <div class="tool-form-group" id="previewContainer" style="display:none;">
+          <label class="tool-label">Preview</label>
+          <div class="image-preview-container">
+            <img id="preview" class="tool-image-preview" alt="Preview">
+          </div>
+          <p class="tool-info-text" id="fileInfo"></p>
+        </div>
+        <div id="controls" style="display:none;">
+          <div class="tool-form-row">
+            <div class="tool-form-group" style="flex:1;">
+              <label class="tool-label">Convert to</label>
+              <select id="formatSelect" class="tool-select">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+                <option value="bmp">BMP</option>
+                <option value="gif">GIF</option>
+              </select>
+            </div>
+          </div>
+          <div class="tool-form-group" id="qualityGroup" style="display:none;">
+            <label class="tool-label">Quality</label>
+            <input type="range" id="qualitySlider" class="tool-slider" min="1" max="100" value="90">
+            <span id="qualityValue" class="tool-slider-value">90%</span>
+          </div>
+          <div class="tool-form-group">
+            <button id="convertBtn" class="tool-btn tool-btn-primary"><i class="fas fa-exchange-alt"></i> Convert &amp; Download</button>
+          </div>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">Converted Image</label>
+            <div class="image-preview-container">
+              <img id="resultPreview" class="tool-image-preview" alt="Converted">
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <p id="resultInfo" class="tool-info-text"></p>
+          </div>
+          <div class="tool-form-group">
+            <button id="downloadBtn" class="tool-btn tool-btn-primary"><i class="fas fa-download"></i> Download Converted Image</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      const imgInput = document.getElementById('imageInput');
+      const preview = document.getElementById('preview');
+      const previewContainer = document.getElementById('previewContainer');
+      const fileInfo = document.getElementById('fileInfo');
+      const controls = document.getElementById('controls');
+      const formatSelect = document.getElementById('formatSelect');
+      const qualitySlider = document.getElementById('qualitySlider');
+      const qualityGroup = document.getElementById('qualityGroup');
+      const qualityValue = document.getElementById('qualityValue');
+      const convertBtn = document.getElementById('convertBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const resultPreview = document.getElementById('resultPreview');
+      const resultInfo = document.getElementById('resultInfo');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const filePlaceholder = document.getElementById('filePlaceholder');
+
+      let originalImg = null;
+      let originalFile = null;
+      let blobUrl = null;
+
+      imgInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if(!file) return;
+        originalFile = file;
+        filePlaceholder.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          const img = new Image();
+          img.onload = function(){
+            originalImg = img;
+            preview.src = ev.target.result;
+            previewContainer.style.display = 'block';
+            controls.style.display = 'block';
+            fileInfo.textContent = `Original: ${img.naturalWidth} × ${img.naturalHeight} px | ${(file.size / 1024).toFixed(1)} KB | ${file.type || 'unknown'}`;
+            resultContainer.style.display = 'none';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      formatSelect.addEventListener('change', function(){
+        const v = this.value;
+        qualityGroup.style.display = (v === 'jpeg' || v === 'webp') ? 'block' : 'none';
+      });
+
+      qualitySlider.addEventListener('input', function(){
+        qualityValue.textContent = this.value + '%';
+      });
+
+      function convert(){
+        if(!originalImg) return;
+        const format = formatSelect.value;
+        let mimeType = 'image/png';
+        let ext = 'png';
+        if(format === 'jpeg'){ mimeType = 'image/jpeg'; ext = 'jpg'; }
+        else if(format === 'webp'){ mimeType = 'image/webp'; ext = 'webp'; }
+        else if(format === 'bmp'){ mimeType = 'image/bmp'; ext = 'bmp'; }
+        else if(format === 'gif'){ mimeType = 'image/gif'; ext = 'gif'; }
+        const quality = (format === 'jpeg' || format === 'webp') ? parseInt(qualitySlider.value) / 100 : undefined;
+        const canvas = document.createElement('canvas');
+        canvas.width = originalImg.naturalWidth;
+        canvas.height = originalImg.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(originalImg, 0, 0);
+        if(format === 'jpeg'){
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(originalImg, 0, 0);
+        }
+        canvas.toBlob(function(blob){
+          if(blobUrl) URL.revokeObjectURL(blobUrl);
+          blobUrl = URL.createObjectURL(blob);
+          resultPreview.src = blobUrl;
+          resultInfo.textContent = `Format: ${format.toUpperCase()} | Size: ${originalImg.naturalWidth} × ${originalImg.naturalHeight} px | File size: ${(blob.size / 1024).toFixed(1)} KB`;
+          resultContainer.style.display = 'block';
+          resultContainer.scrollIntoView({behavior:'smooth',block:'start'});
+          downloadBtn.onclick = function(){
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            const name = (originalFile ? originalFile.name.replace(/\.[^.]+$/, '') : 'converted');
+            a.download = name + '.' + ext;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+        }, mimeType, quality);
+      }
+
+      convertBtn.addEventListener('click', convert);
+    })();
+  </script>
+</body>
+</html>

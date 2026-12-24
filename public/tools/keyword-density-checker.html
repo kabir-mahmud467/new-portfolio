@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Density Checker - Analyze Keyword Frequ.. | ToolsHub</title>
+  <meta name="description" content="Free online keyword density checker tool. Analyze keyword frequency and density distribution in your text. Filter stop words and sort by frequency.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/keyword-density-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .density-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+    .density-table { width: 100%; border-collapse: collapse; }
+    .density-table th, .density-table td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .density-table th { color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
+    .density-table td { color: var(--text-light); }
+    .density-bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stopwords-toggle { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+    .stopwords-toggle label { color: var(--text-muted); cursor: pointer; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Keyword Density Checker - Analyze Keyword Frequency Online","url":"https://kabirmahmud.xyz/tools/keyword-density-checker.html","description":"Free online keyword density checker tool. Analyze keyword frequency and density distribution in your text. Filter stop words and sort by frequency.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Keyword Density Checker - Analyze Keyword Frequency Online | ToolsHub">
+  <meta property="og:description" content="Free online keyword density checker tool. Analyze keyword frequency and density distribution in your text. Filter stop words and sort by frequency.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/keyword-density-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Keyword%20Density%20Checker%20-%20Analyze%20Keyword%20Frequency%20Online%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keyword Density Checker - Analyze Keyword Frequency Online | ToolsHub">
+  <meta name="twitter:description" content="Free online keyword density checker tool. Analyze keyword frequency and density distribution in your text. Filter stop words and sort by frequency.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Keyword%20Density%20Checker%20-%20Analyze%20Keyword%20Frequency%20Online%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-key"></i> Keyword Density Checker</h1>
+        <p>Analyze keyword frequency and density distribution in your text. Filter out stop words and sort by frequency.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="textInput"><i class="fas fa-pen"></i> Enter your text</label>
+          <textarea id="textInput" placeholder="Type or paste your text here..." rows="8"></textarea>
+        </div>
+
+        <div class="stopwords-toggle">
+          <input type="checkbox" id="filterStopwords" checked>
+          <label for="filterStopwords"><i class="fas fa-filter"></i> Filter out common stop words (the, a, an, in, of, etc.)</label>
+        </div>
+
+        <button class="btn-primary" onclick="analyzeDensity()"><i class="fas fa-chart-bar"></i> Analyze</button>
+
+        <div id="results" style="display:none;">
+          <div class="stats-grid">
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="totalWords">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Total Words</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="uniqueWords">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Unique Words</div>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:1rem;">
+              <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="stopWordsCount">0</div>
+              <div style="color:var(--text-muted);font-size:0.85rem;">Stop Words</div>
+            </div>
+          </div>
+
+          <div class="density-table-wrap">
+            <table class="density-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Keyword</th>
+                  <th>Count</th>
+                  <th>Frequency %</th>
+                  <th>Distribution</th>
+                </tr>
+              </thead>
+              <tbody id="densityBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    const stopWords = new Set([
+      'the','a','an','in','of','to','and','is','it','for','on','that','this','with','as','are','was','were','be','been','being',
+      'have','has','had','do','does','did','will','would','shall','should','may','might','must','can','could','at','by','from',
+      'or','not','no','nor','but','if','so','up','out','about','into','over','after','all','also','am','among','any','because',
+      'before','between','each','every','few','more','most','much','my','its','our','own','per','such','than','then','there',
+      'these','they','through','too','under','upon','very','we','what','when','where','which','while','who','your','just',
+      'some','here','he','she','his','her','him','me','i','you','them','their','us','get','got','how','why','now','even',
+      'only','still','always','never','both','else','off','once','one','two','other','another','well','back','been','being',
+      'say','says','said','make','makes','made','like','take','takes','took','know','knows','knew','see','seen','come','came',
+      'go','goes','went','give','gives','given','find','finds','found','think','thinks','thought','told','let','lets','part'
+    ]);
+
+    function analyzeDensity() {
+      const text = document.getElementById('textInput').value.trim();
+      const filterStopwords = document.getElementById('filterStopwords').checked;
+      const results = document.getElementById('results');
+
+      if (!text) { results.style.display = 'none'; return; }
+
+      const words = text.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
+      const totalWords = words.length;
+      const freq = {};
+      let stopCount = 0;
+
+      words.forEach(w => {
+        if (stopWords.has(w)) { stopCount++; }
+        if (filterStopwords && stopWords.has(w)) return;
+        freq[w] = (freq[w] || 0) + 1;
+      });
+
+      const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+      const uniqueWords = sorted.length;
+      const filteredTotal = filterStopwords ? totalWords - stopCount : totalWords;
+
+      document.getElementById('totalWords').textContent = totalWords;
+      document.getElementById('uniqueWords').textContent = uniqueWords;
+      document.getElementById('stopWordsCount').textContent = stopCount;
+
+      const tbody = document.getElementById('densityBody');
+      tbody.innerHTML = '';
+      sorted.forEach(([word, count], i) => {
+        const pct = filteredTotal > 0 ? ((count / filteredTotal) * 100) : 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td><strong>${word}</strong></td>
+          <td>${count}</td>
+          <td>${pct.toFixed(2)}%</td>
+          <td style="min-width:120px;"><div class="density-bar" style="width:${Math.min(pct * 5, 100)}%;"></div></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      results.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

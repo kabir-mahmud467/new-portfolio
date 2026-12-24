@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette from Image - Extract Colors from.. | ToolsHub</title>
+  <meta name="description" content="Free online tool to extract a color palette from an image. Upload any image to get the dominant colors in HEX format. Perfect for designers and artists.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/color-palette-from-image.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Color Palette from Image - Extract Colors from Image Online","url":"https://kabirmahmud.xyz/tools/color-palette-from-image.html","description":"Free online tool to extract a color palette from an image. Upload any image to get the dominant colors in HEX format. Perfect for designers and artists.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Color Palette from Image - Extract Colors from Image Online | ToolsHub">
+  <meta property="og:description" content="Free online tool to extract a color palette from an image. Upload any image to get the dominant colors in HEX format. Perfect for designers and artists.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/color-palette-from-image.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Color%20Palette%20from%20Image%20-%20Extract%20Colors%20from%20Image%20Online%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Palette from Image - Extract Colors from Image Online | ToolsHub">
+  <meta name="twitter:description" content="Free online tool to extract a color palette from an image. Upload any image to get the dominant colors in HEX format. Perfect for designers and artists.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Color%20Palette%20from%20Image%20-%20Extract%20Colors%20from%20Image%20Online%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-image"></i> Color Palette from Image</h1>
+        <p>Free online tool to extract a color palette from an image. Upload any image to get the dominant colors in HEX format. Perfect for designers and artists.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 0;">
+    <div id="cpDrop" style="border:2px dashed rgba(255,255,255,0.2);border-radius:12px;padding:3rem 1rem;cursor:pointer;transition:border-color 0.3s;margin-bottom:1.5rem;" onclick="document.getElementById('cpFile').click()" ondragover="this.style.borderColor='var(--primary)';event.preventDefault();" ondrop="handleCPDrop(event);this.style.borderColor='rgba(255,255,255,0.2)';">
+      <i class="fas fa-cloud-upload-alt" style="font-size:3rem;color:var(--text-muted);display:block;margin-bottom:1rem;"></i>
+      <p style="color:var(--text-muted);">Click or drop an image here</p>
+      <p style="color:var(--text-muted);font-size:0.8rem;">JPG, PNG, WEBP, GIF supported</p>
+    </div>
+    <input type="file" id="cpFile" accept="image/*" onchange="handleCPFile(this)" style="display:none;" />
+    <canvas id="cpCanvas" style="display:none;"></canvas>
+    <div id="cpPreview" style="max-width:300px;margin:0 auto 1.5rem;display:none;">
+      <img id="cpImg" style="width:100%;border-radius:8px;" />
+    </div>
+    <div id="cpPalette" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:0.75rem;margin-bottom:1.5rem;"></div>
+    <div id="cpStatus" style="color:var(--text-muted);font-size:0.85rem;"></div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function handleCPDrop(e){e.preventDefault();var f=e.dataTransfer.files[0];if(f&&f.type.match("image.*")){processCPFile(f);}}
+function handleCPFile(el){if(el.files&&el.files[0]){processCPFile(el.files[0]);}}
+function processCPFile(file){
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      document.getElementById("cpImg").src=e.target.result;
+      document.getElementById("cpPreview").style.display="block";
+      extractCPalette(img);
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function extractCPalette(img){
+  var canvas=document.getElementById("cpCanvas");
+  var ctx=canvas.getContext("2d");
+  var w=100,h=100;
+  canvas.width=w;canvas.height=h;
+  ctx.drawImage(img,0,0,w,h);
+  var data=ctx.getImageData(0,0,w,h).data;
+  var colors=[];
+  for(var i=0;i<data.length;i+=4){
+    var r=data[i],g=data[i+1],b=data[i+2];
+    var hex="#"+[r,g,b].map(function(c){return c.toString(16).padStart(2,"0");}).join("");
+    var found=false;
+    for(var j=0;j<colors.length;j++){if(colors[j].hex===hex){colors[j].count++;found=true;break;}}
+    if(!found)colors.push({hex:hex,count:1,r:r,g:g,b:b});
+  }
+  colors.sort(function(a,b){return b.count-a.count;});
+  var palette=document.getElementById("cpPalette");
+  palette.innerHTML="";
+  for(i=0;i<Math.min(colors.length,24);i++){
+    var c=colors[i];
+    var swatch=document.createElement("div");
+    swatch.innerHTML='<div style="background:'+c.hex+';width:100%;height:60px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);" onclick="copyCPColor(this,''+c.hex+'')" title="Click to copy"></div><div style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;font-family:monospace;">'+c.hex+'</div>';
+    palette.appendChild(swatch);
+  }
+  document.getElementById("cpStatus").textContent="Extracted "+Math.min(colors.length,24)+" colors. Click a color to copy.";
+}
+function copyCPColor(el,hex){window.copyFeedback(el,hex);}
+  </script>
+</body>
+</html>

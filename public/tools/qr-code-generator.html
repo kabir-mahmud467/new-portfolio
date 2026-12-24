@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator - Create QR Codes Online Free | ToolsHub</title>
+  <meta name="description" content="Free online QR code generator. Create QR codes for URLs, text, Wi-Fi, and more. Download as PNG instantly. No signup required.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/qr-code-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator - Create QR Codes Online Free","url":"https://kabirmahmud.xyz/tools/qr-code-generator.html","description":"Free online QR code generator. Create QR codes for URLs, text, Wi-Fi, and more. Download as PNG instantly. No signup required.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QR Code Generator - Create QR Codes Online Free | ToolsHub">
+  <meta property="og:description" content="Free online QR code generator. Create QR codes for URLs, text, Wi-Fi, and more. Download as PNG instantly. No signup required.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/qr-code-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=QR%20Code%20Generator%20-%20Create%20QR%20Codes%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QR Code Generator - Create QR Codes Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online QR code generator. Create QR codes for URLs, text, Wi-Fi, and more. Download as PNG instantly. No signup required.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=QR%20Code%20Generator%20-%20Create%20QR%20Codes%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-qrcode"></i> QR Code Generator</h1>
+        <p>Generate QR codes for URLs, text, and more. Download as PNG.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="qrInput"><i class="fas fa-link"></i> Enter URL or text</label>
+          <input type="text" id="qrInput" placeholder="https://example.com or any text..." value="https://kabirmahmud.xyz">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Size</label>
+            <select id="qrSize">
+              <option value="128">Small (128x128)</option>
+              <option value="256" selected>Medium (256x256)</option>
+              <option value="512">Large (512x512)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button class="tool-btn" onclick="generateQR()"><i class="fas fa-qrcode"></i> Generate QR</button>
+          </div>
+        </div>
+
+        <div class="qr-display" id="qrDisplay">
+          <canvas id="qrCanvas"></canvas>
+        </div>
+
+        <div style="text-align:center;display:none;" id="qrActions">
+          <button class="tool-btn" onclick="downloadQR()"><i class="fas fa-download"></i> Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    let qrCodeInstance = null;
+    function generateQR() {
+      const text = document.getElementById('qrInput').value.trim();
+      if (!text) { alert('Please enter text or URL'); return; }
+      const size = parseInt(document.getElementById('qrSize').value);
+      const container = document.getElementById('qrDisplay');
+      container.innerHTML = '';
+      const canvas = document.createElement('canvas');
+      canvas.id = 'qrCanvas';
+      container.appendChild(canvas);
+      qrCodeInstance = new QRCode(canvas, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: '#ffffff',
+        colorLight: 'transparent',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      document.getElementById('qrActions').style.display = 'block';
+    }
+    function downloadQR() {
+      const canvas = document.getElementById('qrCanvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'qrcode.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    generateQR();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aspect Ratio Calculator - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online aspect ratio calculator. Calculate missing width or height while maintaining aspect ratio.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/aspect-ratio-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Aspect Ratio Calculator - ToolsHub","url":"https://kabirmahmud.xyz/tools/aspect-ratio-calculator.html","description":"Free online aspect ratio calculator. Calculate missing width or height while maintaining aspect ratio.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aspect Ratio Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online aspect ratio calculator. Calculate missing width or height while maintaining aspect ratio.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/aspect-ratio-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Aspect%20Ratio%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aspect Ratio Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online aspect ratio calculator. Calculate missing width or height while maintaining aspect ratio.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Aspect%20Ratio%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-expand"></i> Aspect Ratio Calculator</h1>
+        <p>Calculate missing dimensions while maintaining aspect ratio. Perfect for images and videos.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label>Preset Ratios</label>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="tool-btn ratio-preset active-preset" data-w="16" data-h="9" onclick="setPreset(16,9)">16:9</button>
+            <button class="tool-btn-outline tool-btn ratio-preset" data-w="4" data-h="3" onclick="setPreset(4,3)">4:3</button>
+            <button class="tool-btn-outline tool-btn ratio-preset" data-w="1" data-h="1" onclick="setPreset(1,1)">1:1</button>
+            <button class="tool-btn-outline tool-btn ratio-preset" data-w="3" data-h="2" onclick="setPreset(3,2)">3:2</button>
+            <button class="tool-btn-outline tool-btn ratio-preset" data-w="21" data-h="9" onclick="setPreset(21,9)">21:9</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="arWidth">Ratio Width</label>
+            <input type="number" id="arWidth" class="glass-input" value="16" min="1">
+          </div>
+          <div class="form-group">
+            <label for="arHeight">Ratio Height</label>
+            <input type="number" id="arHeight" class="glass-input" value="9" min="1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="knownWidth">Known Width (px)</label>
+            <input type="number" id="knownWidth" class="glass-input" placeholder="Enter width">
+          </div>
+          <div class="form-group">
+            <label for="knownHeight">Known Height (px)</label>
+            <input type="number" id="knownHeight" class="glass-input" placeholder="Enter height">
+          </div>
+        </div>
+        <div class="tool-output" style="margin-top:1.5rem;text-align:center;">
+          <div style="font-size:0.85rem;color:var(--text-muted);">Result</div>
+          <div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="arResult">1920 x 1080</div>
+          <div style="font-size:1rem;color:var(--text-muted);margin-top:0.3rem;" id="arRatioLabel">16:9 aspect ratio</div>
+        </div>
+        <div class="tool-output" style="margin-top:1rem;">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-light);font-size:1.1rem;font-weight:600;" id="arPreview">
+            1920 x 1080
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function setPreset(w, h) {
+      document.getElementById('arWidth').value = w;
+      document.getElementById('arHeight').value = h;
+      document.querySelectorAll('.ratio-preset').forEach(b => {
+        b.className = 'tool-btn' + (parseInt(b.dataset.w) === w && parseInt(b.dataset.h) === h ? '' : '-outline') + ' ratio-preset';
+      });
+      calculateAspectRatio();
+    }
+    function calculateAspectRatio() {
+      const rw = parseFloat(document.getElementById('arWidth').value) || 16;
+      const rh = parseFloat(document.getElementById('arHeight').value) || 9;
+      const kw = parseFloat(document.getElementById('knownWidth').value);
+      const kh = parseFloat(document.getElementById('knownHeight').value);
+      let resultW, resultH;
+      if (!isNaN(kw) && kw > 0) {
+        resultW = kw;
+        resultH = Math.round(kw * (rh / rw));
+      } else if (!isNaN(kh) && kh > 0) {
+        resultH = kh;
+        resultW = Math.round(kh * (rw / rh));
+      } else {
+        resultW = 1920;
+        resultH = 1080;
+      }
+      document.getElementById('arResult').textContent = resultW + ' x ' + resultH;
+      document.getElementById('arRatioLabel').textContent = rw + ':' + rh + ' aspect ratio';
+      const preview = document.getElementById('arPreview');
+      preview.style.aspectRatio = rw + '/' + rh;
+      preview.textContent = resultW + ' x ' + resultH;
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('arWidth').addEventListener('input', function() {
+        document.querySelectorAll('.ratio-preset').forEach(b => b.className = 'tool-btn-outline tool-btn ratio-preset');
+        calculateAspectRatio();
+      });
+      document.getElementById('arHeight').addEventListener('input', function() {
+        document.querySelectorAll('.ratio-preset').forEach(b => b.className = 'tool-btn-outline tool-btn ratio-preset');
+        calculateAspectRatio();
+      });
+      document.getElementById('knownWidth').addEventListener('input', function() {
+        document.getElementById('knownHeight').value = '';
+        calculateAspectRatio();
+      });
+      document.getElementById('knownHeight').addEventListener('input', function() {
+        document.getElementById('knownWidth').value = '';
+        calculateAspectRatio();
+      });
+      calculateAspectRatio();
+    });
+  </script>
+  <style>
+    .active-preset { box-shadow: 0 0 0 2px var(--text-light), 0 8px 30px rgba(108,92,231,0.35) !important; }
+  </style>
+</body>
+</html>

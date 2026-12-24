@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number System Converter - Binary Octal Decimal.. | ToolsHub</title>
+  <meta name="description" content="Free online number system converter. Convert between binary, octal, decimal, and hexadecimal number systems instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/number-system-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Number System Converter - Binary Octal Decimal Hex","url":"https://kabirmahmud.xyz/tools/number-system-converter.html","description":"Free online number system converter. Convert between binary, octal, decimal, and hexadecimal number systems instantly.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Number System Converter - Binary Octal Decimal Hex | ToolsHub">
+  <meta property="og:description" content="Free online number system converter. Convert between binary, octal, decimal, and hexadecimal number systems instantly.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/number-system-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Number%20System%20Converter%20-%20Binary%20Octal%20Decimal%20Hex%20%7C%20ToolsHu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Number System Converter - Binary Octal Decimal Hex | ToolsHub">
+  <meta name="twitter:description" content="Free online number system converter. Convert between binary, octal, decimal, and hexadecimal number systems instantly.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Number%20System%20Converter%20-%20Binary%20Octal%20Decimal%20Hex%20%7C%20ToolsHu">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-calculator"></i> Number System Converter</h1>
+        <p>Convert numbers between binary, octal, decimal, and hexadecimal systems.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-keyboard"></i> Enter Number</label>
+            <input type="text" id="numInput" class="glass-input" value="255" placeholder="Enter a number...">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-arrow-right"></i> From Base</label>
+            <select id="baseSelect" class="glass-input">
+              <option value="2">Binary (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10" selected>Decimal (10)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:0.5rem;min-height:1.5rem;"><span id="validationMsg" style="color:#ff6b6b;font-size:0.9rem;"></span></div>
+        <div class="tool-output">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="border-bottom:1px solid var(--glass-border);"><th style="text-align:left;padding:0.5rem;color:var(--text-muted);font-weight:500;">Base</th><th style="text-align:left;padding:0.5rem;color:var(--text-muted);font-weight:500;">System</th><th style="text-align:right;padding:0.5rem;color:var(--text-muted);font-weight:500;">Result</th></tr></thead>
+            <tbody id="numResults"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const numInput = document.getElementById('numInput');
+    const baseSelect = document.getElementById('baseSelect');
+    const numResults = document.getElementById('numResults');
+    const validationMsg = document.getElementById('validationMsg');
+
+    const systems = [
+      { base: 2, name: 'Binary', prefix: '0b' },
+      { base: 8, name: 'Octal', prefix: '0o' },
+      { base: 10, name: 'Decimal', prefix: '' },
+      { base: 16, name: 'Hexadecimal', prefix: '0x' }
+    ];
+
+    function validate(value, base) {
+      const validChars = '0123456789ABCDEF'.slice(0, base);
+      const regex = new RegExp('^[' + validChars + ']+$', 'i');
+      return regex.test(value);
+    }
+
+    function convert() {
+      const value = numInput.value.trim();
+      const base = parseInt(baseSelect.value);
+      validationMsg.textContent = '';
+
+      if (!value) {
+        numResults.innerHTML = '';
+        return;
+      }
+
+      if (!validate(value, base)) {
+        validationMsg.textContent = `Invalid input for base ${base}. Use characters: ${'0123456789ABCDEF'.slice(0, base)}`;
+        numResults.innerHTML = '';
+        return;
+      }
+
+      const decimal = parseInt(value, base);
+      if (isNaN(decimal)) {
+        validationMsg.textContent = 'Invalid number';
+        numResults.innerHTML = '';
+        return;
+      }
+
+      let rows = '';
+      systems.forEach(sys => {
+        const result = decimal.toString(sys.base).toUpperCase();
+        rows += `<tr${sys.base === base ? ' style="color:var(--primary-light);font-weight:600;"' : ''}><td style="padding:0.5rem 0.7rem;border-bottom:1px solid rgba(255,255,255,0.04);font-family:monospace;">${sys.prefix}</td><td style="padding:0.5rem 0.7rem;border-bottom:1px solid rgba(255,255,255,0.04);">${sys.name}</td><td style="padding:0.5rem 0.7rem;text-align:right;font-family:monospace;border-bottom:1px solid rgba(255,255,255,0.04);">${result}</td></tr>`;
+      });
+      numResults.innerHTML = rows;
+    }
+
+    numInput.addEventListener('input', convert);
+    baseSelect.addEventListener('change', convert);
+    convert();
+  </script>
+</body>
+</html>

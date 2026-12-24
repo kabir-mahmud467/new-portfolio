@@ -31,6 +31,8 @@ Almost everything lives in **`app/data/`**:
   `/projects/:slug`, plus a moon in the 3D scene.
 - `library.ts` — the 208-tool browser toolbox catalogue (12 categories) and the
   155-guide writing archive (31 topic clusters), used by `/tools` and `/writing`.
+  Each tool page is also shipped as a self-contained static HTML file under
+  `public/tools/` so it runs directly on this domain (no separate subdomain).
 
 After changing projects or meta specs, regenerate the static SEO assets:
 
@@ -99,15 +101,15 @@ every planet the same size and an evenly spaced orbit ring so it stays tidy.
   JSON-LD (Person, WebSite, CreativeWork, BreadcrumbList).
 - `sitemap.xml` and `robots.txt` are generated from content.
 - The 3D galaxy is a **client-only enhancement**: it is never rendered during
-  pre-rendering and is fetched after first paint, only when the visit has WebGL
-  and has not requested reduced motion. The Three.js engine (`three`), the
+  pre-rendering and is fetched after first paint whenever the visit has WebGL,
+  and is always enabled. The Three.js engine (`three`), the
   React Three Fiber bindings (`react-three`) and the scene (`GalaxyCanvas`) are
   split into separate chunks that download in parallel and cache independently,
   so the initial HTML, CSS and app code stay small.
-- `prefers-reduced-motion` and no-WebGL visitors get the full page content with
-  a static gradient backdrop; reveal-on-scroll is disabled and content is shown
-  immediately. Reduced-motion visitors also get an **Enable 3D scene** button to
-  opt in explicitly. A `<noscript>` style makes content visible without JavaScript.
+- No-WebGL visitors get the full page content with a static planet index and a
+  gradient backdrop. `prefers-reduced-motion` still wraps the interface's CSS
+  transitions/animations and scroll reveals, but the 3D scene stays enabled. A
+  `<noscript>` style makes content visible without JavaScript.
 - No backend, no database, no third-party scripts or analytics.
 
 > Note: `three` (~600 kB uncompressed, ~150 kB gzipped) is only loaded for the

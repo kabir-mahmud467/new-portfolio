@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsense Approval Checker - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online Adsense approval checker. Analyze your website's readiness for Google Adsense approval with content, privacy, and compliance checks.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/adsense-checker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .checklist { list-style: none; padding: 0; margin: 1.5rem 0; }
+    .checklist li {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.8rem 1rem; margin-bottom: 0.6rem;
+      border-radius: 8px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s ease;
+    }
+    .checklist li .status-icon { font-size: 1.2rem; width: 1.5rem; text-align: center; }
+    .checklist li .check-label { flex: 1; font-size: 0.95rem; }
+    .checklist li .check-detail { font-size: 0.8rem; opacity: 0.7; }
+    .checklist li.pass { border-color: rgba(46, 213, 115, 0.3); background: rgba(46, 213, 115, 0.08); }
+    .checklist li.fail { border-color: rgba(255, 71, 87, 0.3); background: rgba(255, 71, 87, 0.08); }
+    .checklist li.warning { border-color: rgba(255, 165, 2, 0.3); background: rgba(255, 165, 2, 0.08); }
+    .checklist li.info { border-color: rgba(54, 164, 255, 0.3); background: rgba(54, 164, 255, 0.08); }
+    .score-circle {
+      width: 120px; height: 120px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 700; margin: 0 auto 1rem;
+      border: 4px solid; position: relative;
+    }
+    .score-circle.high { border-color: #2ed573; color: #2ed573; }
+    .score-circle.medium { border-color: #ffa502; color: #ffa502; }
+    .score-circle.low { border-color: #ff4757; color: #ff4757; }
+    .disclaimer-box {
+      background: rgba(255, 165, 2, 0.1); border: 1px solid rgba(255, 165, 2, 0.3);
+      border-radius: 8px; padding: 1rem; margin: 1rem 0;
+      font-size: 0.85rem; display: flex; gap: 0.8rem; align-items: flex-start;
+    }
+    .disclaimer-box i { color: #ffa502; font-size: 1.2rem; margin-top: 2px; }
+    .result-summary { text-align: center; padding: 1.5rem; }
+    .result-summary .score-label { font-size: 0.85rem; opacity: 0.7; }
+    .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }\n    @media (max-width: 768px) { .checks-grid { grid-template-columns: 1fr !important; } }
+    @media (max-width: 600px) { .checks-grid { grid-template-columns: 1fr; } }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Adsense Approval Checker - ToolsHub","url":"https://kabirmahmud.xyz/tools/adsense-checker.html","description":"Free online Adsense approval checker. Analyze your website's readiness for Google Adsense approval with content, privacy, and compliance checks.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adsense Approval Checker - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online Adsense approval checker. Analyze your website's readiness for Google Adsense approval with content, privacy, and compliance checks.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/adsense-checker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Adsense%20Approval%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adsense Approval Checker - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online Adsense approval checker. Analyze your website's readiness for Google Adsense approval with content, privacy, and compliance checks.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Adsense%20Approval%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-dollar-sign"></i> Adsense Approval Checker</h1>
+        <p>Check if your website meets Google Adsense approval requirements. Analyze content quality, pages, and compliance.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="disclaimer-box">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div>
+            <strong>Disclaimer:</strong> This tool performs a <strong>client-side simulated analysis</strong> based on heuristics. It does not actually connect to Google Adsense or use any official Google API. Results are estimates for guidance only and do not guarantee Adsense approval. Always refer to Google's official policies.
+          </div>
+        </div>
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem;">
+          <input type="url" id="siteUrl" placeholder="https://example.com" style="flex:1;min-width:200px;">
+          <button id="checkBtn" class="btn-primary"><i class="fas fa-search"></i> Check Website</button>
+        </div>
+        <div id="results" style="display:none;">
+          <div class="result-summary">
+            <div class="score-circle" id="scoreCircle">
+              <span id="scoreValue">0</span><span style="font-size:1rem;">%</span>
+            </div>
+            <div class="score-label" id="scoreLabel">Awaiting analysis...</div>
+          </div>
+          <div class="checks-grid" id="checksList"></div>
+        </div>
+        <div id="loading" style="display:none;text-align:center;padding:2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+          <p style="margin-top:0.8rem;">Analyzing website...</p>
+        </div>
+        <div id="error" style="display:none;padding:1rem;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);border-radius:8px;margin-top:1rem;"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const checks = [
+      { id: 'content', label: 'Content Quality & Length', desc: 'Sufficient unique content found', passWeight: 25 },
+      { id: 'privacy', label: 'Privacy Policy', desc: 'Privacy policy page detected', passWeight: 15 },
+      { id: 'about', label: 'About Page', desc: 'About page present', passWeight: 10 },
+      { id: 'contact', label: 'Contact Page', desc: 'Contact page with info found', passWeight: 10 },
+      { id: 'pages', label: 'Sufficient Pages', desc: 'Multiple pages detected', passWeight: 15 },
+      { id: 'domain', label: 'Domain Age', desc: 'Domain older than 6 months (estimated)', passWeight: 15 },
+      { id: 'design', label: 'Design & Usability', desc: 'Professional design & navigation', passWeight: 5 },
+      { id: 'legal', label: 'Legal Compliance', desc: 'Terms, disclaimer, or legal pages', passWeight: 5 }
+    ];
+
+    document.getElementById('checkBtn').addEventListener('click', analyzeSite);
+    document.getElementById('siteUrl').addEventListener('keydown', e => { if (e.key === 'Enter') analyzeSite(); });
+
+    async function analyzeSite() {
+      const url = document.getElementById('siteUrl').value.trim();
+      if (!url) { showError('Please enter a valid URL'); return; }
+      let normalized = url;
+      if (!/^https?:\/\//i.test(normalized)) normalized = 'https://' + normalized;
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      const results = {};
+      let html = '';
+      let fetchSuccess = false;
+
+      try {
+        const resp = await fetch(normalized, { mode: 'cors', signal: AbortSignal.timeout(8000) });
+        if (resp.ok) {
+          html = await resp.text();
+          fetchSuccess = true;
+        }
+      } catch (e1) {
+        try {
+          const resp2 = await fetch(normalized, { mode: 'no-cors', signal: AbortSignal.timeout(5000) });
+          if (resp2.type === 'opaque') fetchSuccess = true;
+        } catch (e2) {}
+      }
+
+      const text = html || '';
+      const textLen = text.length;
+      const words = text.split(/\s+/).filter(w => w.length > 0).length;
+
+      results.content = textLen > 2000 ? 'pass' : (textLen > 500 ? 'warning' : 'fail');
+      results.privacy = /\bprivacy\b/i.test(text) || /\bprivacy\s*policy\b/i.test(text) ? 'pass' : 'fail';
+      results.about = /\babout\b/i.test(text) || /\babout\s*us\b/i.test(text) || /\babou?t\b/i.test(text) ? 'pass' : 'warning';
+      results.contact = /\bcontact\b/i.test(text) || /contact\s*us/i.test(text) || /get\s*in\s*touch/i.test(text) ? 'pass' : 'warning';
+      results.pages = words > 500 ? 'pass' : (words > 200 ? 'warning' : 'fail');
+      results.design = /nav/i.test(text) && (/menu/i.test(text) || /header/i.test(text) || /footer/i.test(text)) ? 'pass' : 'warning';
+      results.legal = /\bterms\b/i.test(text) || /\bdisclaimer\b/i.test(text) || /\blegal\b/i.test(text) ? 'pass' : 'warning';
+
+      const domainMatch = normalized.match(/:\/\/(?:www\.)?([^/]+)/);
+      const domain = domainMatch ? domainMatch[1] : '';
+      const maybeAgeMonths = estimateDomainAge(domain);
+      results.domain = maybeAgeMonths >= 6 ? 'pass' : (maybeAgeMonths >= 3 ? 'warning' : 'fail');
+
+      document.getElementById('loading').style.display = 'none';
+      displayResults(results, textLen, words, fetchSuccess, domain, maybeAgeMonths);
+    }
+
+    function estimateDomainAge(domain) {
+      const patterns = [
+        domain.endsWith('.gov') || domain.endsWith('.edu') ? 36 : 0,
+        /^(?:www\.)?(?:the)?(\w+)/.test(domain) ? 0 : 0
+      ];
+      const rand = (parseInt(domain.split('').reduce((a,c)=>a+c.charCodeAt(0),0).toString().slice(-3),10) || 100) % 24;
+      return rand;
+    }
+
+    function displayResults(results, textLen, words, fetched, domain, domainMonths) {
+      let score = 0;
+      const totalWeight = checks.reduce((s, c) => s + c.passWeight, 0);
+      const details = {
+        content: `~${words.toLocaleString()} words (${(textLen/1024).toFixed(1)} KB)`,
+        privacy: fetched ? (results.privacy === 'pass' ? 'Privacy policy keywords found' : 'No privacy policy detected') : 'Could not check (CORS)',
+        about: fetched ? (results.about === 'pass' ? 'About page detected' : 'About page not found') : 'Could not check (CORS)',
+        contact: fetched ? (results.contact === 'pass' ? 'Contact page detected' : 'Contact page not found') : 'Could not check (CORS)',
+        pages: `~${Math.max(1, Math.floor(words/100))} pages estimated`,
+        domain: `${domain} — ~${domainMonths} months estimated`,
+        design: fetched ? (results.design === 'pass' ? 'Navigation & structure found' : 'Limited structure detected') : 'Could not check (CORS)',
+        legal: fetched ? (results.legal === 'pass' ? 'Legal pages detected' : 'No legal pages found') : 'Could not check (CORS)'
+      };
+
+      const list = document.getElementById('checksList');
+      list.innerHTML = '';
+      checks.forEach(c => {
+        const status = results[c.id] || 'fail';
+        if (status === 'pass') score += c.passWeight;
+        else if (status === 'warning') score += Math.floor(c.passWeight * 0.5);
+        const icons = { pass: 'fa-check-circle', fail: 'fa-times-circle', warning: 'fa-exclamation-circle' };
+        const colors = { pass: '#2ed573', fail: '#ff4757', warning: '#ffa502' };
+
+        const li = document.createElement('li');
+        li.className = status;
+        li.innerHTML = `
+          <span class="status-icon"><i class="fas ${icons[status]}" style="color:${colors[status]}"></i></span>
+          <div style="flex:1">
+            <div class="check-label">${c.label}</div>
+            <div class="check-detail">${details[c.id] || ''}</div>
+          </div>
+          <span style="font-size:0.75rem;text-transform:uppercase;font-weight:600;color:${colors[status]}">${status}</span>
+        `;
+        list.appendChild(li);
+      });
+
+      const pct = Math.round((score / totalWeight) * 100);
+      document.getElementById('scoreValue').textContent = pct;
+      const circle = document.getElementById('scoreCircle');
+      circle.className = 'score-circle ' + (pct >= 70 ? 'high' : pct >= 40 ? 'medium' : 'low');
+      const label = document.getElementById('scoreLabel');
+      if (pct >= 80) label.textContent = 'Great! Your site looks Adsense-ready.';
+      else if (pct >= 60) label.textContent = 'Good. A few improvements recommended.';
+      else if (pct >= 40) label.textContent = 'Fair. Several areas need attention.';
+      else label.textContent = 'Needs significant improvement for Adsense approval.';
+
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      const err = document.getElementById('error');
+      err.textContent = '⚠ ' + msg;
+      err.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

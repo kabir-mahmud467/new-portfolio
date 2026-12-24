@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text to Speech - Read Text Aloud Online | ToolsHub</title>
+  <meta name="description" content="Free online text to speech tool using Web Speech API. Read text aloud with voice selection, rate, pitch, and volume controls. Pause, resume, and stop.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/text-to-speech.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .tts-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1rem 0; }\n    @media (max-width: 768px) { .tts-controls { grid-template-columns: 1fr !important; } }
+    @media (max-width: 640px) { .tts-controls { grid-template-columns: 1fr; } }
+    .tts-controls .form-group { margin-bottom: 0; }
+    .tts-controls input[type="range"] { width: 100%; }
+    .range-value { text-align: center; color: var(--text-light); font-weight: 600; font-size: 1.1rem; }
+    .tts-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .status-badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; margin-top: 0.5rem; }
+    .status-speaking { background: rgba(76,175,80,0.2); color: #4CAF50; }
+    .status-paused { background: rgba(255,193,7,0.2); color: #FFC107; }
+    .status-stopped { background: rgba(255,255,255,0.1); color: var(--text-muted); }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Text to Speech - Read Text Aloud Online","url":"https://kabirmahmud.xyz/tools/text-to-speech.html","description":"Free online text to speech tool using Web Speech API. Read text aloud with voice selection, rate, pitch, and volume controls. Pause, resume, and stop.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text to Speech - Read Text Aloud Online | ToolsHub">
+  <meta property="og:description" content="Free online text to speech tool using Web Speech API. Read text aloud with voice selection, rate, pitch, and volume controls. Pause, resume, and stop.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/text-to-speech.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20to%20Speech%20-%20Read%20Text%20Aloud%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text to Speech - Read Text Aloud Online | ToolsHub">
+  <meta name="twitter:description" content="Free online text to speech tool using Web Speech API. Read text aloud with voice selection, rate, pitch, and volume controls. Pause, resume, and stop.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Text%20to%20Speech%20-%20Read%20Text%20Aloud%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-volume-up"></i> Text to Speech</h1>
+        <p>Convert text to speech using your browser's built-in speech synthesis. Adjust voice, rate, pitch, and volume.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="ttsText"><i class="fas fa-pen"></i> Enter text to speak</label>
+          <textarea id="ttsText" placeholder="Type or paste text to be read aloud..." rows="6"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="voiceSelect"><i class="fas fa-microphone"></i> Voice</label>
+          <select id="voiceSelect"></select>
+        </div>
+
+        <div class="tts-controls">
+          <div class="form-group">
+            <label for="rateSlider">Rate: <span id="rateValue">1.0</span></label>
+            <input type="range" id="rateSlider" min="0.5" max="2" step="0.1" value="1.0" oninput="document.getElementById('rateValue').textContent=this.value">
+          </div>
+          <div class="form-group">
+            <label for="pitchSlider">Pitch: <span id="pitchValue">1.0</span></label>
+            <input type="range" id="pitchSlider" min="0.5" max="2" step="0.1" value="1.0" oninput="document.getElementById('pitchValue').textContent=this.value">
+          </div>
+          <div class="form-group">
+            <label for="volumeSlider">Volume: <span id="volumeValue">1.0</span></label>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1.0" oninput="document.getElementById('volumeValue').textContent=this.value">
+          </div>
+          <div class="form-group">
+            <div style="color:var(--text-muted);font-size:0.85rem;margin-bottom:0.3rem;">Status</div>
+            <div id="speakStatus" class="status-badge status-stopped"><i class="fas fa-stop-circle"></i> Stopped</div>
+          </div>
+        </div>
+
+        <div class="tts-buttons">
+          <button class="btn-primary" onclick="speakText()"><i class="fas fa-play"></i> Speak</button>
+          <button class="btn-primary" onclick="pauseSpeech()"><i class="fas fa-pause"></i> Pause</button>
+          <button class="btn-primary" onclick="resumeSpeech()"><i class="fas fa-play-circle"></i> Resume</button>
+          <button class="btn-primary" onclick="stopSpeech()"><i class="fas fa-stop"></i> Stop</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let voices = [];
+    let utterance = null;
+
+    function loadVoices() {
+      voices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('voiceSelect');
+      select.innerHTML = '';
+      voices.forEach((v, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+    }
+
+    loadVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText() {
+      window.speechSynthesis.cancel();
+      const text = document.getElementById('ttsText').value.trim();
+      if (!text) return;
+
+      utterance = new SpeechSynthesisUtterance(text);
+      const voiceIdx = document.getElementById('voiceSelect').value;
+      if (voices[voiceIdx]) utterance.voice = voices[voiceIdx];
+      utterance.rate = parseFloat(document.getElementById('rateSlider').value);
+      utterance.pitch = parseFloat(document.getElementById('pitchSlider').value);
+      utterance.volume = parseFloat(document.getElementById('volumeSlider').value);
+
+      utterance.onstart = () => updateStatus('speaking', '<i class="fas fa-volume-up"></i> Speaking...');
+      utterance.onpause = () => updateStatus('paused', '<i class="fas fa-pause-circle"></i> Paused');
+      utterance.onresume = () => updateStatus('speaking', '<i class="fas fa-volume-up"></i> Speaking...');
+      utterance.onend = () => updateStatus('stopped', '<i class="fas fa-stop-circle"></i> Stopped');
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function pauseSpeech() {
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+      }
+    }
+
+    function resumeSpeech() {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      updateStatus('stopped', '<i class="fas fa-stop-circle"></i> Stopped');
+    }
+
+    function updateStatus(type, html) {
+      const el = document.getElementById('speakStatus');
+      el.innerHTML = html;
+      el.className = 'status-badge ' + (type === 'speaking' ? 'status-speaking' : type === 'paused' ? 'status-paused' : 'status-stopped');
+    }
+  </script>
+</body>
+</html>

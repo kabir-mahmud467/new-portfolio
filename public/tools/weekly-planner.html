@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Planner - Organize Your Week | ToolsHub</title>
+  <meta name="description" content="Free weekly planner with drag-and-drop tasks, priorities, and recurring items. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/weekly-planner.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Weekly Planner","url":"https://kabirmahmud.xyz/tools/weekly-planner.html","description":"Free weekly planner with tasks, priorities, and recurring items.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"ProductivityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Weekly Planner - Organize Your Week | ToolsHub">
+  <meta property="og:description" content="Free weekly planner. All data stays in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/weekly-planner.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/00bcd4/ffffff?text=Weekly%20Planner%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .wp-app{max-width:900px;margin:0 auto}
+    .wp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+    .wp-header h3{font-size:1rem;font-weight:700;color:var(--text)}
+    .wp-nav{display:flex;gap:.5rem}
+    .wp-nav button{padding:.5rem .8rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;font-size:.8rem;min-height:40px;display:flex;align-items:center;justify-content:center}
+    .wp-nav button:hover{border-color:#00bcd4;color:#00bcd4}
+    .wp-add{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+    .wp-add input,.wp-add select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;min-height:44px}
+    .wp-add input:focus,.wp-add select:focus{outline:none;border-color:#00bcd4}
+    .wp-add button{padding:.6rem 1rem;border:none;border-radius:8px;background:#00bcd4;color:#fff;font-weight:700;min-height:44px}
+    .wp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem}
+    .wp-day{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.5rem;min-height:150px}
+    .wp-day.today{border-color:#00bcd4}
+    .wp-day-name{font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;padding:.25rem .5rem;text-align:center}
+    .wp-day.today .wp-day-name{color:#00bcd4}
+    .wp-task{padding:.4rem .5rem;border-radius:6px;font-size:.75rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.35rem;cursor:pointer;border:1px solid transparent}
+    .wp-task:hover{border-color:var(--border)}
+    .wp-task.done{opacity:.5;text-decoration:line-through}
+    .wp-task-check{width:16px;height:16px;border-radius:4px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.6rem;cursor:pointer}
+    .wp-task-check.done{background:#4caf50;border-color:#4caf50;color:#fff}
+    .wp-task-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .wp-task-del{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.6rem;opacity:0;transition:opacity .2s;padding:.2rem}
+    .wp-task:hover .wp-task-del{opacity:1}
+    .wp-task-del:hover{color:#ef5350}
+    .wp-p-high{background:rgba(239,83,80,.1);color:#ef5350}
+    .wp-p-med{background:rgba(255,152,0,.1);color:#ff9800}
+    .wp-p-low{background:rgba(76,175,80,.1);color:#4caf50}
+    .wp-empty{text-align:center;padding:1rem;color:var(--text-muted);font-size:.7rem}
+    @media(max-width:768px){.wp-grid{grid-template-columns:repeat(2,1fr)}.wp-day{min-height:100px}}
+    @media(max-width:480px){.wp-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-calendar-week"></i> Weekly Planner</h1>
+        <p>Organize your week with tasks and priorities.</p>
+      </div>
+      <div class="wp-app">
+        <div class="wp-header fade-in fade-in-delay-1">
+          <h3 id="weekLabel"></h3>
+          <div class="wp-nav">
+            <button onclick="changeWeek(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="goToday()">Today</button>
+            <button onclick="changeWeek(1)"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="wp-add fade-in fade-in-delay-1">
+          <input type="text" id="taskText" placeholder="Task name" style="flex:1;min-width:150px">
+          <select id="taskDay"><option value="0">Sun</option><option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option><option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option></select>
+          <select id="taskPriority"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select>
+          <button onclick="addTask()"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="wp-grid fade-in fade-in-delay-2" id="weekGrid"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const DAYS_SHORT=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    let tasks=JSON.parse(localStorage.getItem('wp-tasks')||'[]');
+    let weekOffset=0;
+
+    function getWeekStart(offset){
+      const d=new Date();const day=d.getDay();d.setDate(d.getDate()-day+offset*7);d.setHours(0,0,0,0);return d;
+    }
+
+    function save(){localStorage.setItem('wp-tasks',JSON.stringify(tasks))}
+
+    function addTask(){
+      const text=document.getElementById('taskText').value.trim();
+      const day=parseInt(document.getElementById('taskDay').value);
+      const priority=document.getElementById('taskPriority').value;
+      if(!text)return;
+      const weekStart=getWeekStart(weekOffset);
+      const taskDate=new Date(weekStart);taskDate.setDate(taskDate.getDate()+day);
+      tasks.push({id:Date.now(),text,day,date:taskDate.toISOString().split('T')[0],priority,done:false});
+      save();render();document.getElementById('taskText').value='';
+    }
+
+    function toggleTask(id){const t=tasks.find(t=>t.id===id);if(t){t.done=!t.done;save();render()}}
+    function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save();render()}
+
+    function changeWeek(d){weekOffset+=d;render()}
+    function goToday(){weekOffset=0;render()}
+
+    function render(){
+      const weekStart=getWeekStart(weekOffset);
+      const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+6);
+      const opts={month:'short',day:'numeric'};document.getElementById('weekLabel').textContent=weekStart.toLocaleDateString('en-US',opts)+' - '+weekEnd.toLocaleDateString('en-US',opts);
+      const today=new Date().toISOString().split('T')[0];
+      const todayDay=new Date().getDay();
+
+      let html='';for(let d=0;d<7;d++){
+        const date=new Date(weekStart);date.setDate(date.getDate()+d);const ds=date.toISOString().split('T')[0];
+        const isToday=ds===today;const dayTasks=tasks.filter(t=>t.date===ds);
+        html+='<div class="wp-day'+(isToday?' today':'')+'"><div class="wp-day-name">'+DAYS_SHORT[d]+'</div>';
+        if(dayTasks.length===0){html+='<div class="wp-empty">No tasks</div>'}
+        else{dayTasks.forEach(t=>{
+          html+='<div class="wp-task wp-p-'+t.priority+(t.done?' done':'')+'"><div class="wp-task-check'+(t.done?' done':'')+'" onclick="event.stopPropagation();toggleTask('+t.id+')"><i class="fas fa-check" style="display:'+(t.done?'block':'none')+'"></i></div><div class="wp-task-text">'+t.text+'</div><button class="wp-task-del" onclick="event.stopPropagation();deleteTask('+t.id+')"><i class="fas fa-xmark"></i></button></div>'
+        })}
+        html+='</div>'
+      }
+      document.getElementById('weekGrid').innerHTML=html;
+      document.getElementById('taskDay').value=todayDay;
+    }
+    render();
+  </script>
+</body>
+</html>

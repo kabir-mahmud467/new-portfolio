@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortune Teller - Random Fortune Cookie Messages | ToolsHub</title>
+  <meta name="description" content="Free online fortune teller. Get random fortune cookie style messages. Fun predictions wisdom and lucky numbers.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/fortune-teller.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fortune Teller - Random Fortune Cookie Messages Online","url":"https://kabirmahmud.xyz/tools/fortune-teller.html","description":"Free online fortune teller. Get random fortune cookie style messages. Fun predictions wisdom and lucky numbers.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fortune Teller - Random Fortune Cookie Messages Online | ToolsHub">
+  <meta property="og:description" content="Free online fortune teller. Get random fortune cookie style messages. Fun predictions wisdom and lucky numbers.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/fortune-teller.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Fortune%20Teller%20-%20Random%20Fortune%20Cookie%20Messages%20Online%20%7C%20Too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fortune Teller - Random Fortune Cookie Messages Online | ToolsHub">
+  <meta name="twitter:description" content="Free online fortune teller. Get random fortune cookie style messages. Fun predictions wisdom and lucky numbers.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Fortune%20Teller%20-%20Random%20Fortune%20Cookie%20Messages%20Online%20%7C%20Too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-crystal-ball"></i> Fortune Teller</h1>
+        <p>Free online fortune teller. Get random fortune cookie style messages. Fun predictions wisdom and lucky numbers.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="text-align:center;padding:2rem 1rem;">
+    <div id="fortuneText" class="tool-output" style="font-size:1.2rem;line-height:1.8;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-style:italic;">Your fortune awaits. Click to reveal!</div>
+    <div id="fortuneLucky" style="color:var(--primary);margin-top:1rem;font-family:monospace;"></div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="tool-btn" onclick="newFortune()" style="font-size:1.1rem;padding:0.75rem 2rem;"><i class="fas fa-crystal-ball"></i> Open Fortune</button>
+      <button class="tool-btn-outline" onclick="copyFortune(this)"><i class="fas fa-copy"></i> Copy</button>
+    </div>
+  </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var fortunes=["A beautiful opportunity is heading your way.","Your patience will soon be rewarded.","Adventure awaits you around the corner.","Someone special will brighten your day.","Good news will arrive when you least expect it.","Your creative talents will bring you success.","The best is yet to come.","An unexpected friendship will bring you joy.","Your hard work is about to pay off.","A journey of a thousand miles begins with a single step.","You will soon find what you have been searching for.","Trust your instincts they will guide you right.","Prosperity is knocking at your door.","Your positive attitude will attract great things.","A surprise gift will come your way.","The stars align in your favor today.","You will achieve the goals you have set.","An old friend will reconnect with you.","Your kindness will be returned tenfold.","Great things come to those who wait."];
+var _currentFortune="";
+function newFortune(){
+  _currentFortune=fortunes[Math.floor(Math.random()*fortunes.length)];
+  var n1=Math.floor(Math.random()*99),n2=Math.floor(Math.random()*99),n3=Math.floor(Math.random()*99),n4=Math.floor(Math.random()*99),n5=Math.floor(Math.random()*99);
+  document.getElementById("fortuneText").textContent=_currentFortune;
+  document.getElementById("fortuneLucky").textContent="Lucky numbers: "+n1+" "+n2+" "+n3+" "+n4+" "+n5;
+}
+function copyFortune(b){
+  var ln=document.getElementById("fortuneLucky").textContent;
+  if(!_currentFortune)return;
+  window.copyFeedback(b,_currentFortune+"\n"+ln);
+}
+  </script>
+</body>
+</html>

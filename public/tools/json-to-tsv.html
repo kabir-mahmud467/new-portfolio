@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON to TSV Converter - Convert JSON to Tab-Sep.. | ToolsHub</title>
+  <meta name="description" content="Free online JSON to TSV converter. Transform JSON arrays into tab-separated data for spreadsheets. Handles nested objects and arrays.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/json-to-tsv.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to TSV Converter - Convert JSON to Tab-Separated Data Online","url":"https://kabirmahmud.xyz/tools/json-to-tsv.html","description":"Free online JSON to TSV converter. Transform JSON arrays into tab-separated data for spreadsheets. Handles nested objects and arrays.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON to TSV Converter - Convert JSON to Tab-Separated Data Online | ToolsHub">
+  <meta property="og:description" content="Free online JSON to TSV converter. Transform JSON arrays into tab-separated data for spreadsheets. Handles nested objects and arrays.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/json-to-tsv.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20to%20TSV%20Converter%20-%20Convert%20JSON%20to%20Tab-Separated%20Data%20O">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON to TSV Converter - Convert JSON to Tab-Separated Data Online | ToolsHub">
+  <meta name="twitter:description" content="Free online JSON to TSV converter. Transform JSON arrays into tab-separated data for spreadsheets. Handles nested objects and arrays.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=JSON%20to%20TSV%20Converter%20-%20Convert%20JSON%20to%20Tab-Separated%20Data%20O">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-file-export"></i> JSON to TSV Converter</h1>
+        <p>Free online JSON to TSV converter. Transform JSON arrays into tab-separated data for spreadsheets. Handles nested objects and arrays.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="jsonTsvInput"><i class="fas fa-code"></i> JSON Input (array of objects)</label>
+    <textarea id="jsonTsvInput" placeholder='[{"Name":"John","Age":30,"City":"New York"},{"Name":"Jane","Age":25,"City":"London"}]' rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="jsonToTsv()"><i class="fas fa-arrow-right"></i> Convert to TSV</button>
+    <button class="tool-btn-outline" onclick="clearJsonTsv()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="jsonTsvOutput"><i class="fas fa-table"></i> TSV Output</label>
+    <textarea id="jsonTsvOutput" rows="8" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyJsonTsv(this)"><i class="fas fa-copy"></i> Copy TSV</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function jsonToTsv() {
+  var text = document.getElementById("jsonTsvInput").value.trim();
+  if (!text) { document.getElementById("jsonTsvOutput").value = ""; window._jsonTsvText = ""; return; }
+  var arr;
+  try { arr = JSON.parse(text); } catch(e) {
+    document.getElementById("jsonTsvOutput").value = "Invalid JSON: " + e.message; return;
+  }
+  if (!Array.isArray(arr) || !arr.length) {
+    document.getElementById("jsonTsvOutput").value = "Input must be a non-empty array of objects."; return;
+  }
+  var headers = Object.keys(arr[0]);
+  var lines = [headers.join("\t")];
+  for (var i = 0; i < arr.length; i++) {
+    var row = [];
+    for (var j = 0; j < headers.length; j++) {
+      var val = arr[i][headers[j]];
+      row.push(val !== null && val !== undefined ? String(val) : "");
+    }
+    lines.push(row.join("\t"));
+  }
+  var tsv = lines.join("\n");
+  document.getElementById("jsonTsvOutput").value = tsv;
+  window._jsonTsvText = tsv;
+}
+function clearJsonTsv(){document.getElementById("jsonTsvInput").value="";document.getElementById("jsonTsvOutput").value="";window._jsonTsvText="";}
+function copyJsonTsv(btn){if(!window._jsonTsvText)return;window.copyFeedback(btn,window._jsonTsvText);}
+  </script>
+</body>
+</html>

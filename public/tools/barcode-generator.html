@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Generator - Create Barcodes Online Free | ToolsHub</title>
+  <meta name="description" content="Free online barcode generator. Generate barcodes for products and ISBN numbers. Download as PNG.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/barcode-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Barcode Generator - Create Barcodes Online Free","url":"https://kabirmahmud.xyz/tools/barcode-generator.html","description":"Free online barcode generator. Generate barcodes for products and ISBN numbers. Download as PNG.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barcode Generator - Create Barcodes Online Free | ToolsHub">
+  <meta property="og:description" content="Free online barcode generator. Generate barcodes for products and ISBN numbers. Download as PNG.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/barcode-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Barcode%20Generator%20-%20Create%20Barcodes%20Online%20Free%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Barcode Generator - Create Barcodes Online Free | ToolsHub">
+  <meta name="twitter:description" content="Free online barcode generator. Generate barcodes for products and ISBN numbers. Download as PNG.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Barcode%20Generator%20-%20Create%20Barcodes%20Online%20Free%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-barcode"></i> Barcode Generator</h1>
+        <p>Generate barcodes for products, ISBNs, and more. Download as PNG.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-font"></i> Barcode Data</label>
+            <input type="text" id="barcodeInput" class="glass-input" value="123456789012" placeholder="Enter data to encode...">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-tag"></i> Format</label>
+            <select id="barcodeFormat" class="glass-input">
+              <option value="CODE128">CODE128</option>
+              <option value="EAN-13">EAN-13</option>
+              <option value="UPC-A">UPC-A</option>
+              <option value="CODE39">CODE39</option>
+            </select>
+          </div>
+        </div>
+        <button class="tool-btn" onclick="generateBarcode()" style="width:100%;justify-content:center;margin-bottom:1.5rem;"><i class="fas fa-qrcode"></i> Generate Barcode</button>
+        <div style="display:flex;flex-direction:column;align-items:center;padding:1.5rem;background:white;border-radius:var(--radius-sm);">
+          <svg id="barcodeSvg"></svg>
+        </div>
+        <button class="tool-btn tool-btn-outline" onclick="downloadBarcode()" style="width:100%;justify-content:center;margin-top:1rem;"><i class="fas fa-download"></i> Download PNG</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function generateBarcode() {
+      const value = document.getElementById('barcodeInput').value.trim();
+      const format = document.getElementById('barcodeFormat').value;
+
+      if (!value) {
+        alert('Please enter data for the barcode.');
+        return;
+      }
+
+      try {
+        JsBarcode('#barcodeSvg', value, {
+          format: format,
+          width: 2,
+          height: 80,
+          displayValue: true,
+          background: '#ffffff',
+          lineColor: '#000000',
+          margin: 10
+        });
+      } catch (e) {
+        alert('Invalid data for ' + format + ' format. Please check your input.\n\n' + e.message);
+      }
+    }
+
+    function downloadBarcode() {
+      const svg = document.getElementById('barcodeSvg');
+      if (!svg || !svg.innerHTML.trim()) {
+        alert('Please generate a barcode first.');
+        return;
+      }
+
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+
+      img.onload = function() {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const link = document.createElement('a');
+        link.download = 'barcode.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      img.src = 'data:image/svg+xml;base64,' + btoa(svgStr);
+    }
+
+    generateBarcode();
+  </script>
+</body>
+</html>

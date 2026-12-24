@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to Base64 - Convert Images to Base64 Online | ToolsHub</title>
+  <meta name="description" content="Free online image to base64 converter. Convert images to base64 data URIs for web use.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/image-to-base64.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .img-preview { max-width:300px;max-height:200px;border-radius:var(--radius-sm);border:1px solid var(--glass-border);margin-top:0.5rem;display:none; }
+    .b64-output { font-family:monospace;font-size:0.8rem;word-break:break-all;max-height:200px;overflow:auto;white-space:pre-wrap;background:rgba(0,0,0,0.3);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--glass-border);margin-top:0.5rem; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image to Base64 - Convert Images to Base64 Online","url":"https://kabirmahmud.xyz/tools/image-to-base64.html","description":"Free online image to base64 converter. Convert images to base64 data URIs for web use.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image to Base64 - Convert Images to Base64 Online | ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online image to base64 converter. Convert images to base64 data URIs for web use.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/image-to-base64.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20to%20Base64%20-%20Convert%20Images%20to%20Base64%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image to Base64 - Convert Images to Base64 Online | ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online image to base64 converter. Convert images to base64 data URIs for web use.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Image%20to%20Base64%20-%20Convert%20Images%20to%20Base64%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-image"></i> Image to Base64</h1>
+        <p>Convert images to base64 data URIs for embedding in HTML, CSS, or JavaScript.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="imageInput"><i class="fas fa-upload"></i> Select Image</label>
+          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" class="glass-input" style="padding:0.7rem;">
+        </div>
+        <div style="text-align:center;">
+          <img id="imgPreview" class="img-preview" alt="Preview">
+        </div>
+        <div class="form-group" style="margin-top:1.5rem;">
+          <label><i class="fas fa-code"></i> Base64 Data URI</label>
+          <div class="b64-output" id="b64Output">No image selected.</div>
+          <button class="tool-btn copy-btn" onclick="copyBase64()" id="copyB64Btn" style="margin-top:0.8rem;" disabled><i class="fas fa-copy"></i> Copy to Clipboard</button>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-info-circle"></i> Info</label>
+          <div class="regex-info" style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <span>Size: <strong id="fileSize">-</strong></span>
+            <span>Type: <strong id="fileType">-</strong></span>
+            <span>Base64 Length: <strong id="b64Length">-</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    let currentBase64 = '';
+
+    document.getElementById('imageInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+      document.getElementById('fileType').textContent = file.type;
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        currentBase64 = ev.target.result;
+        document.getElementById('b64Output').textContent = currentBase64;
+        document.getElementById('b64Length').textContent = currentBase64.length;
+        document.getElementById('imgPreview').src = currentBase64;
+        document.getElementById('imgPreview').style.display = 'inline-block';
+        document.getElementById('copyB64Btn').disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function copyBase64() {
+      if (!currentBase64) return;
+      navigator.clipboard.writeText(currentBase64).then(() => {
+        const btn = document.getElementById('copyB64Btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

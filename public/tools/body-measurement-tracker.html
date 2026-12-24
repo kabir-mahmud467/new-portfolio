@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Measurement Tracker - Track Your Progress | ToolsHub</title>
+  <meta name="description" content="Free body measurement tracker with progress charts. Track weight, chest, waist, arms and more.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/body-measurement-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Body Measurement Tracker","url":"https://kabirmahmud.xyz/tools/body-measurement-tracker.html","description":"Free body measurement tracker with progress charts.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Body Measurement Tracker - Track Your Progress | ToolsHub">
+  <meta property="og:description" content="Free body measurement tracker. All data stays in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/body-measurement-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/795548/ffffff?text=Body%20Measurement%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .bm-app{max-width:700px;margin:0 auto}
+    .bm-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
+    .bm-form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem}
+    .bm-form input{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark,#0b0f19);color:var(--text);font-size:.85rem;min-height:44px;text-align:center}
+    .bm-form input:focus{outline:none;border-color:#795548}
+    .bm-form label{font-size:.7rem;color:var(--text-muted);display:block;margin-bottom:.25rem;text-align:center}
+    .bm-form-field{display:flex;flex-direction:column;align-items:center}
+    .bm-btn{padding:.7rem;border:none;border-radius:8px;background:#795548;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;min-height:44px;width:100%;margin-top:.75rem}
+    .bm-chart{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.5rem}
+    .bm-chart h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.75rem}
+    .bm-chart canvas{width:100%;height:200px}
+    .bm-history{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .bm-history h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.75rem}
+    .bm-entry{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.8rem}
+    .bm-entry:last-child{border-bottom:none}
+    .bm-entry-date{color:var(--text-muted);min-width:80px}
+    .bm-entry-vals{display:flex;gap:.75rem;flex-wrap:wrap;flex:1;justify-content:flex-end}
+    .bm-entry-val{font-weight:600;color:var(--text)}
+    .bm-entry-del{background:none;border:none;color:var(--text-muted);cursor:pointer;opacity:.6;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+    .bm-entry-del:hover{color:#ef5350}
+    .bm-empty{text-align:center;padding:1.5rem;color:var(--text-muted);font-size:.85rem}
+    .bm-empty i{font-size:1.5rem;display:block;margin-bottom:.5rem;color:#795548}
+    @media(max-width:500px){.bm-form-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-ruler-horizontal"></i> Body Measurement Tracker</h1>
+        <p>Track your body measurements over time. All data stays in your browser.</p>
+      </div>
+      <div class="bm-app">
+        <div class="bm-form fade-in fade-in-delay-1">
+          <div class="bm-form-grid">
+            <div class="bm-form-field"><label>Weight (kg)</label><input type="number" id="bmWeight" placeholder="70" step="0.1" min="0"></div>
+            <div class="bm-form-field"><label>Chest (cm)</label><input type="number" id="bmChest" placeholder="100" step="0.1" min="0"></div>
+            <div class="bm-form-field"><label>Waist (cm)</label><input type="number" id="bmWaist" placeholder="80" step="0.1" min="0"></div>
+            <div class="bm-form-field"><label>Hips (cm)</label><input type="number" id="bmHips" placeholder="95" step="0.1" min="0"></div>
+            <div class="bm-form-field"><label>Bicep (cm)</label><input type="number" id="bmBicep" placeholder="32" step="0.1" min="0"></div>
+            <div class="bm-form-field"><label>Thigh (cm)</label><input type="number" id="bmThigh" placeholder="55" step="0.1" min="0"></div>
+          </div>
+          <button class="bm-btn" onclick="addEntry()"><i class="fas fa-plus"></i> Log Measurements</button>
+        </div>
+        <div class="bm-chart fade-in fade-in-delay-2"><h4>Weight Trend</h4><canvas id="chart"></canvas></div>
+        <div class="bm-history fade-in fade-in-delay-3" id="history"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const FIELDS=['Weight','Chest','Waist','Hips','Bicep','Thigh'];
+    let entries=JSON.parse(localStorage.getItem('bm-entries')||'[]');
+
+    function save(){localStorage.setItem('bm-entries',JSON.stringify(entries))}
+
+    function addEntry(){
+      const date=new Date().toISOString().split('T')[0];
+      const vals={};FIELDS.forEach(f=>{const v=parseFloat(document.getElementById('bm'+f).value);vals[f]=v||null});
+      if(!Object.values(vals).some(v=>v!==null))return;
+      entries.unshift({id:Date.now(),date,...vals});save();render();
+      FIELDS.forEach(f=>{document.getElementById('bm'+f).value=''});
+    }
+
+    function deleteEntry(id){entries=entries.filter(e=>e.id!==id);save();render()}
+
+    function drawChart(){
+      const canvas=document.getElementById('chart');const ctx=canvas.getContext('2d');
+      const rect=canvas.parentElement.getBoundingClientRect();canvas.width=(rect.width-32)*2;canvas.height=400;ctx.scale(2,2);
+      const w=rect.width-32,h=200;ctx.clearRect(0,0,w,h);
+      const weightData=entries.filter(e=>e.Weight).reverse();
+      if(weightData.length<2){ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text-muted');ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('Need at least 2 entries for chart',w/2,h/2);return}
+      const weights=weightData.map(e=>e.Weight);const min=Math.min(...weights)-2;const max=Math.max(...weights)+2;
+      const padding={top:10,bottom:30,left:40,right:10};const cw=w-padding.left-padding.right;const ch=h-padding.top-padding.bottom;
+      ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--border')||'#333';ctx.lineWidth=0.5;
+      for(let i=0;i<=4;i++){const y=padding.top+ch*(i/4);ctx.beginPath();ctx.moveTo(padding.left,y);ctx.lineTo(w-padding.right,y);ctx.stroke();ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text-muted');ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText((max-(max-min)*i/4).toFixed(1),padding.left-5,y+3)}
+      ctx.beginPath();ctx.strokeStyle='#795548';ctx.lineWidth=2;ctx.lineJoin='round';
+      weights.forEach((wt,i)=>{const x=padding.left+cw*(i/(weights.length-1));const y=padding.top+ch*(1-(wt-min)/(max-min));i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.stroke();
+      weights.forEach((wt,i)=>{const x=padding.left+cw*(i/(weights.length-1));const y=padding.top+ch*(1-(wt-min)/(max-min));ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#795548';ctx.fill()});
+    }
+
+    function render(){
+      let html='<h4>Measurement History</h4>';
+      if(entries.length===0){html+='<div class="bm-empty"><i class="fas fa-ruler"></i>Log your first measurement above</div>'}
+      else{entries.slice(0,30).forEach(e=>{
+        const d=new Date(e.date+'T12:00:00');const ds=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+        html+='<div class="bm-entry"><span class="bm-entry-date">'+ds+'</span><div class="bm-entry-vals">'+FIELDS.filter(f=>e[f]).map(f=>'<span class="bm-entry-val">'+f+': '+e[f]+'</span>').join('')+'</div><button class="bm-entry-del" onclick="deleteEntry('+e.id+')"><i class="fas fa-trash"></i></button></div>'
+      })}
+      document.getElementById('history').innerHTML=html;drawChart();
+    }
+    render();window.addEventListener('resize',drawChart);
+  </script>
+</body>
+</html>

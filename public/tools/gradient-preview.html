@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient Preview - CSS Gradient Background Prev.. | ToolsHub</title>
+  <meta name="description" content="Free online gradient preview tool. Create and preview CSS linear and radial gradients with live preview and copy CSS code. Customize colors direction and stops.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/gradient-preview.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gradient Preview - CSS Gradient Background Preview Online","url":"https://kabirmahmud.xyz/tools/gradient-preview.html","description":"Free online gradient preview tool. Create and preview CSS linear and radial gradients with live preview and copy CSS code. Customize colors direction and stops.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gradient Preview - CSS Gradient Background Preview Online | ToolsHub">
+  <meta property="og:description" content="Free online gradient preview tool. Create and preview CSS linear and radial gradients with live preview and copy CSS code. Customize colors direction and stops.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/gradient-preview.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Gradient%20Preview%20-%20CSS%20Gradient%20Background%20Preview%20Online%20%7C%20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gradient Preview - CSS Gradient Background Preview Online | ToolsHub">
+  <meta name="twitter:description" content="Free online gradient preview tool. Create and preview CSS linear and radial gradients with live preview and copy CSS code. Customize colors direction and stops.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Gradient%20Preview%20-%20CSS%20Gradient%20Background%20Preview%20Online%20%7C%20">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-palette"></i> Gradient Preview</h1>
+        <p>Free online gradient preview tool. Create and preview CSS linear and radial gradients with live preview and copy CSS code. Customize colors direction and stops.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div class="form-group" style="margin:0;"><label>Color 1</label><input type="color" id="grad1" value="#6c5ce7" style="width:100%;height:3rem;padding:0.25rem;border-radius:8px;cursor:pointer;" /></div>
+    <div class="form-group" style="margin:0;"><label>Color 2</label><input type="color" id="grad2" value="#00b894" style="width:100%;height:3rem;padding:0.25rem;border-radius:8px;cursor:pointer;" /></div>
+  </div>
+  <div class="form-group">
+    <label>Type</label>
+    <select id="gradType" onchange="updateGradient()" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+      <option value="linear">Linear</option><option value="radial">Radial</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Direction / Angle</label>
+    <select id="gradAngle" onchange="updateGradient()" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);">
+      <option value="to bottom">Top to Bottom</option><option value="to top">Bottom to Top</option>
+      <option value="to right">Left to Right</option><option value="to left">Right to Left</option>
+      <option value="to bottom right">Diagonal ↘</option><option value="to bottom left">Diagonal ↙</option>
+      <option value="to top right">Diagonal ↗</option><option value="to top left">Diagonal ↖</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="updateGradient()"><i class="fas fa-rotate"></i> Update Preview</button>
+    <button class="tool-btn-outline" onclick="swapGrad()"><i class="fas fa-arrows-rotate"></i> Swap Colors</button>
+    <button class="tool-btn-outline" onclick="randomGrad()"><i class="fas fa-shuffle"></i> Random</button>
+  </div>
+  <div id="gradPreview" style="width:100%;height:200px;border-radius:12px;margin-bottom:1.5rem;transition:background 0.3s;"></div>
+  <div class="form-group">
+    <label>CSS Code</label>
+    <textarea id="gradCode" readonly style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;font-size:0.85rem;resize:vertical;" rows="3"></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyGradCSS(this)"><i class="fas fa-copy"></i> Copy CSS</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function updateGradient(){
+  var c1=document.getElementById("grad1").value;
+  var c2=document.getElementById("grad2").value;
+  var type=document.getElementById("gradType").value;
+  var angle=document.getElementById("gradAngle").value;
+  var css=type==="linear"?"linear-gradient("+angle+","+c1+","+c2+")":"radial-gradient(circle,"+c1+","+c2+")";
+  document.getElementById("gradPreview").style.background=css;
+  document.getElementById("gradCode").value="background: "+css+";";
+  window._gradCSS="background: "+css+";";
+}
+function swapGrad(){var t=document.getElementById("grad1").value;document.getElementById("grad1").value=document.getElementById("grad2").value;document.getElementById("grad2").value=t;updateGradient();}
+function randomGrad(){
+  var r=function(){return "#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");};
+  document.getElementById("grad1").value=r();document.getElementById("grad2").value=r();updateGradient();
+}
+function copyGradCSS(b){if(!window._gradCSS)return;window.copyFeedback(b,window._gradCSS);}
+updateGradient();
+  </script>
+</body>
+</html>

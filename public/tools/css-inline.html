@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Inliner - Inline CSS Styles into HTML Online | ToolsHub</title>
+  <meta name="description" content="Free online CSS inliner tool. Convert CSS styles from style tags or external stylesheets into inline style attributes. Perfect for email templates and HTML export.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/css-inline.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Inliner - Inline CSS Styles into HTML Online","url":"https://kabirmahmud.xyz/tools/css-inline.html","description":"Free online CSS inliner tool. Convert CSS styles from style tags or external stylesheets into inline style attributes. Perfect for email templates and HTML export.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS Inliner - Inline CSS Styles into HTML Online | ToolsHub">
+  <meta property="og:description" content="Free online CSS inliner tool. Convert CSS styles from style tags or external stylesheets into inline style attributes. Perfect for email templates and HTML export.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/css-inline.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Inliner%20-%20Inline%20CSS%20Styles%20into%20HTML%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Inliner - Inline CSS Styles into HTML Online | ToolsHub">
+  <meta name="twitter:description" content="Free online CSS inliner tool. Convert CSS styles from style tags or external stylesheets into inline style attributes. Perfect for email templates and HTML export.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=CSS%20Inliner%20-%20Inline%20CSS%20Styles%20into%20HTML%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-paint-brush"></i> CSS Inliner</h1>
+        <p>Free online CSS inliner tool. Convert CSS styles from style tags or external stylesheets into inline style attributes. Perfect for email templates and HTML export.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="htmlInput"><i class="fas fa-code"></i> HTML Input</label>
+    <textarea id="htmlInput" placeholder='<html><head><style>.btn { color: red; }</style></head><body><p class="btn">Hello</p></body></html>' rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="inlineCSS()"><i class="fas fa-sync"></i> Inline CSS</button>
+    <button class="tool-btn-outline" onclick="clearInline()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="inlineOutput"><i class="fas fa-file-code"></i> Output HTML</label>
+    <textarea id="inlineOutput" placeholder="HTML with inlined styles will appear here..." rows="10" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyInline(this)"><i class="fas fa-copy"></i> Copy HTML</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function inlineCSS() {
+  var html = document.getElementById("htmlInput").value;
+  if (!html) { document.getElementById("inlineOutput").value = ""; window._inlineText = ""; return; }
+  var parser = new DOMParser();
+  var doc;
+  try { doc = parser.parseFromString(html, "text/html"); } catch(e) {
+    document.getElementById("inlineOutput").value = "Error parsing HTML."; return;
+  }
+  var styles = {};
+  var styleTags = doc.querySelectorAll("style");
+  styleTags.forEach(function(style) {
+    var cssText = style.textContent;
+    var rules = cssText.match(/[^{]+\{[^}]+\}/g) || [];
+    rules.forEach(function(rule) {
+      var parts = rule.split("\{");
+      if (parts.length < 2) return;
+      var selector = parts[0].trim();
+      var declarations = parts[1].replace("}","").trim();
+      styles[selector] = declarations;
+    });
+  });
+  function applyStyles(el) {
+    if (!el || !el.tagName) return;
+    for (var selector in styles) {
+      try {
+        if (el.matches(selector)) {
+          var existing = el.getAttribute("style") || "";
+          el.style.cssText = existing + (existing && existing.slice(-1) !== ";" ? "; " : "") + styles[selector];
+        }
+      } catch(e) {}
+    }
+    for (var i = 0; i < el.children.length; i++) applyStyles(el.children[i]);
+  }
+  applyStyles(doc.body || doc.documentElement);
+  var result = new XMLSerializer().serializeToString(doc.documentElement);
+  var cleaned = result.replace(/<html[^>]*>/,"").replace(/<head>.*?<\/head>/,"").replace(/<\/html>/,"").replace(/<!DOCTYPE[^>]*>/i,"").trim();
+  document.getElementById("inlineOutput").value = cleaned;
+  window._inlineText = cleaned;
+}
+function clearInline() {
+  document.getElementById("htmlInput").value = "";
+  document.getElementById("inlineOutput").value = "";
+  window._inlineText = "";
+}
+function copyInline(btn) {
+  if (!window._inlineText) return;
+  window.copyFeedback(btn, window._inlineText);
+}
+  </script>
+</body>
+</html>

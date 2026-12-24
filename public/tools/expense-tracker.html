@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker - Track Your Spending Privately | ToolsHub</title>
+  <meta name="description" content="Free private expense tracker with categories, budgets, charts, and CSV export. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/expense-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Expense Tracker","url":"https://kabirmahmud.xyz/tools/expense-tracker.html","description":"Free private expense tracker with categories, budgets, charts, and CSV export.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Expense Tracker - Track Your Spending Privately | ToolsHub">
+  <meta property="og:description" content="Free private expense tracker with categories, budgets, charts, and CSV export.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/expense-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/4caf50/ffffff?text=Expense%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .et-app{max-width:800px;margin:0 auto}
+    .et-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    @media(max-width:600px){.et-grid{grid-template-columns:1fr}}
+    .et-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+    @media(max-width:500px){.et-summary{grid-template-columns:1fr}.et-sum-val{font-size:1.1rem}}
+    .et-sum-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+    .et-sum-val{font-size:1.4rem;font-weight:800}
+    .et-sum-label{font-size:.75rem;color:var(--text-muted);margin-top:.25rem}
+    .et-form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+    .et-form input,.et-form select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;min-height:44px}
+    .et-form input:focus,.et-form select:focus{outline:none;border-color:var(--green)}
+    .et-form-full{grid-column:1/-1}
+    .et-btn{padding:.6rem 1.2rem;border:none;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s}
+    .et-btn-add{background:var(--green);color:#fff;width:100%}
+    .et-btn-add:hover{background:var(--green-dark,#388e3c)}
+    .et-btn-export{background:rgba(255,255,255,.1);color:var(--text-muted);border:1px solid var(--border)}
+    .et-btn-export:hover{border-color:var(--green);color:var(--green)}
+    .et-list{max-height:400px;overflow-y:auto}
+    .et-item{display:flex;align-items:center;gap:.75rem;padding:.75rem;border-bottom:1px solid var(--border)}
+    .et-item:last-child{border-bottom:none}
+    .et-item-cat{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff;flex-shrink:0}
+    .et-item-info{flex:1;min-width:0}
+    .et-item-name{font-size:.85rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .et-item-date{font-size:.7rem;color:var(--text-muted)}
+    .et-item-amount{font-weight:700;font-size:.9rem;white-space:nowrap}
+    .et-item-amount.income{color:var(--green)}
+    .et-item-amount.expense{color:#ef5350}
+    .et-item-del{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:.35rem;font-size:.85rem;opacity:.6;transition:opacity .2s;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+    .et-item:hover .et-item-del,.et-item-del{opacity:.6}
+    .et-item-del:hover{color:#ef5350}
+    .et-chart{width:100%;height:200px;position:relative}
+    canvas{width:100%!important;height:100%!important}
+    .et-empty{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem}
+    .et-empty i{font-size:2rem;display:block;margin-bottom:.5rem;color:var(--green)}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-wallet"></i> Expense Tracker</h1>
+        <p>Track income and expenses with charts. All data stays in your browser.</p>
+      </div>
+      <div class="et-app">
+        <div class="et-summary fade-in fade-in-delay-1">
+          <div class="et-sum-card"><div class="et-sum-val" style="color:var(--text)" id="balance">$0.00</div><div class="et-sum-label">Balance</div></div>
+          <div class="et-sum-card"><div class="et-sum-val" style="color:var(--green)" id="incomeTotal">$0.00</div><div class="et-sum-label">Income</div></div>
+          <div class="et-sum-card"><div class="et-sum-val" style="color:#ef5350" id="expenseTotal">$0.00</div><div class="et-sum-label">Expenses</div></div>
+        </div>
+        <div class="glass-card tool-container fade-in fade-in-delay-1" style="padding:1.25rem;margin-bottom:1rem;">
+          <div class="et-form">
+            <input type="text" id="desc" placeholder="Description" class="et-form-full">
+            <input type="number" id="amount" placeholder="Amount" step="0.01" min="0.01">
+            <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+            <select id="category">
+              <option value="Food">Food</option><option value="Transport">Transport</option><option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option><option value="Entertainment">Entertainment</option><option value="Health">Health</option>
+              <option value="Education">Education</option><option value="Salary">Salary</option><option value="Other">Other</option>
+            </select>
+            <input type="date" id="date">
+            <button class="et-btn et-btn-add et-form-full" onclick="addTransaction()"><i class="fas fa-plus"></i> Add Transaction</button>
+          </div>
+        </div>
+        <div class="et-grid">
+          <div class="glass-card tool-container fade-in fade-in-delay-2" style="padding:1.25rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;">
+              <h4 style="font-size:.9rem;font-weight:700;color:var(--text);margin:0;">Transactions</h4>
+              <button class="et-btn et-btn-export" onclick="exportCSV()"><i class="fas fa-download"></i> CSV</button>
+            </div>
+            <div class="et-list" id="txList"></div>
+          </div>
+          <div class="glass-card tool-container fade-in fade-in-delay-2" style="padding:1.25rem;">
+            <h4 style="font-size:.9rem;font-weight:700;color:var(--text);margin:0 0 .75rem;">Spending by Category</h4>
+            <div class="et-chart"><canvas id="chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const COLORS=['#e91e63','#ff9800','#4caf50','#2196f3','#9c27b0','#00bcd4','#ff5722','#607d8b','#795548'];
+    const CAT_COLORS={Food:'#e91e63',Transport:'#ff9800',Shopping:'#4caf50',Bills:'#2196f3',Entertainment:'#9c27b0',Health:'#00bcd4',Education:'#ff5722',Salary:'#607d8b',Other:'#795548'};
+    const CAT_ICONS={Food:'<i class="fas fa-utensils"></i>',Transport:'<i class="fas fa-car"></i>',Shopping:'<i class="fas fa-cart-shopping"></i>',Bills:'<i class="fas fa-file-invoice"></i>',Entertainment:'<i class="fas fa-film"></i>',Health:'<i class="fas fa-heart-pulse"></i>',Education:'<i class="fas fa-graduation-cap"></i>',Salary:'<i class="fas fa-money-bill-wave"></i>',Other:'<i class="fas fa-box"></i>'};
+    let txs=JSON.parse(localStorage.getItem('et-txs')||'[]');
+    document.getElementById('date').value=new Date().toISOString().split('T')[0];
+
+    function save(){localStorage.setItem('et-txs',JSON.stringify(txs))}
+    function fmt(n){return'$'+Math.abs(n).toFixed(2)}
+
+    function addTransaction(){
+      const desc=document.getElementById('desc').value.trim();
+      const amount=parseFloat(document.getElementById('amount').value);
+      const type=document.getElementById('type').value;
+      const category=document.getElementById('category').value;
+      const date=document.getElementById('date').value;
+      if(!desc||!amount||amount<=0||!date)return;
+      txs.unshift({id:Date.now(),desc,amount,type,category,date});
+      save();render();
+      document.getElementById('desc').value='';document.getElementById('amount').value='';
+    }
+
+    function deleteTx(id){txs=txs.filter(t=>t.id!==id);save();render()}
+
+    function render(){
+      const income=txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+      const expense=txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+      document.getElementById('balance').textContent=fmt(income-expense);
+      document.getElementById('incomeTotal').textContent=fmt(income);
+      document.getElementById('expenseTotal').textContent=fmt(expense);
+
+      let html='';
+      if(txs.length===0){html='<div class="et-empty"><i class="fas fa-receipt"></i>No transactions yet</div>'}
+      else{txs.slice(0,50).forEach(t=>{
+        html+='<div class="et-item"><div class="et-item-cat" style="background:'+(CAT_COLORS[t.category]||COLORS[0])+'">'+CAT_ICONS[t.category]+'</div><div class="et-item-info"><div class="et-item-name">'+t.desc+'</div><div class="et-item-date">'+t.date+' · '+t.category+'</div></div><div class="et-item-amount '+t.type+'">'+(t.type==='income'?'+':'-')+fmt(t.amount)+'</div><button class="et-item-del" onclick="deleteTx('+t.id+')"><i class="fas fa-xmark"></i></button></div>'
+      })}
+      document.getElementById('txList').innerHTML=html;
+      drawChart();
+    }
+
+    function drawChart(){
+      const canvas=document.getElementById('chart');const ctx=canvas.getContext('2d');
+      const rect=canvas.parentElement.getBoundingClientRect();canvas.width=rect.width*2;canvas.height=rect.height*2;ctx.scale(2,2);
+      const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);
+      const cats={};txs.filter(t=>t.type==='expense').forEach(t=>{cats[t.category]=(cats[t.category]||0)+t.amount});
+      const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+      if(entries.length===0){ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text-muted');ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('No expenses yet',w/2,h/2);return}
+      const total=entries.reduce((s,e)=>s+e[1],0);
+      let angle=-Math.PI/2;const cx=w/2,cy=h/2,r=Math.min(w,h)/2-20;
+      entries.forEach(([cat,val],i)=>{
+        const slice=val/total*Math.PI*2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle,angle+slice);ctx.closePath();ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
+        if(slice>0.3){const mid=angle+slice/2;const tx=cx+Math.cos(mid)*(r*0.65);const ty=cy+Math.sin(mid)*(r*0.65);ctx.fillStyle='#fff';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText(cat,tx,ty)}
+        angle+=slice;
+      });
+      ctx.beginPath();ctx.arc(cx,cy,r*0.45,0,Math.PI*2);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--card')||'#1a1a2e';ctx.fill();
+      ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text');ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText(fmt(total),cx,cy+5);
+    }
+
+    function exportCSV(){
+      let csv='Date,Description,Category,Type,Amount\n';
+      txs.forEach(t=>{csv+='"'+t.date+'","'+t.desc+'","'+t.category+'","'+t.type+'",'+t.amount+'\n'});
+      const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='expenses-'+new Date().toISOString().split('T')[0]+'.csv';a.click();URL.revokeObjectURL(url);
+    }
+
+    render();window.addEventListener('resize',drawChart);
+  </script>
+</body>
+</html>

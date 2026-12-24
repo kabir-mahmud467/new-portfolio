@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slogan Generator - Generate Marketing Slogans | ToolsHub</title>
+  <meta name="description" content="Free online slogan generator. Create catchy marketing slogans and taglines for brands products and businesses.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/slogan-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Slogan Generator - Generate Marketing Slogans Online","url":"https://kabirmahmud.xyz/tools/slogan-generator.html","description":"Free online slogan generator. Create catchy marketing slogans and taglines for brands products and businesses.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Slogan Generator - Generate Marketing Slogans Online | ToolsHub">
+  <meta property="og:description" content="Free online slogan generator. Create catchy marketing slogans and taglines for brands products and businesses.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/slogan-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Slogan%20Generator%20-%20Generate%20Marketing%20Slogans%20Online%20%7C%20Tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slogan Generator - Generate Marketing Slogans Online | ToolsHub">
+  <meta name="twitter:description" content="Free online slogan generator. Create catchy marketing slogans and taglines for brands products and businesses.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Slogan%20Generator%20-%20Generate%20Marketing%20Slogans%20Online%20%7C%20Tools">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-quote-right"></i> Slogan Generator</h1>
+        <p>Free online slogan generator. Create catchy marketing slogans and taglines for brands products and businesses.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="sloganKeyword"><i class="fas fa-tag"></i> Keyword / Topic</label>
+    <input type="text" id="sloganKeyword" placeholder="e.g. coffee fitness tech food" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div class="form-group">
+    <label>Number of Slogans</label>
+    <input type="number" id="sloganCount" value="5" min="1" max="30" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="genSlogans()"><i class="fas fa-sync"></i> Generate Slogans</button>
+    <button class="tool-btn-outline" onclick="clearSlogans()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="sloganResult" class="tool-output" style="font-size:1rem;line-height:2;"></div>
+  <button class="tool-btn" onclick="copySlogans(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var sloganTemplates=["The {k} you deserve","{K} for everyone","Experience {k} like never before","Your {k} your way","Next generation {k}","Simply {k}","Pure {k}","Embrace {k}","Live {k}","Think {k}","Feel {k}","Go {k}","{K} unleashed","Power of {k}","World of {k}","{K} perfected","Beyond {k}","{K} reimagined","Unlock {k}","{K} matters"];
+function genSlogans(){
+  var kw=document.getElementById("sloganKeyword").value.trim().toLowerCase();
+  var ct=parseInt(document.getElementById("sloganCount").value)||5;
+  var r=[];
+  for(var i=0;i<ct;i++){
+    var t=sloganTemplates[Math.floor(Math.random()*sloganTemplates.length)];
+    r.push(t.replace("{k}",kw).replace("{K}",kw.charAt(0).toUpperCase()+kw.slice(1)));
+  }
+  document.getElementById("sloganResult").textContent=r.join("\n");window._sloganText=r.join("\n");
+}
+function clearSlogans(){document.getElementById("sloganKeyword").value="";document.getElementById("sloganResult").textContent="";window._sloganText="";}
+function copySlogans(b){if(!window._sloganText)return;window.copyFeedback(b,window._sloganText);}
+  </script>
+</body>
+</html>

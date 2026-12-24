@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel to CSV - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online Excel to CSV converter. Convert XLSX/XLS files to CSV format. Client-side, no upload.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/excel-to-csv.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Excel to CSV - ToolsHub","url":"https://kabirmahmud.xyz/tools/excel-to-csv.html","description":"Free online Excel to CSV converter. Convert XLSX/XLS files to CSV format. Client-side, no upload.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Excel to CSV - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online Excel to CSV converter. Convert XLSX/XLS files to CSV format. Client-side, no upload.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/excel-to-csv.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Excel%20to%20CSV%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Excel to CSV - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online Excel to CSV converter. Convert XLSX/XLS files to CSV format. Client-side, no upload.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Excel%20to%20CSV%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-file-excel"></i> Excel to CSV</h1>
+        <p>Convert Excel files (.xlsx, .xls) to CSV format. Client-side only.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="tool-form-group">
+          <label class="tool-label"><i class="fas fa-upload"></i> Upload Excel File</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.xlsm" class="tool-file-input">
+            <span class="file-input-placeholder" id="filePlaceholder">Choose an Excel file...</span>
+            <button class="file-input-browse" onclick="document.getElementById('excelFileInput').click()">Browse</button>
+          </div>
+        </div>
+        <div id="controls" style="display:none;">
+          <div class="tool-form-row">
+            <div class="tool-form-group" style="flex:1;">
+              <label class="tool-label">Sheet</label>
+              <select id="sheetSelect" class="tool-select"></select>
+            </div>
+            <div class="tool-form-group" style="flex:1;">
+              <label class="tool-label">CSV Delimiter</label>
+              <select id="delimiterSelect" class="tool-select">
+                <option value=",">Comma (,)</option>
+                <option value="\t">Tab</option>
+                <option value=";">Semicolon (;)</option>
+                <option value="|">Pipe (|)</option>
+              </select>
+            </div>
+          </div>
+          <div class="tool-form-group">
+            <button id="convertBtn" class="tool-btn tool-btn-primary"><i class="fas fa-play"></i> Convert to CSV</button>
+          </div>
+        </div>
+        <div id="previewContainer" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">Preview (first 10 rows)</label>
+            <div style="overflow-x:auto;">
+              <table id="previewTable" class="tool-table"></table>
+            </div>
+          </div>
+        </div>
+        <div id="resultContainer" style="display:none;">
+          <div class="tool-form-group">
+            <label class="tool-label">CSV Output</label>
+            <pre id="csvOutput" class="tool-pre"></pre>
+          </div>
+          <div class="tool-form-row">
+            <div class="tool-form-group">
+              <button id="copyBtn" class="tool-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <div class="tool-form-group">
+              <button id="downloadBtn" class="tool-btn"><i class="fas fa-download"></i> Download CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    (function(){
+      if(typeof XLSX === 'undefined'){
+        document.body.innerHTML = '<div style="padding:2rem;text-align:center;"><h1>Loading...</h1><p>Please wait while SheetJS loads.</p></div>';
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+        script.onload = init;
+        document.head.appendChild(script);
+      } else {
+        init();
+      }
+
+      function init(){
+        const excelFileInput = document.getElementById('excelFileInput');
+        const sheetSelect = document.getElementById('sheetSelect');
+        const delimiterSelect = document.getElementById('delimiterSelect');
+        const convertBtn = document.getElementById('convertBtn');
+        const controls = document.getElementById('controls');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewTable = document.getElementById('previewTable');
+        const resultContainer = document.getElementById('resultContainer');
+        const csvOutput = document.getElementById('csvOutput');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const filePlaceholder = document.getElementById('filePlaceholder');
+
+        let workbook = null;
+        let sheetNames = [];
+
+        excelFileInput.addEventListener('change', function(e){
+          const file = e.target.files[0];
+          if(!file) return;
+          filePlaceholder.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = function(ev){
+            try {
+              const data = new Uint8Array(ev.target.result);
+              workbook = XLSX.read(data, {type:'array'});
+              sheetNames = workbook.SheetNames;
+              sheetSelect.innerHTML = '';
+              sheetNames.forEach((name, i) => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                sheetSelect.appendChild(opt);
+              });
+              controls.style.display = 'block';
+              previewContainer.style.display = 'none';
+              resultContainer.style.display = 'none';
+              convert();
+            } catch(err){
+              alert('Error reading file: ' + err.message);
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        });
+
+        function convert(){
+          if(!workbook) return;
+          const sheetName = sheetSelect.value;
+          if(!sheetName) return;
+          const ws = workbook.Sheets[sheetName];
+          if(!ws){
+            alert('Sheet not found.');
+            return;
+          }
+          const delim = delimiterSelect.value === '\t' ? '\t' : delimiterSelect.value;
+          const csv = XLSX.utils.sheet_to_csv(ws, {FS:delim});
+          csvOutput.textContent = csv;
+          const jsonData = XLSX.utils.sheet_to_json(ws, {header:1});
+          const previewRows = jsonData.slice(0, 10);
+          if(previewRows.length > 0){
+            let html = '<thead><tr>';
+            previewRows[0].forEach(cell => {
+              html += '<th>' + escapeHtml(String(cell)) + '</th>';
+            });
+            html += '</tr></thead><tbody>';
+            for(let i=1; i<previewRows.length; i++){
+              html += '<tr>';
+              previewRows[i].forEach(cell => {
+                html += '<td>' + escapeHtml(String(cell)) + '</td>';
+              });
+              html += '</tr>';
+            }
+            html += '</tbody>';
+            previewTable.innerHTML = html;
+            previewContainer.style.display = 'block';
+          } else {
+            previewContainer.style.display = 'none';
+          }
+          resultContainer.style.display = 'block';
+          previewContainer.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+
+        convertBtn.addEventListener('click', convert);
+        sheetSelect.addEventListener('change', convert);
+        delimiterSelect.addEventListener('change', convert);
+
+        copyBtn.addEventListener('click', function(){
+          navigator.clipboard.writeText(csvOutput.textContent).then(() => {
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => { copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 2000);
+          });
+        });
+
+        downloadBtn.addEventListener('click', function(){
+          const delim = delimiterSelect.value === '\t' ? '\t' : delimiterSelect.value;
+          const ext = delim === '\t' ? 'tsv' : 'csv';
+          const a = document.createElement('a');
+          a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvOutput.textContent);
+          a.download = 'output.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        });
+
+        function escapeHtml(str){
+          const d = document.createElement('div');
+          d.textContent = str;
+          return d.innerHTML;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

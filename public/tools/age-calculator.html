@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online age calculator. Calculate exact age in years, months, days, hours, and minutes from birthdate.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/age-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator - ToolsHub","url":"https://kabirmahmud.xyz/tools/age-calculator.html","description":"Free online age calculator. Calculate exact age in years, months, days, hours, and minutes from birthdate.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Age Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online age calculator. Calculate exact age in years, months, days, hours, and minutes from birthdate.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/age-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Age%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Age Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online age calculator. Calculate exact age in years, months, days, hours, and minutes from birthdate.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Age%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-cake-candles"></i> Age Calculator</h1>
+        <p>Calculate your exact age in years, months, days, hours, and minutes.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="dob"><i class="fas fa-calendar"></i> Date of Birth</label>
+          <input type="date" id="dob" class="glass-input">
+        </div>
+        <div class="tool-output" id="ageOutput">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:1rem;text-align:center;">
+            <div><div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="yearsDisplay">--</div><div style="font-size:0.8rem;color:var(--text-muted);">Years</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="monthsDisplay">--</div><div style="font-size:0.8rem;color:var(--text-muted);">Months</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="daysDisplay">--</div><div style="font-size:0.8rem;color:var(--text-muted);">Days</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="hoursDisplay">--</div><div style="font-size:0.8rem;color:var(--text-muted);">Hours</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="minutesDisplay">--</div><div style="font-size:0.8rem;color:var(--text-muted);">Minutes</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:var(--text-light);" id="secondsDisplay">--</div><div style="font-size:0.8rem;color:var(--text-muted);">Seconds</div></div>
+          </div>
+        </div>
+        <div class="tool-output" id="birthdayOutput" style="margin-top:1rem;">
+          <div style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+            <i class="fas fa-gift" style="color:var(--primary-light);font-size:1.3rem;"></i>
+            <span style="color:var(--text-muted);">Next Birthday:</span>
+            <span style="color:var(--text-light);font-weight:600;" id="nextBirthdayDisplay">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function calculateAge() {
+      const dobStr = document.getElementById('dob').value;
+      if (!dobStr) return;
+      const dob = new Date(dobStr + 'T00:00:00');
+      const now = new Date();
+      let diffMs = now - dob;
+      if (diffMs < 0) { diffMs = 0; }
+      const totalSec = Math.floor(diffMs / 1000);
+      const years = Math.floor(totalSec / (365.25 * 86400));
+      const months = Math.floor((totalSec % (365.25 * 86400)) / (30.4375 * 86400));
+      const days = Math.floor((totalSec % (30.4375 * 86400)) / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+      document.getElementById('yearsDisplay').textContent = years;
+      document.getElementById('monthsDisplay').textContent = months;
+      document.getElementById('daysDisplay').textContent = days;
+      document.getElementById('hoursDisplay').textContent = hours;
+      document.getElementById('minutesDisplay').textContent = minutes;
+      document.getElementById('secondsDisplay').textContent = seconds;
+      const nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBday < now) nextBday.setFullYear(nextBday.getFullYear() + 1);
+      const diffBday = nextBday - now;
+      const bdayDays = Math.floor(diffBday / 86400000);
+      const bdayHours = Math.floor((diffBday % 86400000) / 3600000);
+      const bdayMinutes = Math.floor((diffBday % 3600000) / 60000);
+      const bdaySecs = Math.floor((diffBday % 60000) / 1000);
+      document.getElementById('nextBirthdayDisplay').textContent = `${bdayDays}d ${bdayHours}h ${bdayMinutes}m ${bdaySecs}s`;
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      const dobInput = document.getElementById('dob');
+      const d = new Date();
+      d.setFullYear(d.getFullYear() - 30);
+      dobInput.value = d.toISOString().split('T')[0];
+      calculateAge();
+      dobInput.addEventListener('change', calculateAge);
+      setInterval(calculateAge, 1000);
+    });
+  </script>
+</body>
+</html>

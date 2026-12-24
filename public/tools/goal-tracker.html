@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goal Tracker - Set & Achieve Your Goals | ToolsHub</title>
+  <meta name="description" content="Free private goal tracker with progress bars, milestones, and deadline tracking. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/goal-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Goal Tracker","url":"https://kabirmahmud.xyz/tools/goal-tracker.html","description":"Free private goal tracker with progress bars and milestones.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"ProductivityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Goal Tracker - Set & Achieve Your Goals | ToolsHub">
+  <meta property="og:description" content="Free private goal tracker. All data stays in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/goal-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/ff9800/ffffff?text=Goal%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .gt-app{max-width:700px;margin:0 auto}
+    .gt-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
+    .gt-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    .gt-form input,.gt-form select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark,#0b0f19);color:var(--text);font-size:.85rem;min-height:44px}
+    .gt-form input:focus,.gt-form select:focus{outline:none;border-color:#ff9800}
+    .gt-btn{padding:.7rem 1.2rem;border:none;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:44px;width:100%}
+    .gt-btn-add{background:#ff9800;color:#fff}
+    .gt-list{display:flex;flex-direction:column;gap:.75rem}
+    .gt-goal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .gt-goal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+    .gt-goal-name{font-size:.95rem;font-weight:700;color:var(--text)}
+    .gt-goal-deadline{font-size:.7rem;color:var(--text-muted)}
+    .gt-goal-cat{display:inline-block;padding:.15rem .5rem;border-radius:6px;font-size:.6rem;font-weight:700;text-transform:uppercase;margin-top:.25rem}
+    .gt-cat-health{background:rgba(76,175,80,.15);color:#4caf50}
+    .gt-cat-career{background:rgba(33,150,243,.15);color:#2196f3}
+    .gt-cat-finance{background:rgba(255,152,0,.15);color:#ff9800}
+    .gt-cat-personal{background:rgba(156,39,176,.15);color:#9c27b0}
+    .gt-cat-other{background:rgba(158,158,158,.15);color:#9e9e9e}
+    .gt-progress{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:.5rem 0}
+    .gt-progress-fill{height:100%;border-radius:4px;transition:width .3s}
+    .gt-progress-text{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)}
+    .gt-actions{display:flex;gap:.5rem;margin-top:.75rem}
+    .gt-action{padding:.4rem .7rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.7rem;font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:.3rem}
+    .gt-action:hover{border-color:#ff9800;color:#ff9800}
+    .gt-action-done{background:#4caf50;border-color:#4caf50;color:#fff}
+    .gt-action-del{border-color:rgba(239,83,80,.3);color:#ef5350}
+    .gt-empty{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem}
+    .gt-empty i{font-size:2rem;display:block;margin-bottom:.5rem;color:#ff9800}
+    @media(max-width:500px){.gt-form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-bullseye"></i> Goal Tracker</h1>
+        <p>Set goals, track progress, and achieve more. All data stays in your browser.</p>
+      </div>
+      <div class="gt-app">
+        <div class="gt-form fade-in fade-in-delay-1">
+          <div class="gt-form-grid">
+            <input type="text" id="goalName" placeholder="Goal name" style="grid-column:1/-1">
+            <input type="number" id="goalTarget" placeholder="Target (e.g. 100)" min="1">
+            <input type="date" id="goalDeadline">
+            <select id="goalCategory"><option value="Health">Health</option><option value="Career">Career</option><option value="Finance">Finance</option><option value="Personal">Personal</option><option value="Other">Other</option></select>
+            <button class="gt-btn gt-btn-add" style="grid-column:1/-1" onclick="addGoal()"><i class="fas fa-plus"></i> Add Goal</button>
+          </div>
+        </div>
+        <div class="gt-list" id="goalList"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const CAT_CLASSES={Health:'gt-cat-health',Career:'gt-cat-career',Finance:'gt-cat-finance',Personal:'gt-cat-personal',Other:'gt-cat-other'};
+    const CAT_COLORS={Health:'#4caf50',Career:'#2196f3',Finance:'#ff9800',Personal:'#9c27b0',Other:'#9e9e9e'};
+    let goals=JSON.parse(localStorage.getItem('gt-goals')||'[]');
+
+    function save(){localStorage.setItem('gt-goals',JSON.stringify(goals))}
+
+    function addGoal(){
+      const name=document.getElementById('goalName').value.trim();
+      const target=parseInt(document.getElementById('goalTarget').value)||100;
+      const deadline=document.getElementById('goalDeadline').value;
+      const category=document.getElementById('goalCategory').value;
+      if(!name)return;
+      goals.unshift({id:Date.now(),name,target,current:0,deadline,category,completed:false});
+      save();render();document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';
+    }
+
+    function incrementGoal(id,amt){const g=goals.find(g=>g.id===id);if(g){g.current=Math.min(g.target,g.current+amt);if(g.current>=g.target)g.completed=true;save();render()}}
+    function deleteGoal(id){goals=goals.filter(g=>g.id!==id);save();render()}
+
+    function render(){
+      let html='';
+      if(goals.length===0){html='<div class="gt-empty"><i class="fas fa-bullseye"></i>Set your first goal above!</div>'}
+      else{goals.forEach(g=>{
+        const pct=Math.min(100,Math.round(g.current/g.target*100));
+        const color=CAT_COLORS[g.category]||'#ff9800';
+        const deadlineStr=g.deadline?new Date(g.deadline+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+        html+='<div class="gt-goal" style="'+(g.completed?'border-color:#4caf50':'')+'"><div class="gt-goal-top"><div><div class="gt-goal-name">'+(g.completed?'<i class="fas fa-check-circle" style="color:#4caf50"></i> ':'')+g.name+'</div><span class="gt-goal-cat '+(CAT_CLASSES[g.category]||'gt-cat-other')+'">'+g.category+'</span></div><button class="gt-action gt-action-del" onclick="deleteGoal('+g.id+')"><i class="fas fa-trash"></i></button></div><div class="gt-progress"><div class="gt-progress-fill" style="width:'+pct+'%;background:'+(g.completed?'#4caf50':color)+'"></div></div><div class="gt-progress-text"><span>'+g.current+' / '+g.target+'</span><span>'+pct+'%'+(deadlineStr?' &middot; Due: '+deadlineStr:'')+'</span></div><div class="gt-actions">'+[1,5,10,25].map(a=>'<button class="gt-action" onclick="incrementGoal('+g.id+','+a+')">+'+a+'</button>').join('')+(g.completed?'<button class="gt-action gt-action-done"><i class="fas fa-check"></i> Done</button>':'')+'</div></div>'
+      })}
+      document.getElementById('goalList').innerHTML=html;
+    }
+    render();
+  </script>
+</body>
+</html>

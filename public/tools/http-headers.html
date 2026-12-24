@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTTP Headers Checker - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online HTTP headers checker. View response headers for any URL to debug security and server configuration.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/http-headers.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .security-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.15rem 0.5rem; border-radius: 4px;
+      font-size: 0.7rem; font-weight: 600;
+    }
+    .security-badge.present { background: rgba(46,213,115,0.15); color: #2ed573; }
+    .security-badge.missing { background: rgba(255,71,87,0.15); color: #ff4757; }
+    .sec-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.6rem; margin: 1rem 0;
+    }
+    .sec-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.6rem 0.8rem; border-radius: 6px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .headers-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+    .headers-table th, .headers-table td {
+      padding: 0.6rem 0.8rem; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .headers-table th { background: rgba(255,255,255,0.04); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .headers-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .summary-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .summary-chip.good { background: rgba(46,213,115,0.1); color: #2ed573; border: 1px solid rgba(46,213,115,0.2); }
+    .summary-chip.warn { background: rgba(255,165,2,0.1); color: #ffa502; border: 1px solid rgba(255,165,2,0.2); }
+    .summary-chip.bad { background: rgba(255,71,87,0.1); color: #ff4757; border: 1px solid rgba(255,71,87,0.2); }
+    .summary-chip.pending { background: rgba(255,255,255,0.05); color: #aaa; border: 1px solid rgba(255,255,255,0.1); }
+  </style>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HTTP Headers Checker - ToolsHub","url":"https://kabirmahmud.xyz/tools/http-headers.html","description":"Free online HTTP headers checker. View response headers for any URL to debug security and server configuration.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HTTP Headers Checker - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online HTTP headers checker. View response headers for any URL to debug security and server configuration.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/http-headers.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTTP%20Headers%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTTP Headers Checker - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online HTTP headers checker. View response headers for any URL to debug security and server configuration.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTTP%20Headers%20Checker%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-heading"></i> HTTP Headers Checker</h1>
+        <p>View HTTP response headers for any URL. Debug security headers and server config.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem;">
+          <input type="url" id="urlInput" placeholder="https://example.com" style="flex:1;min-width:200px;">
+          <button id="checkBtn" class="btn-primary"><i class="fas fa-search"></i> Check Headers</button>
+        </div>
+        <div id="loading" style="display:none;text-align:center;padding:2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+          <p style="margin-top:0.8rem;">Fetching headers...</p>
+        </div>
+        <div id="error" style="display:none;padding:1rem;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);border-radius:8px;margin-top:1rem;"></div>
+        <div id="results" style="display:none;">
+          <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:8px;padding:0.8rem;margin-bottom:1rem;font-size:0.85rem;display:flex;gap:0.6rem;align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:#ffa502;margin-top:2px;"></i>
+            <div><strong>CORS Limitation:</strong> This tool only works for websites that permit cross-origin requests. Many sites block this, so you may not see headers for all URLs. Try known CORS-friendly sites or your own server for best results.</div>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+            <div class="summary-chip pending" id="statusChip"><i class="fas fa-circle"></i> Status: Pending</div>
+            <div class="summary-chip pending" id="totalChip"><i class="fas fa-list"></i> Headers: —</div>
+          </div>
+          <h3 style="margin-bottom:0.5rem;"><i class="fas fa-shield-alt"></i> Security Headers</h3>
+          <div class="sec-grid" id="secGrid"></div>
+          <h3 style="margin:1.5rem 0 0.5rem;"><i class="fas fa-list"></i> All Response Headers</h3>
+          <div style="overflow-x:auto;">
+            <table class="headers-table" id="headersTable">
+              <thead><tr><th>Header</th><th>Value</th></tr></thead>
+              <tbody id="headersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const SECURITY_HEADERS = {
+      'Strict-Transport-Security': 'HSTS enforces HTTPS connections',
+      'Content-Security-Policy': 'CSP prevents XSS & data injection',
+      'X-Frame-Options': 'Prevents clickjacking via iframes',
+      'X-Content-Type-Options': 'Prevents MIME type sniffing',
+      'Referrer-Policy': 'Controls referrer info in requests',
+      'Permissions-Policy': 'Controls browser feature access',
+      'X-XSS-Protection': 'Legacy XSS filter (deprecated)',
+      'Access-Control-Allow-Origin': 'CORS policy definition'
+    };
+
+    document.getElementById('checkBtn').addEventListener('click', checkHeaders);
+    document.getElementById('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkHeaders(); });
+
+    async function checkHeaders() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) { showError('Please enter a URL'); return; }
+      let normalized = url;
+      if (!/^https?:\/\//i.test(normalized)) normalized = 'https://' + normalized;
+
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      try {
+        const resp = await fetch(normalized, {
+          method: 'HEAD',
+          mode: 'cors',
+          signal: AbortSignal.timeout(10000)
+        });
+
+        document.getElementById('loading').style.display = 'none';
+
+        const statusChip = document.getElementById('statusChip');
+        const statusOk = resp.ok || resp.status < 400;
+        statusChip.className = 'summary-chip ' + (statusOk ? 'good' : 'warn');
+        statusChip.innerHTML = `<i class="fas fa-${statusOk ? 'check-circle' : 'exclamation-circle'}"></i> Status: ${resp.status} ${resp.statusText || ''}`;
+
+        // Build headers list
+        const headers = [];
+        resp.headers.forEach((value, key) => {
+          headers.push({ key, value });
+        });
+
+        document.getElementById('totalChip').className = 'summary-chip ' + (headers.length > 5 ? 'good' : 'warn');
+        document.getElementById('totalChip').innerHTML = `<i class="fas fa-list"></i> Headers: ${headers.length}`;
+
+        // Security headers grid
+        const secGrid = document.getElementById('secGrid');
+        secGrid.innerHTML = '';
+        let secPresent = 0;
+        Object.entries(SECURITY_HEADERS).forEach(([header, desc]) => {
+          const value = resp.headers.get(header.toLowerCase());
+          const present = !!value;
+          if (present) secPresent++;
+          const item = document.createElement('div');
+          item.className = 'sec-item';
+          item.innerHTML = `
+            <div>
+              <div style="font-weight:600;font-size:0.85rem;">${escapeHtml(header)}</div>
+              <div style="font-size:0.7rem;opacity:0.6;">${desc}</div>
+            </div>
+            ${present
+              ? `<span class="security-badge present"><i class="fas fa-check"></i> Present</span>`
+              : `<span class="security-badge missing"><i class="fas fa-times"></i> Missing</span>`
+            }
+          `;
+          secGrid.appendChild(item);
+        });
+
+        const secScore = Math.round((secPresent / Object.keys(SECURITY_HEADERS).length) * 100);
+        const secNote = document.createElement('div');
+        secNote.style.cssText = 'margin-top:0.5rem;font-size:0.85rem;padding:0.5rem 0;';
+        secNote.textContent = `Security headers score: ${secPresent}/${Object.keys(SECURITY_HEADERS).length} present (${secScore}%)`;
+        secGrid.appendChild(secNote);
+
+        // All headers table
+        const tbody = document.getElementById('headersBody');
+        tbody.innerHTML = '';
+        headers.forEach(h => {
+          const tr = document.createElement('tr');
+          const isSecurity = !!SECURITY_HEADERS[h.key];
+          if (isSecurity) {
+            tr.style.background = 'rgba(46,213,115,0.05)';
+          }
+          tr.innerHTML = `
+            <td style="font-weight:600;white-space:nowrap;">${escapeHtml(h.key)}</td>
+            <td style="word-break:break-all;">${escapeHtml(h.value)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showError('Could not fetch headers: ' + err.message + '. The target likely blocks cross-origin requests (CORS).');
+      }
+    }
+
+    function showError(msg) {
+      document.getElementById('loading').style.display = 'none';
+      const err = document.getElementById('error');
+      err.textContent = '⚠ ' + msg;
+      err.style.display = 'block';
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>

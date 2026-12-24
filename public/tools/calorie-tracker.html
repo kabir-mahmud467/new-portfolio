@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie Tracker - Track Your Nutrition Privately | ToolsHub</title>
+  <meta name="description" content="Free private calorie tracker with food logging, daily goals, and nutrition breakdown. All data stays in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/calorie-tracker.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calorie Tracker","url":"https://kabirmahmud.xyz/tools/calorie-tracker.html","description":"Free private calorie tracker with food logging and daily goals.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calorie Tracker - Track Your Nutrition Privately | ToolsHub">
+  <meta property="og:description" content="Free private calorie tracker. All data stays in your browser.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/calorie-tracker.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/ff5722/ffffff?text=Calorie%20Tracker%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .ct-app{max-width:700px;margin:0 auto}
+    .ct-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .ct-sum{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem .5rem;text-align:center}
+    .ct-sum-val{font-size:1.3rem;font-weight:800;color:#ff5722}
+    .ct-sum-label{font-size:.65rem;color:var(--text-muted);margin-top:.25rem}
+    .ct-bar{height:10px;background:var(--border);border-radius:5px;overflow:hidden;margin:1rem 0}
+    .ct-bar-fill{height:100%;background:#ff5722;border-radius:5px;transition:width .3s}
+    .ct-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem}
+    .ct-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    .ct-form input,.ct-form select{padding:.6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark,#0b0f19);color:var(--text);font-size:.85rem;min-height:44px}
+    .ct-form input:focus,.ct-form select:focus{outline:none;border-color:#ff5722}
+    .ct-btn{padding:.7rem 1.2rem;border:none;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;min-height:44px;width:100%}
+    .ct-btn-add{background:#ff5722;color:#fff}
+    .ct-list{display:flex;flex-direction:column;gap:.5rem}
+    .ct-item{display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--card);border:1px solid var(--border);border-radius:10px}
+    .ct-item-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff;flex-shrink:0}
+    .ct-item-info{flex:1;min-width:0}
+    .ct-item-name{font-size:.85rem;font-weight:600;color:var(--text)}
+    .ct-item-detail{font-size:.7rem;color:var(--text-muted)}
+    .ct-item-cals{font-weight:700;color:#ff5722;white-space:nowrap}
+    .ct-item-del{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:.35rem;opacity:.6;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+    .ct-item-del:hover{color:#ef5350}
+    .ct-empty{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem}
+    .ct-empty i{font-size:2rem;display:block;margin-bottom:.5rem;color:#ff5722}
+    @media(max-width:500px){.ct-summary{grid-template-columns:repeat(2,1fr)}.ct-form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-apple-whole"></i> Calorie Tracker</h1>
+        <p>Track your daily nutrition. All data stays in your browser.</p>
+      </div>
+      <div class="ct-app">
+        <div class="ct-summary fade-in fade-in-delay-1">
+          <div class="ct-sum"><div class="ct-sum-val" id="todayCals">0</div><div class="ct-sum-label">Calories Today</div></div>
+          <div class="ct-sum"><div class="ct-sum-val" id="goalCals">2000</div><div class="ct-sum-label">Daily Goal</div></div>
+          <div class="ct-sum"><div class="ct-sum-val" id="totalProtein">0g</div><div class="ct-sum-label">Protein</div></div>
+          <div class="ct-sum"><div class="ct-sum-val" id="totalCarbs">0g</div><div class="ct-sum-label">Carbs</div></div>
+        </div>
+        <div class="ct-bar fade-in fade-in-delay-1"><div class="ct-bar-fill" id="calBar" style="width:0%"></div></div>
+        <div class="ct-form fade-in fade-in-delay-2">
+          <div class="ct-form-grid">
+            <input type="text" id="foodName" placeholder="Food name" style="grid-column:1/-1">
+            <input type="number" id="foodCals" placeholder="Calories" min="0">
+            <input type="number" id="foodProtein" placeholder="Protein (g)" min="0">
+            <input type="number" id="foodCarbs" placeholder="Carbs (g)" min="0">
+            <select id="foodMeal"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snack">Snack</option></select>
+            <button class="ct-btn ct-btn-add" style="grid-column:1/-1" onclick="addFood()"><i class="fas fa-plus"></i> Add Food</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+          <h4 style="font-size:.9rem;font-weight:700;color:var(--text);margin:0">Today's Log</h4>
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <label style="font-size:.75rem;color:var(--text-muted)">Goal:</label>
+            <input type="number" id="goalInput" value="2000" min="500" max="10000" style="width:70px;padding:.3rem;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.8rem;text-align:center" onchange="saveGoal()">
+          </div>
+        </div>
+        <div class="ct-list" id="foodList"></div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const MEAL_ICONS={Breakfast:'<i class="fas fa-sun"></i>',Lunch:'<i class="fas fa-cloud-sun"></i>',Dinner:'<i class="fas fa-moon"></i>',Snack:'<i class="fas fa-cookie-bite"></i>'};
+    const MEAL_COLORS={Breakfast:'#ff9800',Lunch:'#4caf50',Dinner:'#7c3aed',Snack:'#e91e63'};
+    const today=new Date().toISOString().split('T')[0];
+    let foods=JSON.parse(localStorage.getItem('ct-foods')||'[]').filter(f=>f.date===today);
+    let allFoods=JSON.parse(localStorage.getItem('ct-foods')||'[]');
+    let goal=parseInt(localStorage.getItem('ct-goal')||'2000');
+    document.getElementById('goalInput').value=goal;
+
+    function save(){const others=allFoods.filter(f=>f.date!==today);localStorage.setItem('ct-foods',JSON.stringify([...others,...foods]))}
+    function saveGoal(){goal=parseInt(document.getElementById('goalInput').value)||2000;localStorage.setItem('ct-goal',goal);render()}
+
+    function addFood(){
+      const name=document.getElementById('foodName').value.trim();
+      const cals=parseInt(document.getElementById('foodCals').value)||0;
+      const protein=parseInt(document.getElementById('foodProtein').value)||0;
+      const carbs=parseInt(document.getElementById('foodCarbs').value)||0;
+      const meal=document.getElementById('foodMeal').value;
+      if(!name||cals<=0)return;
+      foods.unshift({id:Date.now(),name,cals,protein,carbs,meal,date:today});
+      save();render();
+      document.getElementById('foodName').value='';document.getElementById('foodCals').value='';document.getElementById('foodProtein').value='';document.getElementById('foodCarbs').value='';
+    }
+
+    function deleteFood(id){foods=foods.filter(f=>f.id!==id);save();render()}
+
+    function render(){
+      const totalCals=foods.reduce((s,f)=>s+f.cals,0);
+      const totalProtein=foods.reduce((s,f)=>s+f.protein,0);
+      const totalCarbs=foods.reduce((s,f)=>s+f.carbs,0);
+      document.getElementById('todayCals').textContent=totalCals;
+      document.getElementById('goalCals').textContent=goal;
+      document.getElementById('totalProtein').textContent=totalProtein+'g';
+      document.getElementById('totalCarbs').textContent=totalCarbs+'g';
+      document.getElementById('calBar').style.width=Math.min(100,totalCals/goal*100)+'%';
+      if(totalCals>goal)document.getElementById('calBar').style.background='#ef5350';
+
+      let html='';
+      if(foods.length===0){html='<div class="ct-empty"><i class="fas fa-utensils"></i>No foods logged today</div>'}
+      else{foods.forEach(f=>{
+        html+='<div class="ct-item"><div class="ct-item-icon" style="background:'+(MEAL_COLORS[f.meal]||'#666')+'">'+MEAL_ICONS[f.meal]+'</div><div class="ct-item-info"><div class="ct-item-name">'+f.name+'</div><div class="ct-item-detail">'+f.meal+(f.protein?' · '+f.protein+'g protein':'')+(f.carbs?' · '+f.carbs+'g carbs':'')+'</div></div><div class="ct-item-cals">'+f.cals+' cal</div><button class="ct-item-del" onclick="deleteFood('+f.id+')"><i class="fas fa-xmark"></i></button></div>'
+      })}
+      document.getElementById('foodList').innerHTML=html;
+    }
+    render();
+  </script>
+</body>
+</html>

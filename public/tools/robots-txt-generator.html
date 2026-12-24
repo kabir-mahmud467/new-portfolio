@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robots.txt Generator - Generate Robots.txt File | ToolsHub</title>
+  <meta name="description" content="Free online robots.txt generator. Generate complete robots.txt files with user-agent rules, sitemap URLs, crawl delay, and allow/disallow paths. Copy to clipboard.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/robots-txt-generator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <style>
+    .ua-card { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.08); }
+    .ua-card h4 { margin: 0 0 0.8rem 0; color: var(--text-light); }
+    .rule-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+    .rule-row input[type="text"] { flex: 1; }
+    .rule-row select { width: auto; }
+    .output-pre { background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; color: var(--text-light); border: 1px solid rgba(255,255,255,0.1); margin-top: 1rem; }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Robots.txt Generator - Generate Robots.txt File Online","url":"https://kabirmahmud.xyz/tools/robots-txt-generator.html","description":"Free online robots.txt generator. Generate complete robots.txt files with user-agent rules, sitemap URLs, crawl delay, and allow/disallow paths. Copy to clipboard.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Robots.txt Generator - Generate Robots.txt File Online | ToolsHub">
+  <meta property="og:description" content="Free online robots.txt generator. Generate complete robots.txt files with user-agent rules, sitemap URLs, crawl delay, and allow/disallow paths. Copy to clipboard.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/robots-txt-generator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Robots.txt%20Generator%20-%20Generate%20Robots.txt%20File%20Online%20%7C%20Too">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robots.txt Generator - Generate Robots.txt File Online | ToolsHub">
+  <meta name="twitter:description" content="Free online robots.txt generator. Generate complete robots.txt files with user-agent rules, sitemap URLs, crawl delay, and allow/disallow paths. Copy to clipboard.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Robots.txt%20Generator%20-%20Generate%20Robots.txt%20File%20Online%20%7C%20Too">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-robot"></i> Robots.txt Generator</h1>
+        <p>Generate complete robots.txt files with user-agent rules, sitemaps, and crawl delay settings.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div id="userAgents">
+          <div class="ua-card">
+            <h4><i class="fas fa-user"></i> User-agent: *</h4>
+            <div class="rule-row">
+              <select id="ruleType_0" style="width:auto;">
+                <option value="Disallow">Disallow</option>
+                <option value="Allow">Allow</option>
+              </select>
+              <input type="text" id="rulePath_0" placeholder="/" value="/">
+              <button class="btn-primary btn-sm" onclick="removeRule(0)"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="rules_0"></div>
+            <button class="btn-primary btn-sm" onclick="addRule(0)"><i class="fas fa-plus"></i> Add Rule</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="addUserAgent()" style="margin-bottom:1rem;"><i class="fas fa-plus"></i> Add User-agent</button>
+
+        <div class="form-group">
+          <label for="sitemapUrl">Sitemap URL</label>
+          <input type="url" id="sitemapUrl" placeholder="https://example.com/sitemap.xml">
+        </div>
+        <div class="form-group">
+          <label for="crawlDelay">Crawl Delay (seconds)</label>
+          <input type="number" id="crawlDelay" placeholder="10" min="0" step="1">
+        </div>
+
+        <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;">
+          <button class="btn-primary" onclick="generateRobots()"><i class="fas fa-file-code"></i> Generate</button>
+        </div>
+
+        <div id="outputSection" style="display:none;">
+          <div class="output-pre" id="robotsOutput"></div>
+          <div class="btn-row" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;">
+            <button class="btn-primary" onclick="copyRobots()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+    let uaCount = 1;
+    let ruleCounters = [1];
+
+    function addUserAgent() {
+      const container = document.getElementById('userAgents');
+      const idx = uaCount++;
+      ruleCounters.push(1);
+      const card = document.createElement('div');
+      card.className = 'ua-card';
+      card.id = `uaCard_${idx}`;
+      card.innerHTML = `
+        <h4><i class="fas fa-user"></i> User-agent: <input type="text" id="uaName_${idx}" placeholder="*" value="*" style="width:200px;display:inline-block;"></h4>
+        <div id="rules_${idx}"></div>
+        <button class="btn-primary btn-sm" onclick="addRule(${idx})"><i class="fas fa-plus"></i> Add Rule</button>
+      `;
+      container.appendChild(card);
+    }
+
+    function addRule(uaIdx) {
+      const container = document.getElementById(`rules_${uaIdx}`);
+      const rIdx = ruleCounters[uaIdx] || 1;
+      ruleCounters[uaIdx] = rIdx + 1;
+      const row = document.createElement('div');
+      row.className = 'rule-row';
+      row.id = `ruleRow_${uaIdx}_${rIdx}`;
+      row.innerHTML = `
+        <select id="ruleType_${uaIdx}_${rIdx}" style="width:auto;">
+          <option value="Disallow">Disallow</option>
+          <option value="Allow">Allow</option>
+        </select>
+        <input type="text" id="rulePath_${uaIdx}_${rIdx}" placeholder="/private/">
+        <button class="btn-primary btn-sm" onclick="document.getElementById('ruleRow_${uaIdx}_${rIdx}').remove()"><i class="fas fa-times"></i></button>
+      `;
+      container.appendChild(row);
+    }
+
+    function removeRule(uaIdx) {
+    }
+
+    function generateRobots() {
+      let output = '';
+      const uaCards = document.querySelectorAll('[id^="uaCard_"]');
+      uaCards.forEach(card => {
+        const idx = card.id.replace('uaCard_', '');
+        const uaName = document.getElementById(`uaName_${idx}`)?.value.trim() || '*';
+        output += `User-agent: ${uaName}\n`;
+        const rules = document.querySelectorAll(`[id^="ruleRow_${idx}_"]`);
+        rules.forEach(rule => {
+          const type = rule.querySelector('select').value;
+          const path = rule.querySelector('input[type="text"]').value.trim();
+          if (path) output += `${type}: ${path}\n`;
+        });
+        output += '\n';
+      });
+
+      const sitemap = document.getElementById('sitemapUrl').value.trim();
+      if (sitemap) output += `Sitemap: ${sitemap}\n`;
+
+      const delay = document.getElementById('crawlDelay').value.trim();
+      if (delay) output += `Crawl-delay: ${delay}\n`;
+
+      document.getElementById('robotsOutput').textContent = output;
+      document.getElementById('outputSection').style.display = 'block';
+    }
+
+    function copyRobots() {
+      const text = document.getElementById('robotsOutput').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('#outputSection .btn-primary');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy to Clipboard'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

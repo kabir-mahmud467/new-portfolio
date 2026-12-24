@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator - ToolsHub | kabirmahmud.xyz</title>
+  <meta name="description" content="Free online BMI calculator. Calculate Body Mass Index and check weight category (underweight, normal, overweight, obese).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/bmi-calculator.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator - ToolsHub","url":"https://kabirmahmud.xyz/tools/bmi-calculator.html","description":"Free online BMI calculator. Calculate Body Mass Index and check weight category (underweight, normal, overweight, obese).","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BMI Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta property="og:description" content="Free online BMI calculator. Calculate Body Mass Index and check weight category (underweight, normal, overweight, obese).">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/bmi-calculator.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=BMI%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BMI Calculator - ToolsHub | kabirmahmud.xyz">
+  <meta name="twitter:description" content="Free online BMI calculator. Calculate Body Mass Index and check weight category (underweight, normal, overweight, obese).">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=BMI%20Calculator%20-%20ToolsHub%20%7C%20kabirmahmud.xyz">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-weight"></i> BMI Calculator</h1>
+        <p>Calculate your Body Mass Index and see your weight category.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+        <div class="form-group">
+          <label for="height">Height: <span id="heightLabel">170</span> cm</label>
+          <input type="range" id="height" min="100" max="250" value="170" style="width:100%;accent-color:var(--primary);">
+        </div>
+        <div class="form-group">
+          <label for="weight">Weight: <span id="weightLabel">70</span> kg</label>
+          <input type="range" id="weight" min="20" max="250" value="70" style="width:100%;accent-color:var(--primary);">
+        </div>
+        <div class="tool-output" style="text-align:center;">
+          <div style="font-size:0.9rem;color:var(--text-muted);">Your BMI</div>
+          <div style="font-size:3rem;font-weight:800;color:var(--text-light);" id="bmiValue">24.2</div>
+          <div style="font-size:1.1rem;font-weight:600;margin-top:0.3rem;" id="bmiCategory">Normal weight</div>
+          <div style="margin-top:1rem;height:8px;border-radius:4px;background:rgba(255,255,255,0.1);overflow:hidden;">
+            <div id="bmiBar" style="height:100%;width:50%;border-radius:4px;background:var(--accent);transition:var(--transition);"></div>
+          </div>
+        </div>
+        <div class="tool-output" style="margin-top:1rem;">
+          <div style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.5rem;">BMI Ranges</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;text-align:center;font-size:0.8rem;">
+            <div style="padding:0.5rem;border-radius:var(--radius-sm);background:rgba(0,206,209,0.15);"><div style="font-weight:600;color:var(--accent);">&lt; 18.5</div><div style="color:var(--text-muted);">Underweight</div></div>
+            <div style="padding:0.5rem;border-radius:var(--radius-sm);background:rgba(85,239,196,0.15);"><div style="font-weight:600;color:var(--accent-light);">18.5 - 24.9</div><div style="color:var(--text-muted);">Normal</div></div>
+            <div style="padding:0.5rem;border-radius:var(--radius-sm);background:rgba(253,203,110,0.15);"><div style="font-weight:600;color:#fdcb6e;">25 - 29.9</div><div style="color:var(--text-muted);">Overweight</div></div>
+            <div style="padding:0.5rem;border-radius:var(--radius-sm);background:rgba(255,107,107,0.15);"><div style="font-weight:600;color:#ff6b6b;">&ge; 30</div><div style="color:var(--text-muted);">Obese</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    function calculateBMI() {
+      const h = parseFloat(document.getElementById('height').value) / 100;
+      const w = parseFloat(document.getElementById('weight').value);
+      document.getElementById('heightLabel').textContent = document.getElementById('height').value;
+      document.getElementById('weightLabel').textContent = document.getElementById('weight').value;
+      if (!h || !w) return;
+      const bmi = w / (h * h);
+      const bmiRounded = Math.round(bmi * 10) / 10;
+      document.getElementById('bmiValue').textContent = bmiRounded;
+      let category, color, pct;
+      if (bmi < 18.5) { category = 'Underweight'; color = 'var(--accent)'; pct = 12.5; }
+      else if (bmi < 25) { category = 'Normal weight'; color = 'var(--accent-light)'; pct = 37.5; }
+      else if (bmi < 30) { category = 'Overweight'; color = '#fdcb6e'; pct = 62.5; }
+      else { category = 'Obese'; color = '#ff6b6b'; pct = 87.5; }
+      document.getElementById('bmiCategory').textContent = category;
+      document.getElementById('bmiCategory').style.color = color;
+      document.getElementById('bmiBar').style.width = pct + '%';
+      document.getElementById('bmiBar').style.background = color;
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('height').addEventListener('input', calculateBMI);
+      document.getElementById('weight').addEventListener('input', calculateBMI);
+      calculateBMI();
+    });
+  </script>
+</body>
+</html>

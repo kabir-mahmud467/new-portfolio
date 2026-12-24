@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Braille Converter - Convert Text to Braille Uni.. | ToolsHub</title>
+  <meta name="description" content="Free online Braille converter. Convert text to Braille Unicode characters. See how any text looks in Braille dot patterns, perfect for accessibility education.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/braille-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Braille Converter - Convert Text to Braille Unicode Online","url":"https://kabirmahmud.xyz/tools/braille-converter.html","description":"Free online Braille converter. Convert text to Braille Unicode characters. See how any text looks in Braille dot patterns, perfect for accessibility education.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Braille Converter - Convert Text to Braille Unicode Online | ToolsHub">
+  <meta property="og:description" content="Free online Braille converter. Convert text to Braille Unicode characters. See how any text looks in Braille dot patterns, perfect for accessibility education.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/braille-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Braille%20Converter%20-%20Convert%20Text%20to%20Braille%20Unicode%20Online%20%7C">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Braille Converter - Convert Text to Braille Unicode Online | ToolsHub">
+  <meta name="twitter:description" content="Free online Braille converter. Convert text to Braille Unicode characters. See how any text looks in Braille dot patterns, perfect for accessibility education.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Braille%20Converter%20-%20Convert%20Text%20to%20Braille%20Unicode%20Online%20%7C">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-blind"></i> Braille Converter</h1>
+        <p>Free online Braille converter. Convert text to Braille Unicode characters. See how any text looks in Braille dot patterns, perfect for accessibility education.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="brailleInput"><i class="fas fa-pen"></i> Enter Text</label>
+    <textarea id="brailleInput" placeholder="Enter text to convert to Braille..." rows="4"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="toBraille()"><i class="fas fa-arrow-right"></i> Convert to Braille</button>
+    <button class="tool-btn-outline" onclick="clearBraille()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label><i class="fas fa-file-lines"></i> Braille Output</label>
+    <div id="brailleResult" class="tool-output" style="font-size:1.8rem;line-height:2;letter-spacing:4px;text-align:center;"></div>
+  </div>
+  <button class="tool-btn" onclick="copyBraille(this)"><i class="fas fa-copy"></i> Copy Braille</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+var brailleBase=0x2800;
+var brailleMap={a:"⠁",b:"⠃",c:"⠉",d:"⠙",e:"⠑",f:"⠋",g:"⠛",h:"⠓",i:"⠊",j:"⠚",k:"⠅",l:"⠇",m:"⠍",n:"⠝",o:"⠕",p:"⠏",q:"⠟",r:"⠗",s:"⠎",t:"⠞",u:"⠥",v:"⠧",w:"⠺",x:"⠭",y:"⠽",z:"⠵","0":"⠼⠚","1":"⠼⠁","2":"⠼⠃","3":"⠼⠉","4":"⠼⠙","5":"⠼⠑","6":"⠼⠋","7":"⠼⠛","8":"⠼⠓","9":"⠼⠊"," ":" "};
+function toBraille(){
+  var text=document.getElementById("brailleInput").value.toLowerCase();
+  if(!text){document.getElementById("brailleResult").textContent="";window._brailleText="";return;}
+  var result="";
+  for(var i=0;i<text.length;i++) result+=brailleMap[text[i]]||text[i];
+  document.getElementById("brailleResult").textContent=result;
+  window._brailleText=result;
+}
+function clearBraille(){document.getElementById("brailleInput").value="";document.getElementById("brailleResult").textContent="";window._brailleText="";}
+function copyBraille(btn){if(!window._brailleText)return;window.copyFeedback(btn,window._brailleText);}
+  </script>
+</body>
+</html>

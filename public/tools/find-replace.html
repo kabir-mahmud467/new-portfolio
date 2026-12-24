@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find and Replace - Search & Replace Text Online | ToolsHub</title>
+  <meta name="description" content="Free online find and replace tool. Search and replace text in any content. Supports case-sensitive matching and whole word matching. Fast and accurate.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/find-replace.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Find and Replace - Search & Replace Text Online","url":"https://kabirmahmud.xyz/tools/find-replace.html","description":"Free online find and replace tool. Search and replace text in any content. Supports case-sensitive matching and whole word matching. Fast and accurate.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Find and Replace - Search &amp; Replace Text Online | ToolsHub">
+  <meta property="og:description" content="Free online find and replace tool. Search and replace text in any content. Supports case-sensitive matching and whole word matching. Fast and accurate.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/find-replace.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Find%20and%20Replace%20-%20Search%20%26%20Replace%20Text%20Online%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Find and Replace - Search &amp; Replace Text Online | ToolsHub">
+  <meta name="twitter:description" content="Free online find and replace tool. Search and replace text in any content. Supports case-sensitive matching and whole word matching. Fast and accurate.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Find%20and%20Replace%20-%20Search%20%26%20Replace%20Text%20Online%20%7C%20ToolsHub">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-search-plus"></i> Find and Replace</h1>
+        <p>Free online find and replace tool. Search and replace text in any content. Supports case-sensitive matching and whole word matching. Fast and accurate.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="frInput"><i class="fas fa-pen"></i> Input Text</label>
+    <textarea id="frInput" placeholder="Enter or paste the text you want to search and replace in..." rows="6"></textarea>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+    <div>
+      <label for="findText"><i class="fas fa-search"></i> Find</label>
+      <input type="text" id="findText" placeholder="Text to find" style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+    <div>
+      <label for="replaceText"><i class="fas fa-exchange-alt"></i> Replace With</label>
+      <input type="text" id="replaceText" placeholder="Replacement text" style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);" />
+    </div>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text-muted);font-size:0.9rem;"><input type="checkbox" id="matchCase" /> Case Sensitive</label>
+    <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text-muted);font-size:0.9rem;"><input type="checkbox" id="wholeWord" /> Whole Word</label>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="doReplace()"><i class="fas fa-exchange-alt"></i> Replace All</button>
+    <button class="tool-btn-outline" onclick="clearFR()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="frOutput"><i class="fas fa-file-lines"></i> Result</label>
+    <textarea id="frOutput" placeholder="Replaced text will appear here..." rows="6" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyFR(this)"><i class="fas fa-copy"></i> Copy Result</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function doReplace() {
+  var input = document.getElementById("frInput").value;
+  var find = document.getElementById("findText").value;
+  var replace = document.getElementById("replaceText").value;
+  if (!input || !find) { document.getElementById("frOutput").value = input || ""; window._frText = input || ""; return; }
+  var flags = "g";
+  if (!document.getElementById("matchCase").checked) flags += "i";
+  var pattern = find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (document.getElementById("wholeWord").checked) pattern = "\\b" + pattern + "\\b";
+  var regex = new RegExp(pattern, flags);
+  var result = input.replace(regex, replace);
+  document.getElementById("frOutput").value = result;
+  window._frText = result;
+}
+function clearFR() {
+  document.getElementById("frInput").value = "";
+  document.getElementById("findText").value = "";
+  document.getElementById("replaceText").value = "";
+  document.getElementById("frOutput").value = "";
+  window._frText = "";
+}
+function copyFR(btn) {
+  if (!window._frText) return;
+  window.copyFeedback(btn, window._frText);
+}
+  </script>
+</body>
+</html>

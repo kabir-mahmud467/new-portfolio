@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Converter - Convert Between HEX RGB HSL H.. | ToolsHub</title>
+  <meta name="description" content="Free online color converter. Convert colors between HEX RGB RGBA HSL and HSV formats. Preview the color instantly with a visual swatch.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/color-converter.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Color Converter - Convert Between HEX RGB HSL HSV Online","url":"https://kabirmahmud.xyz/tools/color-converter.html","description":"Free online color converter. Convert colors between HEX RGB RGBA HSL and HSV formats. Preview the color instantly with a visual swatch.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Color Converter - Convert Between HEX RGB HSL HSV Online | ToolsHub">
+  <meta property="og:description" content="Free online color converter. Convert colors between HEX RGB RGBA HSL and HSV formats. Preview the color instantly with a visual swatch.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/color-converter.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Color%20Converter%20-%20Convert%20Between%20HEX%20RGB%20HSL%20HSV%20Online%20%7C%20T">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Converter - Convert Between HEX RGB HSL HSV Online | ToolsHub">
+  <meta name="twitter:description" content="Free online color converter. Convert colors between HEX RGB RGBA HSL and HSV formats. Preview the color instantly with a visual swatch.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=Color%20Converter%20-%20Convert%20Between%20HEX%20RGB%20HSL%20HSV%20Online%20%7C%20T">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-eye-dropper"></i> Color Converter</h1>
+        <p>Free online color converter. Convert colors between HEX RGB RGBA HSL and HSV formats. Preview the color instantly with a visual swatch.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="ccInput"><i class="fas fa-pen"></i> Enter Color</label>
+    <input type="text" id="ccInput" placeholder="#6c5ce7 or rgb(108,92,231) or hsl(252,75%,63%)" style="width:100%;padding:0.75rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-family:monospace;" />
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="convertColor()"><i class="fas fa-sync"></i> Convert</button>
+    <button class="tool-btn-outline" onclick="clearCC()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div id="ccPreview" style="height:80px;border-radius:12px;margin-bottom:1rem;border:2px solid rgba(255,255,255,0.1);"></div>
+  <div id="ccResult" class="tool-output" style="font-family:monospace;font-size:0.9rem;line-height:1.8;"></div>
+  <button class="tool-btn" onclick="copyCC(this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function hexToRgb(h){
+  h=h.replace("#","");
+  if(h.length===3)h=h.split("").map(function(c){return c+c;}).join("");
+  var v=parseInt(h,16);
+  return{v:[v>>16,(v>>8)&255,v&255],a:1};
+}
+function rgbToHex(r,g,b){
+  return "#"+[r,g,b].map(function(v){return("0"+Math.round(v).toString(16)).slice(-2);}).join("");
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  var M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;
+  var h,s,l=(M+m)/2;
+  if(d===0)h=0;
+  else if(M===r)h=((g-b)/d+(g<b?6:0))/6;
+  else if(M===g)h=((b-r)/d+2)/6;
+  else h=((r-g)/d+4)/6;
+  s=l>0.5?d/(2-M-m):d/(M+m);
+  return{h:Math.round(h*360),s:Math.round(s*100),l:Math.round(l*100)};
+}
+function rgbToHsv(r,g,b){
+  r/=255;g/=255;b/=255;
+  var M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;
+  var h,s=M===0?0:d/M,v=M;
+  if(d===0)h=0;
+  else if(M===r)h=((g-b)/d+(g<b?6:0))/6;
+  else if(M===g)h=((b-r)/d+2)/6;
+  else h=((r-g)/d+4)/6;
+  return{h:Math.round(h*360),s:Math.round(s*100),v:Math.round(v*100)};
+}
+function convertColor(){
+  var inp=document.getElementById("ccInput").value.trim();
+  if(!inp){document.getElementById("ccPreview").style.background="transparent";document.getElementById("ccResult").textContent="";window._ccText="";return;}
+  var r,g,b;
+  var hMatch=inp.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  var rgbMatch=inp.match(/rgb\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/i);
+  var rgbaMatch=inp.match(/rgba\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/i);
+  var hslMatch=inp.match(/hsl\s*\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*\)/i);
+  var hsvMatch=inp.match(/hsv\s*\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*\)/i);
+  try{
+    if(hMatch){var c=hexToRgb(hMatch[1]);r=c.v[0];g=c.v[1];b=c.v[2];}
+    else if(rgbMatch||rgbaMatch){
+      var m=rgbMatch||rgbaMatch;
+      r=parseInt(m[1]);g=parseInt(m[2]);b=parseInt(m[3]);
+    }
+    else if(hslMatch){
+      var h=parseInt(hslMatch[1])/360,s=parseInt(hslMatch[2])/100,l=parseInt(hslMatch[3])/100;
+      if(s===0){r=g=b=Math.round(l*255);}
+      else{
+        var hue2rgb=function(p,q,t){if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};
+        var q2=l<0.5?l*(1+s):l+s-l*s,p2=2*l-q2;
+        r=Math.round(hue2rgb(p2,q2,h+1/3)*255);
+        g=Math.round(hue2rgb(p2,q2,h)*255);
+        b=Math.round(hue2rgb(p2,q2,h-1/3)*255);
+      }
+    }
+    else{document.getElementById("ccResult").textContent="Unrecognized color format.";return;}
+    var hex=rgbToHex(r,g,b);
+    var hsl=rgbToHsl(r,g,b);
+    var hsv=rgbToHsv(r,g,b);
+    var lines=[
+      "HEX:  "+hex,
+      "RGB:  rgb("+r+","+g+","+b+")",
+      "HSL:  hsl("+hsl.h+","+hsl.s+"%,"+hsl.l+"%)",
+      "HSV:  hsv("+hsv.h+","+hsv.s+"%,"+hsv.v+"%)"
+    ];
+    document.getElementById("ccPreview").style.background=hex;
+    document.getElementById("ccResult").textContent=lines.join("\n");
+    window._ccText=lines.join("\n");
+  }catch(e){document.getElementById("ccResult").textContent="Error parsing color.";}
+}
+function clearCC(){document.getElementById("ccInput").value="";document.getElementById("ccPreview").style.background="transparent";document.getElementById("ccResult").textContent="";window._ccText="";}
+function copyCC(b){if(!window._ccText)return;window.copyFeedback(b,window._ccText);}
+  </script>
+</body>
+</html>

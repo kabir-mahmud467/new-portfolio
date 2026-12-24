@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer - Focus Timer for Productivity | ToolsHub</title>
+  <meta name="description" content="Free Pomodoro timer with session tracking, ambient sounds, and daily focus statistics. Boost your productivity.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/pomodoro-timer.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pomodoro Timer - Focus Timer for Productivity","url":"https://kabirmahmud.xyz/tools/pomodoro-timer.html","description":"Free Pomodoro timer with session tracking, ambient sounds, and daily focus statistics.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"ProductivityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pomodoro Timer - Focus Timer for Productivity | ToolsHub">
+  <meta property="og:description" content="Free Pomodoro timer with session tracking, ambient sounds, and daily focus statistics.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/pomodoro-timer.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/e91e63/ffffff?text=Pomodoro%20Timer%20%7C%20ToolsHub">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root{--pink:#e91e63;--pink-dark:#c2185b;--green:#66bb6a;--green-dark:#43a047;--orange:#ff9800;--blue:#42a5f5}
+    .pomo-app{max-width:600px;margin:0 auto;text-align:center}
+    .pomo-timer-ring{width:280px;height:280px;border-radius:50%;border:8px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto 1.5rem;position:relative}
+    .pomo-timer-ring svg{position:absolute;top:-8px;left:-8px;width:calc(100% + 16px);height:calc(100% + 16px);transform:rotate(-90deg)}
+    .pomo-timer-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+    .pomo-timer-ring .track{stroke:var(--border)}
+    .pomo-timer-ring .progress{stroke:var(--pink);transition:stroke-dashoffset .5s linear}
+    .pomo-time{font-size:3.5rem;font-weight:800;color:var(--text);letter-spacing:2px;font-variant-numeric:tabular-nums}
+    .pomo-label{font-size:.85rem;color:var(--text-muted);margin-top:.25rem;text-transform:uppercase;letter-spacing:.1em}
+    .pomo-controls{display:flex;gap:.75rem;justify-content:center;margin-bottom:1.5rem}
+    .pomo-btn{padding:.8rem 1.5rem;border:none;border-radius:12px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.5rem;min-height:48px}
+    .pomo-btn-start{background:var(--pink);color:#fff}
+    .pomo-btn-start:hover{background:var(--pink-dark)}
+    .pomo-btn-pause{background:var(--orange);color:#fff}
+    .pomo-btn-reset{background:rgba(255,255,255,.1);color:var(--text-muted);border:1px solid var(--border)}
+    .pomo-btn-reset:hover{border-color:var(--pink);color:var(--pink)}
+    .pomo-modes{display:flex;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+    .pomo-mode{padding:.6rem 1rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;min-height:44px}
+    .pomo-mode.active{background:var(--pink);border-color:var(--pink);color:#fff}
+    .pomo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .pomo-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem .5rem;text-align:center}
+    .pomo-stat-val{font-size:1.3rem;font-weight:800;color:var(--pink)}
+    .pomo-stat-label{font-size:.65rem;color:var(--text-muted);margin-top:.25rem}
+    .pomo-sessions{display:flex;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+    .pomo-dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:all .3s}
+    .pomo-dot.done{background:var(--green)}
+    .pomo-dot.current{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+    .pomo-sounds{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+    .pomo-sound{padding:.5rem .8rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:.75rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.35rem;min-height:40px}
+    .pomo-sound.active{border-color:var(--blue);color:var(--blue);background:rgba(66,165,245,.1)}
+    @media(max-width:480px){.pomo-timer-ring{width:220px;height:220px}.pomo-time{font-size:2.5rem}.pomo-modes{flex-wrap:wrap}.pomo-btn{padding:.7rem 1.2rem;font-size:.85rem}}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;"><i class="fas fa-arrow-left"></i> Back to Tools</a>
+        <h1><i class="fas fa-clock"></i> Pomodoro Timer</h1>
+        <p>Stay focused with timed work sessions and breaks.</p>
+      </div>
+      <div class="pomo-app">
+        <div class="pomo-modes fade-in fade-in-delay-1">
+          <button class="pomo-mode active" data-mode="work">Focus (25m)</button>
+          <button class="pomo-mode" data-mode="short">Short Break (5m)</button>
+          <button class="pomo-mode" data-mode="long">Long Break (15m)</button>
+        </div>
+        <div class="pomo-timer-ring fade-in fade-in-delay-1">
+          <svg viewBox="0 0 300 300"><circle class="track" cx="150" cy="150" r="142"/><circle class="progress" id="ring" cx="150" cy="150" r="142" stroke-dasharray="892.21" stroke-dashoffset="0"/></svg>
+          <div class="pomo-time" id="timeDisplay">25:00</div>
+          <div class="pomo-label" id="modeLabel">Focus</div>
+        </div>
+        <div class="pomo-controls fade-in fade-in-delay-2">
+          <button class="pomo-btn pomo-btn-start" id="startBtn" onclick="toggleTimer()"><i class="fas fa-play"></i> Start</button>
+          <button class="pomo-btn pomo-btn-reset" onclick="resetTimer()"><i class="fas fa-rotate-right"></i> Reset</button>
+        </div>
+        <div class="pomo-sessions fade-in fade-in-delay-2" id="sessionDots"></div>
+        <div class="pomo-stats fade-in fade-in-delay-3">
+          <div class="pomo-stat"><div class="pomo-stat-val" id="todaySessions">0</div><div class="pomo-stat-label">Sessions Today</div></div>
+          <div class="pomo-stat"><div class="pomo-stat-val" id="todayMinutes">0</div><div class="pomo-stat-label">Minutes Focused</div></div>
+          <div class="pomo-stat"><div class="pomo-stat-val" id="totalSessions">0</div><div class="pomo-stat-label">Total Sessions</div></div>
+        </div>
+        <div class="pomo-sounds fade-in fade-in-delay-3">
+          <button class="pomo-sound" data-sound="none" onclick="toggleSound(this)"><i class="fas fa-volume-xmark"></i> Silent</button>
+          <button class="pomo-sound" data-sound="rain" onclick="toggleSound(this)"><i class="fas fa-cloud-rain"></i> Rain</button>
+          <button class="pomo-sound" data-sound="cafe" onclick="toggleSound(this)"><i class="fas fa-mug-hot"></i> Café</button>
+          <button class="pomo-sound" data-sound="fire" onclick="toggleSound(this)"><i class="fas fa-fire"></i> Fireplace</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+    const MODES={work:{label:'Focus',time:25*60,color:'var(--pink)'},short:{label:'Short Break',time:5*60,color:'var(--green)'},long:{label:'Long Break',time:15*60,color:'var(--blue)'}};
+    let currentMode='work',timeLeft=MODES.work.time,totalTime=MODES.work.time,running=false,interval=null,sessionsBeforeLong=4,currentSession=0;
+    const circumference=2*Math.PI*142;
+    document.getElementById('ring').style.strokeDasharray=circumference;
+
+    function loadData(){try{const d=JSON.parse(localStorage.getItem('pomodoro-data'));if(d&&d.date===new Date().toDateString()){document.getElementById('todaySessions').textContent=d.todaySessions||0;document.getElementById('todayMinutes').textContent=d.todayMinutes||0;document.getElementById('totalSessions').textContent=d.total||0;currentSession=d.currentSession||0}else{document.getElementById('totalSessions').textContent=d?.total||0;currentSession=0}}catch{}}
+    function saveData(){const t=parseInt(document.getElementById('todaySessions').textContent)||0;const m=parseInt(document.getElementById('todayMinutes').textContent)||0;const tot=parseInt(document.getElementById('totalSessions').textContent)||0;localStorage.setItem('pomodoro-data',JSON.stringify({date:new Date().toDateString(),todaySessions:t,todayMinutes:m,total:tot,currentSession}))}
+
+    function updateDisplay(){const m=Math.floor(timeLeft/60);const s=timeLeft%60;document.getElementById('timeDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const offset=circumference*(1-timeLeft/totalTime);document.getElementById('ring').style.strokeDashoffset=offset;document.getElementById('ring').style.stroke=MODES[currentMode].color}
+    function updateDots(){let h='';for(let i=0;i<sessionsBeforeLong;i++){let cls='pomo-dot';if(i<currentSession% sessionsBeforeLong)cls+=' done';else if(i===currentSession%sessionsBeforeLong&&running)cls+=' current';h+='<div class="'+cls+'"></div>'}document.getElementById('sessionDots').innerHTML=h}
+
+    function toggleTimer(){if(running){clearInterval(interval);running=false;document.getElementById('startBtn').innerHTML='<i class="fas fa-play"></i> Start';document.getElementById('startBtn').className='pomo-btn pomo-btn-start'}else{running=true;document.getElementById('startBtn').innerHTML='<i class="fas fa-pause"></i> Pause';document.getElementById('startBtn').className='pomo-btn pomo-btn-pause';interval=setInterval(()=>{timeLeft--;updateDisplay();if(timeLeft<=0){clearInterval(interval);running=false;onSessionComplete()}},1000)}updateDots()}
+
+    function onSessionComplete(){
+      if(currentMode==='work'){
+        const s=parseInt(document.getElementById('todaySessions').textContent)+1;document.getElementById('todaySessions').textContent=s;
+        const m=parseInt(document.getElementById('todayMinutes').textContent)+Math.round(totalTime/60);document.getElementById('todayMinutes').textContent=m;
+        const t=parseInt(document.getElementById('totalSessions').textContent)+1;document.getElementById('totalSessions').textContent=t;
+        currentSession++;saveData();
+        if(currentSession%sessionsBeforeLong===0)switchMode('long');else switchMode('short');
+      }else{switchMode('work')}
+      try{new Notification('Pomodoro',{body:currentMode==='work'?'Time to focus!':'Break over, back to work!',icon:'/favicon.svg'})}catch{}
+    }
+
+    function switchMode(mode){currentMode=mode;timeLeft=MODES[mode].time;totalTime=MODES[mode].time;document.getElementById('modeLabel').textContent=MODES[mode].label;document.getElementById('startBtn').innerHTML='<i class="fas fa-play"></i> Start';document.getElementById('startBtn').className='pomo-btn pomo-btn-start';document.querySelectorAll('.pomo-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));updateDisplay();updateDots()}
+    document.querySelectorAll('.pomo-mode').forEach(b=>b.addEventListener('click',()=>{if(!running)switchMode(b.dataset.mode)}));
+
+    function resetTimer(){clearInterval(interval);running=false;timeLeft=MODES[currentMode].time;totalTime=MODES[currentMode].time;document.getElementById('startBtn').innerHTML='<i class="fas fa-play"></i> Start';document.getElementById('startBtn').className='pomo-btn pomo-btn-start';updateDisplay();updateDots()}
+
+    let audioCtx=null,audioSource=null,audioGain=null;
+    function createNoise(type){
+      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      const bufSize=2*audioCtx.sampleRate;const buf=audioCtx.createBuffer(1,bufSize,audioCtx.sampleRate);const data=buf.getChannelData(0);
+      if(type==='rain'){for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*0.3;if(audioSource)audioSource.disconnect();audioSource=audioCtx.createBufferSource();audioSource.buffer=buf;audioSource.loop=true;audioGain=audioCtx.createGain();audioGain.gain.value=0.15;audioSource.connect(audioGain);audioGain.connect(audioCtx.destination);audioSource.start()}
+      else if(type==='cafe'){
+        for(let i=0;i<bufSize;i++){const t=i/audioCtx.sampleRate;data[i]=((Math.random()*2-1)*0.2+Math.sin(t*120)*0.05+Math.sin(t*240)*0.03)*0.5}
+        if(audioSource)audioSource.disconnect();audioSource=audioCtx.createBufferSource();audioSource.buffer=buf;audioSource.loop=true;audioGain=audioCtx.createGain();audioGain.gain.value=0.2;audioSource.connect(audioGain);audioGain.connect(audioCtx.destination);audioSource.start()
+      }
+      else if(type==='fire'){
+        for(let i=0;i<bufSize;i++){const t=i/audioCtx.sampleRate;data[i]=((Math.random()*2-1)*0.4+Math.sin(t*80)*0.1)*Math.max(0,1-Math.abs(Math.sin(t*0.5))*0.5)}
+        if(audioSource)audioSource.disconnect();audioSource=audioCtx.createBufferSource();audioSource.buffer=buf;audioSource.loop=true;audioGain=audioCtx.createGain();audioGain.gain.value=0.2;audioSource.connect(audioGain);audioGain.connect(audioCtx.destination);audioSource.start()
+      }
+    }
+    function stopAudio(){if(audioSource){try{audioSource.stop()}catch{}audioSource=null}if(audioCtx){audioCtx.close();audioCtx=null}}
+    function toggleSound(btn){
+      document.querySelectorAll('.pomo-sound').forEach(b=>b.classList.remove('active'));
+      const s=btn.dataset.sound;if(s==='none'){stopAudio();return}
+      btn.classList.add('active');stopAudio();createNoise(s)
+    }
+
+    if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+    loadData();updateDisplay();updateDots();
+  </script>
+</body>
+</html>

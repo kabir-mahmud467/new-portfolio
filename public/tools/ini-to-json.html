@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INI to JSON Converter - Convert INI Files to JS.. | ToolsHub</title>
+  <meta name="description" content="Free online INI to JSON converter. Transform INI configuration files to clean JSON format. Handles sections, keys, and comments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/ini-to-json.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"INI to JSON Converter - Convert INI Files to JSON Online","url":"https://kabirmahmud.xyz/tools/ini-to-json.html","description":"Free online INI to JSON converter. Transform INI configuration files to clean JSON format. Handles sections, keys, and comments.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="INI to JSON Converter - Convert INI Files to JSON Online | ToolsHub">
+  <meta property="og:description" content="Free online INI to JSON converter. Transform INI configuration files to clean JSON format. Handles sections, keys, and comments.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/ini-to-json.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=INI%20to%20JSON%20Converter%20-%20Convert%20INI%20Files%20to%20JSON%20Online%20%7C%20T">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="INI to JSON Converter - Convert INI Files to JSON Online | ToolsHub">
+  <meta name="twitter:description" content="Free online INI to JSON converter. Transform INI configuration files to clean JSON format. Handles sections, keys, and comments.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=INI%20to%20JSON%20Converter%20-%20Convert%20INI%20Files%20to%20JSON%20Online%20%7C%20T">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <header id="header"></header>
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-file-code"></i> INI to JSON Converter</h1>
+        <p>Free online INI to JSON converter. Transform INI configuration files to clean JSON format. Handles sections, keys, and comments.</p>
+      </div>
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div class="form-group">
+    <label for="iniInput"><i class="fas fa-file"></i> INI Input</label>
+    <textarea id="iniInput" placeholder="[database]&#10;host = localhost&#10;port = 3306&#10;user = admin" rows="8"></textarea>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <button class="tool-btn" onclick="iniToJson()"><i class="fas fa-arrow-right"></i> Convert to JSON</button>
+    <button class="tool-btn-outline" onclick="clearIniJson()"><i class="fas fa-eraser"></i> Clear</button>
+  </div>
+  <div class="form-group">
+    <label for="iniOutput"><i class="fas fa-code"></i> JSON Output</label>
+    <textarea id="iniOutput" rows="8" readonly></textarea>
+  </div>
+  <button class="tool-btn" onclick="copyIniJson(this)"><i class="fas fa-copy"></i> Copy JSON</button>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script>
+function iniToJson() {
+  var text = document.getElementById("iniInput").value;
+  if (!text) { document.getElementById("iniOutput").value = ""; window._iniJsonText = ""; return; }
+  var result = {}, currentSection = result;
+  var lines = text.split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line || line.startsWith(";") || line.startsWith("#")) continue;
+    var sectionMatch = line.match(/^\[([^\]]+)\]$/);
+    if (sectionMatch) {
+      var sectionName = sectionMatch[1].trim();
+      if (!result[sectionName]) result[sectionName] = {};
+      currentSection = result[sectionName];
+      continue;
+    }
+    var eqIdx = line.indexOf("=");
+    if (eqIdx === -1) continue;
+    var key = line.substring(0, eqIdx).trim();
+    var val = line.substring(eqIdx + 1).trim();
+    if (val.toLowerCase() === "true") val = true;
+    else if (val.toLowerCase() === "false") val = false;
+    else if (!isNaN(val) && val !== "") val = Number(val);
+    currentSection[key] = val;
+  }
+  var json = JSON.stringify(result, null, 2);
+  document.getElementById("iniOutput").value = json;
+  window._iniJsonText = json;
+}
+function clearIniJson(){document.getElementById("iniInput").value="";document.getElementById("iniOutput").value="";window._iniJsonText="";}
+function copyIniJson(btn){if(!window._iniJsonText)return;window.copyFeedback(btn,window._iniJsonText);}
+  </script>
+</body>
+</html>

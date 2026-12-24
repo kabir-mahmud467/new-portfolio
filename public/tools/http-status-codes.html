@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTTP Status Codes - HTTP Status Code Reference.. | ToolsHub</title>
+  <meta name="description" content="Free online HTTP status code reference. Browse and search all HTTP status codes with descriptions. Quick lookup for 1xx, 2xx, 3xx, 4xx, and 5xx codes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabirmahmud.xyz/tools/http-status-codes.html">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://placehold.co 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; img-src 'self' https://placehold.co data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com; frame-src 'none'; object-src 'none'">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HTTP Status Codes - HTTP Status Code Reference & Lookup","url":"https://kabirmahmud.xyz/tools/http-status-codes.html","description":"Free online HTTP status code reference. Browse and search all HTTP status codes with descriptions. Quick lookup for 1xx, 2xx, 3xx, 4xx, and 5xx codes.","operatingSystem":"All","browserRequirements":"Requires JavaScript","applicationCategory":"UtilityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HTTP Status Codes - HTTP Status Code Reference &amp; Lookup | ToolsHub">
+  <meta property="og:description" content="Free online HTTP status code reference. Browse and search all HTTP status codes with descriptions. Quick lookup for 1xx, 2xx, 3xx, 4xx, and 5xx codes.">
+  <meta property="og:url" content="https://kabirmahmud.xyz/tools/http-status-codes.html">
+  <meta property="og:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTTP%20Status%20Codes%20-%20HTTP%20Status%20Code%20Reference%20%26%20Lookup%20%7C%20To">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTTP Status Codes - HTTP Status Code Reference &amp; Lookup | ToolsHub">
+  <meta name="twitter:description" content="Free online HTTP status code reference. Browse and search all HTTP status codes with descriptions. Quick lookup for 1xx, 2xx, 3xx, 4xx, and 5xx codes.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/6c5ce7/ffffff?text=HTTP%20Status%20Codes%20-%20HTTP%20Status%20Code%20Reference%20%26%20Lookup%20%7C%20To">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header id="header"></header>
+
+  <main>
+    <div class="tool-page">
+      <div class="tool-page-header fade-in">
+        <a href="/tools/" class="hero-badge" style="text-decoration:none;display:inline-block;margin-bottom:1rem;">
+          <i class="fas fa-arrow-left"></i> Back to Tools
+        </a>
+        <h1><i class="fas fa-code"></i> HTTP Status Codes</h1>
+        <p>Free online HTTP status code reference. Browse and search all HTTP status codes with descriptions. Quick lookup for 1xx, 2xx, 3xx, 4xx, and 5xx codes.</p>
+      </div>
+
+      <div class="glass-card tool-container fade-in fade-in-delay-1">
+<div style="margin-bottom:1.5rem;">
+    <input type="text" id="statusSearch" placeholder="Search by code number or description..." style="width:100%;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text-light);font-size:0.95rem;" oninput="filterStatusCodes()" />
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;" id="statusFilters">
+    <button class="tool-btn" onclick="filterByClass('all')" style="font-size:0.8rem;padding:0.4rem 0.8rem;" id="filter-all">All</button>
+    <button class="tool-btn-outline" onclick="filterByClass('1xx')" style="font-size:0.8rem;padding:0.4rem 0.8rem;" id="filter-1xx">1xx Info</button>
+    <button class="tool-btn-outline" onclick="filterByClass('2xx')" style="font-size:0.8rem;padding:0.4rem 0.8rem;" id="filter-2xx">2xx Success</button>
+    <button class="tool-btn-outline" onclick="filterByClass('3xx')" style="font-size:0.8rem;padding:0.4rem 0.8rem;" id="filter-3xx">3xx Redirect</button>
+    <button class="tool-btn-outline" onclick="filterByClass('4xx')" style="font-size:0.8rem;padding:0.4rem 0.8rem;" id="filter-4xx">4xx Client Error</button>
+    <button class="tool-btn-outline" onclick="filterByClass('5xx')" style="font-size:0.8rem;padding:0.4rem 0.8rem;" id="filter-5xx">5xx Server Error</button>
+  </div>
+  <div id="statusResults" class="tool-output" style="font-family:monospace;font-size:0.85rem;line-height:1.8;max-height:500px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script>
+var statusCodes = [
+  {code:"100",name:"Continue",cls:"1xx",desc:"The server has received the request headers and the client should proceed to send the request body."},
+  {code:"101",name:"Switching Protocols",cls:"1xx",desc:"The requester has asked the server to switch protocols and the server has agreed."},
+  {code:"102",name:"Processing",cls:"1xx",desc:"The server has received and is processing the request, but no response is available yet."},
+  {code:"200",name:"OK",cls:"2xx",desc:"The request has succeeded."},
+  {code:"201",name:"Created",cls:"2xx",desc:"The request has been fulfilled and a new resource has been created."},
+  {code:"202",name:"Accepted",cls:"2xx",desc:"The request has been accepted for processing, but processing is not complete."},
+  {code:"204",name:"No Content",cls:"2xx",desc:"The server has fulfilled the request but there is no content to return."},
+  {code:"301",name:"Moved Permanently",cls:"3xx",desc:"The resource has been permanently moved to a new URL."},
+  {code:"302",name:"Found",cls:"3xx",desc:"The resource has been temporarily moved to a different URL."},
+  {code:"304",name:"Not Modified",cls:"3xx",desc:"The resource has not been modified since the last request."},
+  {code:"400",name:"Bad Request",cls:"4xx",desc:"The server cannot process the request due to client error."},
+  {code:"401",name:"Unauthorized",cls:"4xx",desc:"Authentication is required and has failed or not been provided."},
+  {code:"403",name:"Forbidden",cls:"4xx",desc:"The server understood the request but refuses to authorize it."},
+  {code:"404",name:"Not Found",cls:"4xx",desc:"The requested resource could not be found."},
+  {code:"405",name:"Method Not Allowed",cls:"4xx",desc:"The request method is not supported for the requested resource."},
+  {code:"408",name:"Request Timeout",cls:"4xx",desc:"The server timed out waiting for the request."},
+  {code:"429",name:"Too Many Requests",cls:"4xx",desc:"The user has sent too many requests in a given time."},
+  {code:"500",name:"Internal Server Error",cls:"5xx",desc:"The server encountered an unexpected condition."},
+  {code:"502",name:"Bad Gateway",cls:"5xx",desc:"The server received an invalid response from the upstream server."},
+  {code:"503",name:"Service Unavailable",cls:"5xx",desc:"The server is temporarily unavailable."},
+  {code:"504",name:"Gateway Timeout",cls:"5xx",desc:"The upstream server failed to respond in time."}
+];
+var _filteredStatusCodes = statusCodes;
+function renderStatusCodes(codes) {
+  var html = "";
+  codes.forEach(function(s) {
+    var color = s.cls === "2xx" ? "#00cec9" : s.cls === "3xx" ? "#fdcb6e" : s.cls === "4xx" ? "#e17055" : s.cls === "5xx" ? "#d63031" : "#74b9ff";
+    html += "<div style=\"display:flex;align-items:baseline;gap:1rem;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.05);\">";
+    html += "<span style=\"color:" + color + ";font-weight:700;min-width:3.5rem;font-size:1.1rem;\">" + s.code + "</span>";
+    html += "<span style=\"color:var(--text-light);font-weight:600;min-width:12rem;\">" + s.name + "</span>";
+    html += "<span style=\"color:var(--text-muted);font-size:0.85rem;\">" + s.desc + "</span></div>";
+  });
+  document.getElementById("statusResults").innerHTML = html || "<div style=\"color:var(--text-muted);padding:1rem;\">No matching status codes found.</div>";
+}
+function filterByClass(cls) {
+  document.querySelectorAll("#statusFilters button").forEach(function(b) { b.className = "tool-btn-outline"; });
+  var btn = document.getElementById("filter-" + cls);
+  if (btn) btn.className = "tool-btn";
+  _filteredStatusCodes = cls === "all" ? statusCodes : statusCodes.filter(function(s) { return s.cls === cls; });
+  renderStatusCodes(_filteredStatusCodes);
+}
+function filterStatusCodes() {
+  var q = document.getElementById("statusSearch").value.toLowerCase();
+  _filteredStatusCodes = !q ? statusCodes : statusCodes.filter(function(s) {
+    return s.code.indexOf(q) !== -1 || s.name.toLowerCase().indexOf(q) !== -1 || s.desc.toLowerCase().indexOf(q) !== -1;
+  });
+  renderStatusCodes(_filteredStatusCodes);
+}
+renderStatusCodes(statusCodes);
+  </script>
+</body>
+</html>

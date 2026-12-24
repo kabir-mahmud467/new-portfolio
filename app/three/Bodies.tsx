@@ -1,4 +1,5 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { getMoonHover, moonRefs, subscribeMoonHover } from "./moonLabels";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { projects } from "~/data/content";
@@ -189,10 +190,25 @@ export function AboutBody() {
 
 /* ── Projects: gas giant with one moon per project ──────────────────────── */
 
-function Moon({ index, active }: { index: number; active: boolean }) {
+function Moon({
+  index,
+  active,
+}: {
+  index: number;
+  active: boolean;
+}) {
   const project = projects[index];
   const ref = useRef<THREE.Group>(null);
   const meshRef = useRef<THREE.Mesh>(null);
+  const hovered = useSyncExternalStore(subscribeMoonHover, getMoonHover, getMoonHover) === project.slug;
+
+  useEffect(() => {
+    const node = ref.current;
+    if (node) moonRefs.set(project.slug, node);
+    return () => {
+      moonRefs.delete(project.slug);
+    };
+  }, [project.slug]);
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
@@ -205,10 +221,12 @@ function Moon({ index, active }: { index: number; active: boolean }) {
       Math.sin(angle * 2 + index * 1.3) * 0.28,
       Math.sin(angle) * radius,
     );
-    const targetScale = active ? 1.28 + Math.sin(t * 3.2) * 0.07 : 1;
+    const targetScale = active ? 1.28 + Math.sin(t * 3.2) * 0.07 : hovered ? 1.22 : 1;
     group.scale.setScalar(THREE.MathUtils.lerp(group.scale.x, targetScale, 0.08));
     if (meshRef.current) meshRef.current.rotation.y = t * 0.35 + index;
   });
+
+  const lit = active || hovered;
 
   return (
     <group ref={ref}>
@@ -219,11 +237,11 @@ function Moon({ index, active }: { index: number; active: boolean }) {
           roughness={0.7}
           metalness={0.12}
           emissive={project.moon.glow}
-          emissiveIntensity={active ? 1.05 : 0.32}
+          emissiveIntensity={lit ? 1.05 : 0.32}
         />
       </mesh>
-      <Glow color={project.moon.glow} scale={active ? 5.4 : 2.9} opacity={active ? 0.85 : 0.42} />
-      {active ? (
+      <Glow color={project.moon.glow} scale={lit ? 5.4 : 2.9} opacity={lit ? 0.85 : 0.42} />
+      {lit ? (
         <mesh rotation={[Math.PI / 2, 0, 0]} renderOrder={2}>
           <torusGeometry args={[project.moon.radius * 3.6, 0.035, 6, 64]} />
           <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />

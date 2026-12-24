@@ -18,6 +18,7 @@ import { Terminal } from "~/components/Terminal";
 import { PlanetLabels } from "~/components/PlanetLabels";
 import { ScannerHUD } from "~/components/ScannerHUD";
 import { HomeBrief } from "~/components/HomeBrief";
+import { ProjectMoonLinks } from "~/components/ProjectMoonLinks";
 import { CommandPalette } from "~/components/CommandPalette";
 import { profile } from "~/data/content";
 import { claimBadgeAnnouncement, markVisited } from "~/lib/explored";
@@ -126,7 +127,9 @@ function SiteShell() {
 
   const galaxyOn = Galaxy !== null;
 
-  const isHome = pathname === "/";
+  const cleanPath = normalizePath(pathname);
+  const isHome = cleanPath === "/";
+  const isProjectsList = cleanPath === "/projects";
 
   useEffect(() => {
     const root = document.documentElement;
@@ -256,6 +259,7 @@ function SiteShell() {
       </div>
 
       {isHome && galaxyOn && mounted ? <PlanetLabels /> : null}
+      {isProjectsList && galaxyOn && mounted ? <ProjectMoonLinks /> : null}
       {isHome && galaxyOn && mounted ? (
         <ScannerHUD disabled={terminalOpen || paletteOpen} />
       ) : null}

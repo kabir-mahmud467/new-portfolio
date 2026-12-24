@@ -5,6 +5,8 @@ import { Astronaut } from "./Astronaut";
 import { AboutBody, ContactBody, ExperienceBody, HomeBody, OverviewSystem, ProjectsBody, SkillsBody } from "./Bodies";
 import { Starfield } from "./Starfield";
 import { labelEls, reticleRef, setLabelHighlight } from "./labels";
+import { moonDomRefs, moonRefs } from "./moonLabels";
+import { projects } from "~/data/content";
 import { getScanner, setScanRoute } from "~/lib/scanner";
 import { viewer } from "./store";
 import { getView, HOME_STOPS, isHomePath, routeToBody, stopPosition, type HomeStop, type Vec3 } from "./views";
@@ -228,6 +230,33 @@ function LabelTracker() {
   return null;
 }
 
+/** Projects the orbiting project moons onto their DOM click targets. */
+function MoonTracker() {
+  const { camera, size } = useThree();
+  const projected = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(() => {
+    if (moonDomRefs.size === 0) return;
+    const scrolled = typeof window !== "undefined" && window.scrollY > 80;
+    const list = [...projects];
+    for (const project of list) {
+      const element = moonDomRefs.get(project.slug);
+      if (!element) continue;
+      const node = moonRefs.get(project.slug);
+      if (!node) continue;
+      node.getWorldPosition(projected);
+      projected.project(camera);
+      const visible = !scrolled && projected.z > -1 && projected.z < 1;
+      const x = (projected.x * 0.5 + 0.5) * size.width;
+      const y = (-projected.y * 0.5 + 0.5) * size.height;
+      element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      element.style.visibility = visible ? "visible" : "hidden";
+    }
+  });
+
+  return null;
+}
+
 /**
  * One invisible, generously sized click target that follows a planet on the
  * home orbital map. Clicking the body flies to its route; hovering highlights
@@ -326,6 +355,7 @@ export function GalaxyScene({
       {home ? <SystemHotspots onOpen={onOpen} /> : null}
       {overview ? null : <Astronaut />}
       <LabelTracker />
+      <MoonTracker />
     </>
   );
 }

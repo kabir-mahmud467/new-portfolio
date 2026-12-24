@@ -56,7 +56,7 @@ export const projects: Project[] = [
       "Zero-downtime deployments via Vercel"
     ],
     "links": {
-      "repo": "https://github.com/kabirmahmud/portfolio"
+      "repo": "https://github.com/kabir-mahmud467/new-portfolio"
     },
     "featured": true,
     "moon": {

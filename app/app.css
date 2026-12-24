@@ -3098,3 +3098,69 @@ html.no-3d .home-fallback {
     display: none;
   }
 }
+
+/* ── Projects page: clickable moon targets over the 3D sky ──────────────── */
+
+.moon-links {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+.moon-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  visibility: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+.moon-link::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.moon-link:hover::before,
+.moon-link:focus-visible::before {
+  border-color: var(--moon, #28f0ff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--moon, #28f0ff) 55%, transparent);
+  transform: scale(1.08);
+}
+.moon-link__label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 2px);
+  transform: translate(-50%, 4px);
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 22, 0.9);
+  color: var(--ink);
+  font: 600 0.66rem/1.2 var(--font-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.moon-link:hover .moon-link__label,
+.moon-link:focus-visible .moon-link__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (hover: none) {
+  .moon-link__label {
+    display: none;
+  }
+}

@@ -23,13 +23,14 @@ npm run static     # regenerate OG images, sitemap, robots, icons
 
 ## Editing content
 
-Almost everything lives in **`app/data/content.ts`**:
+Almost everything lives in **`app/data/`**:
 
-- `profile` — name, role, email, socials, location, resume URL
-- `projects` — title, tagline, summary, stack, highlights, links. The project
-  `slug` is generated from the title and automatically becomes a route,
+- `content.ts` — profile, nav, about/skills/experience/contact copy, meta specs and terminal copy.
+- `projects.ts` — the 18 real shipped projects: title, tagline, summary, stack,
+  highlights, links. Each `slug` automatically becomes a route,
   `/projects/:slug`, plus a moon in the 3D scene.
-- `skills`, `experience`, `pages`, `metaSpecs`, `nav`, `terminal` — copy.
+- `library.ts` — the 208-tool browser toolbox catalogue (12 categories) and the
+  155-guide writing archive (31 topic clusters), used by `/tools` and `/writing`.
 
 After changing projects or meta specs, regenerate the static SEO assets:
 
@@ -48,19 +49,18 @@ That rewrites `public/og/*.png`, `public/sitemap.xml`, `public/robots.txt`,
 3. Run `npm run build` — the slug is prerendered automatically from
    `projectSlugs` in `react-router.config.ts`.
 
-Example links (`https://example.com/...`) and the resume (`resumeUrl`) are
-placeholders — search for `TODO` in `content.ts`.
-
 ## Routes
 
 | Route | Scene body | Page |
 | --- | --- | --- |
-| `/` | Orbital map: sun + five planets, clickable | Planet labels only (no page copy) |
+| `/` | Orbital map: sun + five planets, clickable | Planet labels + on-demand Mission brief drawer |
 | `/about` | Terrestrial planet | Story, quick facts, principles |
 | `/projects` | Ringed gas giant | Filterable project grid |
 | `/projects/:slug` | One moon per slug | Case study |
 | `/skills` | Asteroid belt / crystals | Stack grouped by domain |
 | `/experience` | Comet + orbital rings | Timeline |
+| `/tools` | Overview scene | Searchable 208-tool browser toolbox |
+| `/writing` | Overview scene | Filterable 155-guide writing archive |
 | `/contact` | Relay outpost | Links, copy-email, availability |
 | `/terminal` | Hidden shell (also opens with the `` ` `` key) | Interactive terminal |
 | `*` | — | 404 |
@@ -88,6 +88,9 @@ every planet the same size and an evenly spaced orbit ring so it stays tidy.
   reticle and read its dossier; `Enter` or "Land" flies there, `Esc` closes.
 - **Explorer log** — visiting all five planets unlocks the *System Explorer*
   badge: a one-time toast appears and `explore` in the terminal shows progress.
+- **Mission brief** — a subtle bottom-left pill on the home map opens a compact
+  drawer with the résumé-style overview: stats, what I build, core stack,
+  recent chapters and quick links. The orbital map stays clean by default.
 
 ## SEO & performance
 

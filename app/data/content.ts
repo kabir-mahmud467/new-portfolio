@@ -7,9 +7,15 @@
  *  project gets its own moon), the terminal, sitemap and social cards all
  *  derive from this file.
  *
- *  Text wrapped in «guillemets» or marked TODO is a placeholder — swap it out.
+ *  Real project catalogue lives in ./projects.ts, the tool + writing archive
+ *  in ./library.ts.
  * ─────────────────────────────────────────────────────────────────────────────
  */
+
+import { projects, projectSlugs } from "./projects.ts";
+import type { Project } from "./projects.ts";
+export type { Project } from "./projects.ts";
+export { projects, projectSlugs };
 
 export const SITE_URL = "https://kabirmahmud.xyz";
 
@@ -19,31 +25,31 @@ export const profile = {
   name: "Kabir Mahmud",
   shortName: "Kabir",
   initials: "KM",
-  role: "Creative Developer",
-  roles: ["Creative Developer", "3D Web Engineer", "Interface Architect"],
+  role: "Software Architect & Full-Stack Engineer",
+  roles: ["Software Architect", "Full-Stack Engineer", "Platform Builder"],
   tagline:
-    "I build fast, expressive interfaces where motion, 3D and clean engineering meet.",
-  location: "Bengaluru, India",
-  timezone: "IST · UTC+5:30",
-  availability: "Open to senior frontend & creative engineering roles",
-  email: "hello@kabirmahmud.xyz", // TODO: confirm this is the inbox you want public
-  resumeUrl: "", // TODO: optional — put resume.pdf in /public and set this to "/resume.pdf"
+    "I build durable full-stack platforms, interactive developer tools, and technical content systems that scale.",
+  location: "Remote · Worldwide",
+  timezone: "Async-friendly · flexible timezones",
+  availability: "Open to work — architecture, full-stack builds & collaborations",
+  email: "talk@kabirmahmud.xyz",
+  resumeUrl: "",
   bio: [
-    "I'm a frontend engineer who treats the browser like a canvas and a compiler like a craft. For the last six years I've shipped interfaces that are equal parts fast, accessible and a little bit unforgettable.",
-    "My sweet spot is the seam between design and engineering: real-time 3D with WebGL, motion systems that respect `prefers-reduced-motion`, design systems that scale, and performance budgets that are treated as features, not afterthoughts.",
-    "Away from the keyboard I'm usually rebuilding mechanical keyboards, reading about orbital mechanics, or losing to my own high scores in side projects.",
+    "My engineering work started on Linux systems — Kali and Debian environments where every service, script, and permission had to be understood before it could be trusted. That foundation shaped how I build today: deliberate, hardened, and accountable at every layer.",
+    "Since then I have designed modular web platforms end to end: Express backends with clean data modeling, admin dashboards that make content operations boring and reliable, React + Vite frontends with creative motion and 3D texture, and publishing systems engineered for discovery — metadata, RSS, sitemaps, and structured content pipelines.",
+    "This site is the working proof. The writing documents what I learn, the projects show what ships, and the 190+ tools on the platform are a public workshop — each one built to be genuinely useful, private by design, and fast on any connection.",
+    "I care about the details other people skip: error handling, security posture, cache behavior, SEO structure, and the long-term maintainability of everything I touch. If you are building something that needs to be durable rather than just demo-ready, we should talk.",
   ],
   stats: [
-    { value: "6+", label: "Years shipping" },
-    { value: "30+", label: "Projects delivered" },
-    { value: "98", label: "Avg. Lighthouse" },
-    { value: "12", label: "Open-source repos" },
+    { value: "4+", label: "Years building platforms" },
+    { value: "190+", label: "Free browser tools" },
+    { value: "155", label: "Published guides & docs" },
+    { value: "30+", label: "Projects & systems shipped" },
   ],
   socials: [
     { label: "GitHub", handle: "@kabirmahmud", url: "https://github.com/kabirmahmud" },
-    { label: "LinkedIn", handle: "in/kabirmahmud", url: "https://linkedin.com/in/kabirmahmud" },
     { label: "X", handle: "@kabirmahmud", url: "https://x.com/kabirmahmud" },
-    { label: "Read.cv", handle: "kabirmahmud", url: "https://read.cv/kabirmahmud" },
+    { label: "Tools", handle: "tools.kabirmahmud.xyz", url: "https://tools.kabirmahmud.xyz" },
   ] satisfies Social[],
 };
 
@@ -53,6 +59,8 @@ export type RouteKey =
   | "projects"
   | "skills"
   | "experience"
+  | "tools"
+  | "writing"
   | "contact";
 
 export const nav: { label: string; to: string; key: RouteKey }[] = [
@@ -61,8 +69,12 @@ export const nav: { label: string; to: string; key: RouteKey }[] = [
   { label: "Projects", to: "/projects", key: "projects" },
   { label: "Skills", to: "/skills", key: "skills" },
   { label: "Experience", to: "/experience", key: "experience" },
+  { label: "Tools", to: "/tools", key: "tools" },
+  { label: "Writing", to: "/writing", key: "writing" },
   { label: "Contact", to: "/contact", key: "contact" },
 ];
+
+export type AboutService = { title: string; body: string; tags: string[] };
 
 /** Page copy that isn't tied to a single project. */
 export const pages = {
@@ -70,30 +82,80 @@ export const pages = {
     title: "About",
     eyebrow: "Planet 01 · Biosphere",
     intro:
-      "Engineer by training, designer by obsession. I care about how things feel at 60fps and how they read at 3am with a screen reader on.",
+      "Full-stack engineer focused on production-ready web platforms: clean React architectures, practical Express backends, structural digital publishing, SEO strategy, and interactive interfaces enhanced with creative code libraries.",
     facts: [
-      { label: "Based in", value: "Bengaluru, India" },
-      { label: "Timezone", value: "IST · UTC+5:30" },
-      { label: "Focus", value: "Frontend · WebGL · Design systems" },
-      { label: "Currently", value: "Independent · open to staff roles" },
-      { label: "Speaking", value: "English, Hindi, Kannada" },
+      { label: "Based in", value: "Remote · Worldwide" },
+      { label: "Experience", value: "4+ years building platforms" },
+      { label: "Focus", value: "Architecture · Full-stack · Motion & 3D" },
+      { label: "Currently", value: "Building 190+ tools · open to work" },
+      { label: "Stack", value: "React · Vite · Node.js · Express · MongoDB" },
     ],
+    services: [
+      {
+        title: "Architecture & backend systems",
+        body: "System design, Express backends, admin dashboards, data modeling, and production hardening on Node.js and MongoDB.",
+        tags: ["Node.js", "Express", "MongoDB", "REST APIs"],
+      },
+      {
+        title: "Interactive frontends & 3D",
+        body: "Fast Vite + React interfaces with creative 3D texturing, GSAP motion, and clean component architecture.",
+        tags: ["React", "Vite", "Tailwind", "GSAP", "Three.js"],
+      },
+      {
+        title: "Content & publishing systems",
+        body: "Technical writing, SEO-structured publishing, RSS/sitemap pipelines, and content systems built to be discovered.",
+        tags: ["SEO", "Markdown", "RSS", "Sitemaps"],
+      },
+      {
+        title: "Developer tools & utilities",
+        body: "Browser-first utilities, encoders, generators, and interactive tools deployed as fast standalone apps.",
+        tags: ["Web Apps", "Local Storage", "Vercel"],
+      },
+      {
+        title: "Admin platforms & dashboards",
+        body: "Structured admin panels for posts, projects, media, categories, and analytics with clean role separation.",
+        tags: ["Dashboards", "Media", "Analytics"],
+      },
+      {
+        title: "Security & production posture",
+        body: "Hardened server configurations, CSP, rate limiting, secure sessions, and Linux/Kali/Debian systems background.",
+        tags: ["Linux", "Kali", "Debian", "Hardening"],
+      },
+    ] satisfies AboutService[],
     principles: [
       {
-        title: "Performance is a feature",
-        body: "Every interaction gets a budget. If a 3D flourish costs the LCP, it waits until after first paint — or it doesn't ship.",
+        title: "Clean boundaries",
+        body: "Each system owns its data state, routing structures, local storage engines, and layout components cleanly.",
       },
       {
-        title: "Motion with manners",
-        body: "Animation should explain, not decorate. Everything respects `prefers-reduced-motion` and falls back to static, readable content.",
+        title: "Practical stack",
+        body: "React, Node.js, Express, MongoDB, and customized Tailwind styling are combined to create lightning-fast user interfaces.",
       },
       {
-        title: "Accessible by construction",
-        body: "Semantics first, keyboard paths for everything, contrast checked. A portfolio that only works with a mouse isn't finished.",
+        title: "Content as infrastructure",
+        body: "Blog posts, code snippets, and custom tools are designed to support fast discovery, clean tracking, and ultimate authority.",
       },
       {
-        title: "Details compound",
-        body: "Focus rings, empty states, loading skeletons, sensible error copy — the unglamorous bits are where trust is built.",
+        title: "Production posture",
+        body: "The system runs on structured module logic, optimized technical assets, error handling pipelines, and solid SEO frameworks.",
+      },
+    ],
+    workingStyle: [
+      {
+        title: "Documentation-first",
+        body: "Architecture decisions, APIs, and runbooks are written down — so the platform survives its builder.",
+      },
+      {
+        title: "Honest scope",
+        body: "Clear estimates, early red flags, and no scope-creep surprises at the end of a project.",
+      },
+      {
+        title: "Async-friendly",
+        body: "Written communication, deep focus blocks, and timezone-friendly updates — no meetings for meeting's sake.",
+      },
+      {
+        title: "Long-term mindset",
+        body: "Maintainable over clever — code that still makes sense to read and run in two years.",
       },
     ],
   },
@@ -101,266 +163,101 @@ export const pages = {
     title: "Skills",
     eyebrow: "Sector 03 · Asteroid belt",
     intro:
-      "The toolkit I reach for most. I'd rather go deep on a small set of tools than collect logos — but I'm always auditioning new ones.",
+      "A pragmatic stack built from production work, not tutorials — every row below has been shipped, operated, and maintained in the open.",
     radar: [
-      { label: "Frontend architecture", value: 0.95 },
-      { label: "WebGL / Three.js", value: 0.86 },
-      { label: "Motion & interaction", value: 0.9 },
-      { label: "Performance", value: 0.92 },
-      { label: "Accessibility", value: 0.84 },
-      { label: "Design systems", value: 0.88 },
+      { label: "Backend & APIs", value: 0.9 },
+      { label: "Frontend & motion", value: 0.88 },
+      { label: "Content & SEO", value: 0.92 },
+      { label: "Systems & security", value: 0.85 },
     ],
   },
   experience: {
     title: "Experience",
     eyebrow: "Ring 04 · Orbit log",
     intro:
-      "Six years of shipping on teams large and small, plus the occasional solo expedition.",
+      "From Linux environments to Vercel deployments — a year-by-year log of the systems, tools and platforms I've shipped.",
   },
   contact: {
     title: "Contact",
     eyebrow: "Relay 05 · Outbound signal",
-    headline: "Have a mission in mind?",
+    headline: "Have a project in mind?",
     intro:
-      "I'm open to senior frontend and creative engineering roles, selective freelance builds, and interesting collaborations. No backend here — this form-free page talks straight to my inbox.",
-    response: "Usually replies within one Earth day.",
+      "Architecture, full-stack engineering, content systems, or collaboration — every message is read and answered. No forms, no funnels — just a direct line to my inbox.",
+    response: "Usually replies within 24–48 hours.",
   },
 };
-
-export type Project = {
-  slug: string;
-  title: string;
-  tagline: string;
-  year: string;
-  role: string;
-  team: string;
-  accent: string;
-  stack: string[];
-  summary: string;
-  problem: string;
-  approach: string[];
-  outcome: string[];
-  links: { live?: string; repo?: string; caseStudy?: string };
-  featured: boolean;
-  /** Visual for the project's moon in the 3D galaxy. */
-  moon: { color: string; glow: string; radius: number; orbit: number; speed: number; tilt: number };
-};
-
-export const projects: Project[] = [
-  {
-    slug: "neon-runner",
-    title: "Neon Runner",
-    tagline: "A 60fps endless racer that runs in a browser tab",
-    year: "2025",
-    role: "Solo build · concept, design, engineering",
-    team: "Solo",
-    accent: "#ff2d95",
-    stack: ["Three.js", "TypeScript", "WebGL", "Vite", "Web Audio"],
-    summary:
-      "An endless neon highway racer rendered entirely with procedural geometry — no model downloads, no texture files, under 180 KB of JS for the whole game.",
-    problem:
-      "Browser racing games usually drown in assets: multi-megabyte models, sprite atlases and audio files that stall the first frame. I wanted the opposite — a game that feels arcade-loud yet loads like a text page.",
-    approach: [
-      "Built the entire city from instanced boxes and emissive strips, so the whole track is one draw call.",
-      "Wrote a small custom physics loop for drift, boost and near-miss combos instead of pulling in a physics engine.",
-      "Generated the synth soundtrack in the browser with Web Audio oscillators — zero audio downloads.",
-      "Adapted quality on the fly: DPR, fog distance and bloom are tuned against measured frame time.",
-    ],
-    outcome: [
-      "Holds 60fps on a 2020 mid-range Android at 1.5× DPR.",
-      "Initial load is under 180 KB of JavaScript and zero image assets.",
-      "Front page of a WebGL community showcase; 4.2k plays in the first month.",
-    ],
-    links: { live: "https://example.com/neon-runner", repo: "https://github.com/kabirmahmud/neon-runner" }, // TODO: real links
-    featured: true,
-    moon: { color: "#ff5aa8", glow: "#ff2d95", radius: 0.42, orbit: 5.6, speed: 0.24, tilt: 0.35 },
-  },
-  {
-    slug: "orbit-dashboard",
-    title: "Orbit Analytics",
-    tagline: "Realtime telemetry for fleets of delivery drones",
-    year: "2024",
-    role: "Lead frontend · design system & data visualisation",
-    team: "4 engineers · 1 designer",
-    accent: "#28f0ff",
-    stack: ["React", "TypeScript", "WebSockets", "D3", "Tailwind CSS"],
-    summary:
-      "A mission-control dashboard that keeps operators oriented across forty live drones without ever dropping a frame or drowning them in numbers.",
-    problem:
-      "Operators were juggling three tools to follow one flight. The legacy dashboard pushed forty updates a second into a table and became unreadable precisely when something went wrong.",
-    approach: [
-      "Separated the data transport from the render layer so high-frequency socket messages are batched into a 10 Hz UI cadence.",
-      "Designed a map-first layout with a persistent alert rail ordered by operational urgency, not arrival time.",
-      "Built the charting primitives in-house so every visual shares one color token scale and keyboard-navigable tooltips.",
-      "Introduced a design system with visual regression tests, cutting new-screen build time in half.",
-    ],
-    outcome: [
-      "Time-to-acknowledge a critical alert dropped from ~40s to under 9s in usability tests.",
-      "Interaction latency stays under 16ms with 40 concurrent streams.",
-      "Adopted by two other internal teams as their dashboard foundation.",
-    ],
-    links: { live: "https://example.com/orbit", repo: "https://github.com/kabirmahmud/orbit-dashboard" }, // TODO
-    featured: true,
-    moon: { color: "#7fe9ff", glow: "#28f0ff", radius: 0.5, orbit: 6.4, speed: 0.19, tilt: 0.2 },
-  },
-  {
-    slug: "inkwell",
-    title: "Inkwell",
-    tagline: "Offline-first collaborative markdown that never loses a keystroke",
-    year: "2025",
-    role: "Founding engineer · product & frontend",
-    team: "2 engineers",
-    accent: "#a78bfa",
-    stack: ["React", "Yjs", "IndexedDB", "Service Workers", "Web Crypto"],
-    summary:
-      "A local-first writing app where every document is a CRDT, edits sync peer-to-peer when online, and nothing is ever uploaded to a server you don't control.",
-    problem:
-      "Writers on flaky connections kept losing drafts to failed saves. Existing collaborative editors were either cloud-only or too complex to self-host.",
-    approach: [
-      "Modelled every document as a Yjs CRDT persisted to IndexedDB, giving instant local writes and conflict-free merges.",
-      "Synced peers through a tiny WebRTC signalling layer, with end-to-end encryption derived from a link fragment.",
-      "Built a block-based editor on top of `contenteditable` with careful IME and undo handling.",
-      "Queued exports and sharing as background tasks so the typing experience never blocks.",
-    ],
-    outcome: [
-      "Zero data-loss reports across 300+ beta writers over three months.",
-      "Cold open to interactive in 0.9s on a mid-range laptop; works fully offline.",
-      "Open-sourced the sync layer; 900+ GitHub stars and 14 contributors.",
-    ],
-    links: { live: "https://example.com/inkwell", repo: "https://github.com/kabirmahmud/inkwell" }, // TODO
-    featured: true,
-    moon: { color: "#c4b5fd", glow: "#8b5cf6", radius: 0.36, orbit: 4.8, speed: 0.3, tilt: 0.5 },
-  },
-  {
-    slug: "shipyard-cli",
-    title: "Shipyard CLI",
-    tagline: "Zero-config preview deploys from your terminal",
-    year: "2023",
-    role: "Creator & maintainer",
-    team: "Solo + community",
-    accent: "#34d399",
-    stack: ["Node.js", "TypeScript", "Clipanion", "Docker", "GitHub Actions"],
-    summary:
-      "A developer CLI that detects your framework, builds a container, and hands back a shareable preview URL in one command — with human-readable logs.",
-    problem:
-      "Preview environments were the most reliable source of deploy-day friction: stale configs, missing env vars, cryptic build logs. Small teams needed a paved road without a platform team.",
-    approach: [
-      "Auto-detected 14 frameworks from lockfiles and config, generating build plans with zero YAML.",
-      "Streamed structured build logs with the failing step highlighted and a suggested fix attached.",
-      "Added `shipyard doctor` to diff local env against the remote environment and catch drift before deploying.",
-      "Kept the plugin API under 30 lines so contributors could add a framework in an afternoon.",
-    ],
-    outcome: [
-      "1.8k weekly downloads and used by 40+ repositories in its first year.",
-      "Median deploy time down from 6m 40s to 2m 10s thanks to layer caching.",
-      "14 community-contributed framework adapters.",
-    ],
-    links: { repo: "https://github.com/kabirmahmud/shipyard-cli" }, // TODO
-    featured: false,
-    moon: { color: "#6ee7b7", glow: "#10b981", radius: 0.4, orbit: 5.9, speed: 0.22, tilt: 0.42 },
-  },
-  {
-    slug: "lumen-ui",
-    title: "Lumen UI",
-    tagline: "An accessible, motion-aware component library",
-    year: "2022",
-    role: "Co-maintainer · primitives and docs",
-    team: "3 maintainers",
-    accent: "#ffb347",
-    stack: ["React", "Radix Primitives", "Tailwind CSS", "Storybook", "Vitest"],
-    summary:
-      "Forty headless-friendly components with sensible motion defaults, automatic colour-contrast checks and docs that show the wrong way next to the right way.",
-    problem:
-      "Teams kept rebuilding the same dialog, combobox and toast — each time shipping a slightly different set of accessibility bugs and animations that ignored reduced-motion settings.",
-    approach: [
-      "Wrapped unstyled, battle-tested primitives with a token-driven style layer that can be fully ejected.",
-      "Made every transition opt-in and automatically disabled under `prefers-reduced-motion`.",
-      "Added axe checks and visual snapshots to each component's Storybook stories in CI.",
-      "Wrote migration recipes for the three most common legacy libraries.",
-    ],
-    outcome: [
-      "Adopted by 9 product teams; bundle size per page dropped ~35% versus the previous kit.",
-      "WCAG 2.2 AA audit passed with zero critical findings.",
-      "Docs site averages 99 Lighthouse accessibility across all component pages.",
-    ],
-    links: { live: "https://example.com/lumen-ui", repo: "https://github.com/kabirmahmud/lumen-ui" }, // TODO
-    featured: false,
-    moon: { color: "#ffd18c", glow: "#ffb347", radius: 0.34, orbit: 4.5, speed: 0.34, tilt: 0.28 },
-  },
-  {
-    slug: "echo-notes",
-    title: "Echo Notes",
-    tagline: "A field journal PWA for researchers with no signal",
-    year: "2024",
-    role: "Frontend & offline architecture",
-    team: "2 engineers · 1 researcher",
-    accent: "#f472b6",
-    stack: ["React", "Vite PWA", "IndexedDB", "MapLibre", "Workbox"],
-    summary:
-      "An offline-first note-taking PWA for field researchers: geo-tagged voice memos, photo notes and sketches that sync quietly when a connection returns.",
-    problem:
-      "Field researchers work for days without connectivity. Notes scattered across voice memos and camera rolls were hard to reconcile with locations once they got back to base.",
-    approach: [
-      "Designed every write to land in IndexedDB first with an append-only outbox for background sync.",
-      "Used the Background Sync API with a graceful foreground fallback and clear per-item sync states.",
-      "Built an offline map style with cached vector tiles and a download-manager for upcoming trips.",
-      "Compressed photos and voice notes on-device with WebCodecs before they ever hit the network.",
-    ],
-    outcome: [
-      "Works fully offline for 30+ days of notes without hiccups.",
-      "Sync conflicts resolved automatically; manual reconciliation dropped to nearly zero.",
-      "Used by two university research groups in the first semester.",
-    ],
-    links: { live: "https://example.com/echo-notes", repo: "https://github.com/kabirmahmud/echo-notes" }, // TODO
-    featured: false,
-    moon: { color: "#f9a8d4", glow: "#ec4899", radius: 0.38, orbit: 6.9, speed: 0.17, tilt: 0.55 },
-  },
-];
-
-export const projectSlugs = projects.map((p) => p.slug);
 
 export type SkillGroup = { title: string; hint: string; items: string[] };
 
 export const skills: SkillGroup[] = [
   {
-    title: "Languages",
-    hint: "Fluent in the building blocks",
-    items: ["TypeScript", "JavaScript (ES2023+)", "HTML", "CSS", "Python", "Go", "SQL", "GLSL"],
-  },
-  {
-    title: "Frontend",
-    hint: "Where I spend most of my day",
+    title: "Backend & APIs",
+    hint: "Production services and data layers",
     items: [
-      "React 19",
-      "React Router",
-      "Vite",
-      "Tailwind CSS",
-      "TanStack Query",
-      "Zustand",
-      "Motion / GSAP",
-      "Web Components",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "REST APIs",
+      "Validation & error handling",
+      "Rate limiting",
+      "Sessions & auth",
     ],
   },
   {
-    title: "3D & Creative",
-    hint: "The fun part",
-    items: ["Three.js", "React Three Fiber", "WebGL / WebGPU", "Shaders", "Blender", "Canvas 2D", "Web Audio"],
-  },
-  {
-    title: "Platform & Tooling",
-    hint: "Shipping and keeping it healthy",
-    items: ["Node.js", "Postgres", "Redis", "Docker", "GitHub Actions", "Vercel", "Playwright", "Vitest"],
-  },
-  {
-    title: "Craft",
-    hint: "What separates good from done",
+    title: "Frontend & motion",
+    hint: "Fast interfaces with creative movement",
     items: [
-      "Web performance",
-      "Accessibility (WCAG 2.2)",
-      "Design systems",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "EJS",
+      "HTML / CSS / JS",
+      "GSAP",
+      "Three.js",
+      "Canvas & WebGL",
+    ],
+  },
+  {
+    title: "Content & SEO",
+    hint: "Publishing systems built to be found",
+    items: [
+      "Technical writing",
+      "Markdown",
+      "RSS",
+      "Sitemaps",
+      "Meta & Open Graph",
+      "Structured data",
       "Technical SEO",
-      "Interaction design",
-      "Code review & mentoring",
+      "Content architecture",
+    ],
+  },
+  {
+    title: "Systems & security",
+    hint: "Hardened from the kernel up",
+    items: [
+      "Linux",
+      "Kali",
+      "Debian",
+      "CSP",
+      "Helmet",
+      "Rate limiting",
+      "Secure sessions",
+      "Production hardening",
+    ],
+  },
+  {
+    title: "Hosting, ops & tooling",
+    hint: "Shipping and keeping it healthy",
+    items: [
+      "Vercel",
+      "Serverless",
+      "Cache strategy",
+      "Git",
+      "Sharp",
+      "Multer",
+      "Vite",
+      "Tailwind CSS",
     ],
   },
 ];
@@ -377,69 +274,59 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    period: "2024 — Present",
-    role: "Independent Creative Developer",
-    org: "Self-employed",
-    kind: "Remote · Worldwide",
+    period: "2025",
+    role: "Foundation & Channel Growth",
+    org: "Independent · Linux & media systems",
+    kind: "Linux · Kali · Debian",
     summary:
-      "Partnering with product teams and studios on high-craft frontends — especially launches where motion, 3D and performance are part of the story.",
+      "Established core system backgrounds on Linux environments and launched targeted digital optimization strategies across media networks.",
     highlights: [
-      "Shipped 8 launch sites and interactive product tours with 90+ Lighthouse scores.",
-      "Built reusable WebGL hero systems that product teams can reconfigure without a developer.",
-      "Advised two startups on frontend architecture and design-system foundations.",
+      "Built working foundations on Kali and Debian Linux environments.",
+      "Launched targeted digital optimization strategies across media networks.",
+      "Deployed long-form ambient audio landscapes and indexed initial digital properties.",
     ],
-    stack: ["React", "Three.js", "React Router", "Vercel"],
+    stack: ["Linux", "Kali", "Debian", "SEO", "Ambient Audio"],
   },
   {
-    period: "2023 — 2024",
-    role: "Senior Frontend Engineer",
-    org: "Nebula Labs",
-    kind: "Series B · 120 people",
+    period: "Early 2026",
+    role: "Interactive Systems & Financial Media",
+    org: "Wealthwise Starter · Survey Engine",
+    kind: "Web apps · content systems",
     summary:
-      "Owned the web experience for a realtime data product: design system, charting layer and the performance culture around them.",
+      "Built interactive browser engines and a search-focused financial media platform with programmatic content pipelines.",
     highlights: [
-      "Led the dashboard rewrite that cut time-to-interactive from 4.8s to 1.3s.",
-      "Introduced a shared component library used by four squads.",
-      "Mentored three engineers; ran a weekly frontend craft session.",
+      "Built a standalone Survey Web App engine with local-storage persistence and branching decision trees.",
+      "Established the Wealthwise Starter platform for streamlined, search-optimized technical budgeting layouts.",
     ],
-    stack: ["React", "TypeScript", "WebSockets", "Tailwind CSS"],
+    stack: ["Web Apps", "localStorage", "Branching Engines", "Content Systems", "SEO"],
   },
   {
-    period: "2021 — 2023",
-    role: "Frontend Engineer",
-    org: "Orbital Studio",
-    kind: "Agency · 30 people",
+    period: "Mid 2026",
+    role: "React, Vercel Stack & Local Commerce",
+    org: "Independent · Full-stack & 3D",
+    kind: "React · Vite · Vercel",
     summary:
-      "Built award-shortlisted marketing sites and interactive experiences for consumer and fintech clients.",
+      "Migrated primary frontend infrastructure to performant Vite + React setups on Vercel with integrated 3D and motion libraries.",
     highlights: [
-      "Delivered 12 client sites, four of them featuring bespoke WebGL.",
-      "Created the studio's starter kit for animated, accessible landing pages.",
-      "Ran performance audits that became part of every project's definition of done.",
+      "Migrated primary frontend infrastructure to highly performant Vite + React on Vercel.",
+      "Integrated 3D creative texturing libraries — GSAP and Three.js — across interactive builds.",
+      "Managed targeted promotional pipelines for specialized consumer products under local brands.",
     ],
-    stack: ["React", "Next.js", "GSAP", "Three.js", "Sanity"],
+    stack: ["React", "Vite", "Vercel", "GSAP", "Three.js"],
   },
   {
-    period: "2019 — 2021",
-    role: "UI Engineer",
-    org: "Pixel Forge",
-    kind: "Product studio",
+    period: "Late 2026 — Next",
+    role: "Deeper tools, deeper motion",
+    org: "Public workshop · Open build log",
+    kind: "In progress",
     summary:
-      "Turned design systems into production code for early-stage products and learned to love the unglamorous details.",
+      "Expanding the tools platform beyond 190 utilities, pushing the 3D and motion work further, and writing more openly about the architecture behind each build.",
     highlights: [
-      "Rebuilt a legacy jQuery admin as a typed React app with 80% test coverage.",
-      "Drove the adoption of Storybook and visual regression testing across the studio.",
+      "Growing the client-side toolbox beyond 190 free utilities.",
+      "Pushing interactive 3D and motion experiments further.",
+      "Publishing more long-form technical writing about the architecture.",
     ],
-    stack: ["JavaScript", "React", "Sass", "Storybook"],
-  },
-  {
-    period: "2015 — 2019",
-    role: "B.Tech, Computer Science",
-    org: "National Institute of Technology",
-    kind: "Graduated with honours",
-    summary:
-      "Focused on computer graphics and human-computer interaction. Built the department's first student-run web lab.",
-    highlights: ["Final-year thesis: real-time stylised rendering in WebGL."],
-    stack: [],
+    stack: ["Tooling", "3D & Motion", "Technical Writing"],
   },
 ];
 
@@ -450,32 +337,42 @@ export type MetaSpec = { title: string; description: string; ogTitle?: string; o
 export const metaSpecs: Record<RouteKey, MetaSpec> = {
   home: {
     title: `${profile.name} — ${profile.role}`,
-    description: `${profile.name} is a creative developer building fast, accessible, interactive web experiences with React, TypeScript and WebGL. Explore projects and skills.`,
+    description: `${profile.name} is a software architect and full-stack engineer building production-ready web platforms, 190+ browser tools, and technical content systems. Explore projects, skills, tools and writing.`,
     ogKicker: "Developer Portfolio",
   },
   about: {
     title: `About — ${profile.name}`,
-    description: `Who ${profile.name} is, how they work and what they believe about performance, motion and accessibility on the web.`,
+    description: `Who ${profile.name} is: a full-stack engineer and software architect building durable platforms, developer tools, and search-friendly publishing systems.`,
     ogKicker: "About",
   },
   projects: {
     title: `Projects — ${profile.name}`,
-    description: `Selected work by ${profile.name}: interactive WebGL experiences, realtime dashboards, developer tools and accessible design systems.`,
+    description: `Selected work by ${profile.name}: production full-stack platforms, developer tools, privacy-first browser apps, and admin systems — with honest case studies.`,
     ogKicker: "Projects",
   },
   skills: {
     title: `Skills & Stack — ${profile.name}`,
-    description: `The tools ${profile.name} reaches for: React, TypeScript, Three.js, WebGL, design systems, performance and accessibility.`,
+    description: `The tools ${profile.name} works with: Node.js, Express, MongoDB, React, Vite, Tailwind CSS, GSAP, Three.js, SEO and Linux security hardening.`,
     ogKicker: "Skills",
   },
   experience: {
     title: `Experience — ${profile.name}`,
-    description: `Six years of frontend and creative engineering — roles, impact and highlights from ${profile.name}'s career.`,
+    description: `A year-by-year log of ${profile.name}'s platform work — from Linux systems and interactive web apps to the React + Vercel stack and 190+ tools.`,
     ogKicker: "Experience",
+  },
+  tools: {
+    title: `Free Browser Tools — ${profile.name}`,
+    description: `Explore ${profile.name}'s public workshop: 190+ free, private, client-side utilities for text, code, design, security, PDFs, images, SEO, networks and data.`,
+    ogKicker: "Tools",
+  },
+  writing: {
+    title: `Writing — ${profile.name}`,
+    description: `Long-form technical writing by ${profile.name} on architecture, Node.js, MongoDB, security, SEO, Linux, Termux and developer tooling.`,
+    ogKicker: "Writing",
   },
   contact: {
     title: `Contact — ${profile.name}`,
-    description: `Get in touch with ${profile.name} about senior frontend roles, creative engineering projects and collaborations.`,
+    description: `Get in touch with ${profile.name} about platform architecture, full-stack engineering, content systems and collaborations.`,
     ogKicker: "Contact",
   },
 };

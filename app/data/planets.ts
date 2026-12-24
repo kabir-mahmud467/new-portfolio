@@ -1,4 +1,5 @@
 import { experience, pages, profile, projects, skills } from "./content";
+import { totalTools, totalArticles } from "./library";
 
 /**
  * Short sci-fi dossiers for the five planets. Shared by the home scanner HUD
@@ -18,9 +19,9 @@ export type PlanetDossier = {
 };
 
 const featured = projects.filter((project) => project.featured).length;
-const stackTop = skills[1]?.items.slice(0, 3).join(" · ") ?? "React · TypeScript";
-const threeD = skills[2]?.items.slice(0, 3).join(" · ") ?? "Three.js · WebGL";
-const craft = skills[4]?.items.slice(0, 3).join(" · ") ?? "Performance · Accessibility";
+const backend = skills[0]?.items.slice(0, 3).join(" · ") ?? "Node.js · Express · MongoDB";
+const frontend = skills[1]?.items.slice(0, 3).join(" · ") ?? "React · Vite · Tailwind CSS";
+const systems = skills[3]?.items.slice(0, 3).join(" · ") ?? "Linux · CSP · Hardening";
 const currentRole = experience[0];
 
 export const PLANETS: PlanetDossier[] = [
@@ -34,9 +35,9 @@ export const PLANETS: PlanetDossier[] = [
     note: pages.about.intro,
     readings: [
       ["base", profile.location],
-      ["focus", "Frontend · WebGL · Design systems"],
-      ["experience", "6+ years shipping"],
-      ["speaks", "English · Hindi · Kannada"],
+      ["focus", "Architecture · Full-stack · Motion & 3D"],
+      ["experience", "4+ years building platforms"],
+      ["status", "Open to work"],
     ],
   },
   {
@@ -46,12 +47,12 @@ export const PLANETS: PlanetDossier[] = [
     route: "/projects",
     color: "#5f8cff",
     className: "Ringed giant · Shipyard",
-    note: "Six case studies orbiting one ring — moons you can fly to individually.",
+    note: `${projects.length} shipped builds orbiting one giant — each project has its own moon and case study.`,
     readings: [
-      ["moons", `${projects.length} case studies · ${featured} featured`],
+      ["moons", `${projects.length} projects · ${featured} featured`],
       ["latest", `${projects[0]?.title ?? "—"} (${projects[0]?.year ?? "—"})`],
-      ["stack", "Three.js · React · TypeScript"],
-      ["signal", "Featured on a WebGL showcase"],
+      ["stack", "Node.js · Express · React · Vite"],
+      ["workshop", `${totalTools}+ browser tools`],
     ],
   },
   {
@@ -63,9 +64,9 @@ export const PLANETS: PlanetDossier[] = [
     className: "Crystal world · Asteroid belt",
     note: pages.skills.intro,
     readings: [
-      ["core", stackTop],
-      ["3d", threeD],
-      ["craft", craft],
+      ["backend", backend],
+      ["frontend", frontend],
+      ["systems", systems],
       ["toolkit", `${skills.reduce((sum, group) => sum + group.items.length, 0)}+ tools mapped`],
     ],
   },
@@ -78,10 +79,10 @@ export const PLANETS: PlanetDossier[] = [
     className: "Ocean world · Orbit log",
     note: pages.experience.intro,
     readings: [
-      ["span", `${experience[experience.length - 1]?.period.split("—")[0]?.trim() ?? "2015"} — Present`],
-      ["missions", `${experience.length} roles & chapters`],
+      ["span", "2025 — Present"],
+      ["missions", `${experience.length} chapters logged`],
       ["now", currentRole ? `${currentRole.role} · ${currentRole.org}` : "Independent"],
-      ["before", "Nebula Labs · Orbital Studio · Pixel Forge"],
+      ["roots", "Linux / Kali / Debian · Vercel"],
     ],
   },
   {
@@ -95,8 +96,8 @@ export const PLANETS: PlanetDossier[] = [
     readings: [
       ["channel", profile.email],
       ["response", pages.contact.response],
-      ["status", "Open to senior & creative roles"],
-      ["base", `${profile.location} · ${profile.timezone}`],
+      ["status", "Open to work & collaborations"],
+      ["guides", `${totalArticles} published articles`],
     ],
   },
 ];

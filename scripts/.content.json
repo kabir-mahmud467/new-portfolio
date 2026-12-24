@@ -1,18 +1,32 @@
 {
   "siteUrl": "https://kabirmahmud.xyz",
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-24",
   "paths": [
     "/",
     "/about",
     "/projects",
-    "/projects/neon-runner",
-    "/projects/orbit-dashboard",
-    "/projects/inkwell",
-    "/projects/shipyard-cli",
-    "/projects/lumen-ui",
-    "/projects/echo-notes",
+    "/projects/kabir-mahmud-portfolio",
+    "/projects/period-tracker",
+    "/projects/focusflow-pomodoro-timer",
+    "/projects/budgetbite-expense-tracker",
+    "/projects/markview-markdown-preview",
+    "/projects/chroma-palette-color-palette-generator",
+    "/projects/typeracer-typing-speed-test",
+    "/projects/readshelf-bookshelf-organizer",
+    "/projects/streakly-habit-tracker",
+    "/projects/nutrilog-calorie-tracker",
+    "/projects/dreamtime-sleep-calculator",
+    "/projects/mindpad-daily-journal",
+    "/projects/hydrotrack-water-intake-tracker",
+    "/projects/vibecheck-mood-tracker",
+    "/projects/targetac-goal-tracker",
+    "/projects/splitease-expense-splitter",
+    "/projects/weekforge-weekly-planner",
+    "/projects/bodylog-body-measurement-tracker",
     "/skills",
     "/experience",
+    "/tools",
+    "/writing",
     "/contact"
   ],
   "og": [
@@ -20,95 +34,207 @@
       "file": "home.png",
       "label": "DEVELOPER PORTFOLIO",
       "headline": "Kabir Mahmud",
-      "sub": "Creative Developer — I build interfaces that feel alive.",
+      "sub": "Software Architect & Full-Stack Engineer — full-stack platforms, tools and writing that scale.",
       "accent": "#ffb347",
       "accent2": "#ff2d95"
     },
     {
       "file": "about.png",
       "label": "ABOUT",
-      "headline": "Half engineer, half designer.",
-      "sub": "All in on the details.",
+      "headline": "A builder who ships the whole stack.",
+      "sub": "From Linux systems to Vercel deployments.",
       "accent": "#ff2d95",
       "accent2": "#8b5cf6"
     },
     {
       "file": "projects.png",
       "label": "PROJECTS",
-      "headline": "Selected work",
-      "sub": "WebGL, realtime data, developer tools and offline-first apps.",
+      "headline": "Shipped builds",
+      "sub": "Full-stack platforms, browser tools and publishing systems.",
       "accent": "#28f0ff",
       "accent2": "#8b5cf6"
     },
     {
-      "file": "projects-neon-runner.png",
+      "file": "projects-kabir-mahmud-portfolio.png",
       "label": "CASE STUDY · 2025",
-      "headline": "Neon Runner",
-      "sub": "A 60fps endless racer that runs in a browser tab",
+      "headline": "Kabir Mahmud Portfolio",
+      "sub": "A full-stack personal brand platform with server-rendered pages, admin panel, blog, and 190+ client-side tools — all deployed on Vercel.",
       "accent": "#ff2d95",
       "accent2": "#28f0ff"
     },
     {
-      "file": "projects-orbit-dashboard.png",
-      "label": "CASE STUDY · 2024",
-      "headline": "Orbit Analytics",
-      "sub": "Realtime telemetry for fleets of delivery drones",
+      "file": "projects-period-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "Period Tracker",
+      "sub": "A privacy-first period tracking web app that stores all data locally in the browser — no accounts, no servers, no tracking.",
       "accent": "#28f0ff",
       "accent2": "#28f0ff"
     },
     {
-      "file": "projects-inkwell.png",
+      "file": "projects-focusflow-pomodoro-timer.png",
       "label": "CASE STUDY · 2025",
-      "headline": "Inkwell",
-      "sub": "Offline-first collaborative markdown that never loses a keystroke",
+      "headline": "FocusFlow Pomodoro Timer",
+      "sub": "A Pomodoro productivity timer with session tracking, customizable intervals, ambient sounds, and daily focus statistics.",
       "accent": "#a78bfa",
       "accent2": "#28f0ff"
     },
     {
-      "file": "projects-shipyard-cli.png",
-      "label": "CASE STUDY · 2023",
-      "headline": "Shipyard CLI",
-      "sub": "Zero-config preview deploys from your terminal",
+      "file": "projects-budgetbite-expense-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "BudgetBite Expense Tracker",
+      "sub": "A personal finance tracker with category breakdowns, monthly budgets, visual charts, and CSV export — all data stays in your browser.",
       "accent": "#34d399",
       "accent2": "#28f0ff"
     },
     {
-      "file": "projects-lumen-ui.png",
-      "label": "CASE STUDY · 2022",
-      "headline": "Lumen UI",
-      "sub": "An accessible, motion-aware component library",
+      "file": "projects-markview-markdown-preview.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "MarkView Markdown Preview",
+      "sub": "A real-time Markdown editor with live preview, syntax highlighting, word count, and export to HTML — runs entirely in the browser.",
       "accent": "#ffb347",
       "accent2": "#28f0ff"
     },
     {
-      "file": "projects-echo-notes.png",
-      "label": "CASE STUDY · 2024",
-      "headline": "Echo Notes",
-      "sub": "A field journal PWA for researchers with no signal",
+      "file": "projects-chroma-palette-color-palette-generator.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "Chroma palette Color Palette Generator",
+      "sub": "A color palette generator with harmonious schemes, contrast checking, CSS variable export, and color-blindness simulation.",
       "accent": "#f472b6",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-typeracer-typing-speed-test.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "TypeRacer Typing Speed Test",
+      "sub": "A typing speed test that measures WPM, accuracy, and consistency with detailed per-character analysis and historical tracking.",
+      "accent": "#38bdf8",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-readshelf-bookshelf-organizer.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "ReadShelf Bookshelf Organizer",
+      "sub": "A personal book tracking app with reading status, ratings, notes, and reading goal tracking — all stored locally in your browser.",
+      "accent": "#f97316",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-streakly-habit-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "Streakly Habit Tracker",
+      "sub": "A daily habit tracker with streak counting, calendar heatmap, and motivational stats — all stored privately in your browser.",
+      "accent": "#22c55e",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-nutrilog-calorie-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "NutriLog Calorie Tracker",
+      "sub": "A daily calorie and macronutrient tracker with meal logging, daily targets, and visual progress bars.",
+      "accent": "#e879f9",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-dreamtime-sleep-calculator.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "DreamTime Sleep Calculator",
+      "sub": "A sleep cycle calculator that determines optimal bedtime or wake-up time based on 90-minute sleep cycles.",
+      "accent": "#ff2d95",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-mindpad-daily-journal.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "MindPad Daily Journal",
+      "sub": "A private daily journal with mood tracking, gratitude logging, and search — all data stored locally in your browser.",
+      "accent": "#28f0ff",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-hydrotrack-water-intake-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "HydroTrack Water Intake Tracker",
+      "sub": "A daily water intake tracker with visual glass icons, daily goals, and hydration history — stored locally in your browser.",
+      "accent": "#a78bfa",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-vibecheck-mood-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "VibeCheck Mood Tracker",
+      "sub": "A daily mood tracker with visualizations, notes, and patterns — all stored privately in your browser.",
+      "accent": "#34d399",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-targetac-goal-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "TargetAc goal Tracker",
+      "sub": "A goal tracking app with progress bars, milestones, and deadline tracking — all stored locally in your browser.",
+      "accent": "#ffb347",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-splitease-expense-splitter.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "SplitEase Expense Splitter",
+      "sub": "A group expense splitter that calculates who owes whom after shared meals, trips, and activities — all data stays in your browser.",
+      "accent": "#f472b6",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-weekforge-weekly-planner.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "WeekForge Weekly Planner",
+      "sub": "A weekly planner with task management, priorities, and day organization — all stored locally in your browser.",
+      "accent": "#38bdf8",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "projects-bodylog-body-measurement-tracker.png",
+      "label": "CASE STUDY · 2025",
+      "headline": "BodyLog Body Measurement Tracker",
+      "sub": "A body measurement tracker with progress charts, history, and trend analysis — all stored locally in your browser.",
+      "accent": "#f97316",
       "accent2": "#28f0ff"
     },
     {
       "file": "skills.png",
       "label": "SKILLS & STACK",
       "headline": "Tools of the trade",
-      "sub": "React · TypeScript · Three.js · WebGL · Performance · Accessibility",
+      "sub": "Node.js · Express · MongoDB · React · Vite · Tailwind · Three.js · Linux",
       "accent": "#ffb347",
       "accent2": "#ff2d95"
     },
     {
       "file": "experience.png",
       "label": "EXPERIENCE",
-      "headline": "Six years in orbit",
-      "sub": "Frontend & creative engineering since 2019.",
+      "headline": "From Linux roots to production platforms",
+      "sub": "2025 — present · architecture, full-stack & motion.",
       "accent": "#28f0ff",
+      "accent2": "#ff2d95"
+    },
+    {
+      "file": "tools.png",
+      "label": "TOOLS",
+      "headline": "208 browser tools",
+      "sub": "Free, private, client-side utilities — no signup, no uploads.",
+      "accent": "#ffb347",
+      "accent2": "#28f0ff"
+    },
+    {
+      "file": "writing.png",
+      "label": "WRITING",
+      "headline": "155 technical guides",
+      "sub": "Architecture · backend · security · SEO · Linux · Termux.",
+      "accent": "#8b5cf6",
       "accent2": "#ff2d95"
     },
     {
       "file": "contact.png",
       "label": "CONTACT",
-      "headline": "Have a mission in mind?",
-      "sub": "hello@kabirmahmud.xyz",
+      "headline": "Have a project in mind?",
+      "sub": "talk@kabirmahmud.xyz",
       "accent": "#ff2d95",
       "accent2": "#28f0ff"
     }
@@ -117,11 +243,13 @@
   "brand": "KABIR.MAHMUD",
   "initials": "KM",
   "titles": {
-    "home": "Kabir Mahmud — Creative Developer",
+    "home": "Kabir Mahmud — Software Architect & Full-Stack Engineer",
     "about": "About — Kabir Mahmud",
     "projects": "Projects — Kabir Mahmud",
     "skills": "Skills & Stack — Kabir Mahmud",
     "experience": "Experience — Kabir Mahmud",
+    "tools": "Free Browser Tools — Kabir Mahmud",
+    "writing": "Writing — Kabir Mahmud",
     "contact": "Contact — Kabir Mahmud"
   },
   "aboutEyebrow": "Planet 01 · Biosphere"

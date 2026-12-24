@@ -39,8 +39,8 @@ export default function Projects() {
             Selected <span className="grad">work</span>
           </h1>
           <p className="lead page-head__intro">
-            Six builds that span real-time 3D, realtime data, developer tooling and offline-first apps. Every project
-            has its own moon in the sky behind this page — open one to fly to it.
+            Shipped builds that span full-stack platforms, privacy-first browser tools, publishing systems and
+            interactive web apps. Every project has its own moon in the sky behind this page — open one to fly to it.
           </p>
           <p className="filter-note">
             <span>
@@ -49,8 +49,8 @@ export default function Projects() {
             <span>
               <strong>{String(featuredCount).padStart(2, "0")}</strong> featured
             </span>
-            <span>2022 — 2025</span>
-            <span>Solo &amp; team builds</span>
+            <span>2025 — 2026</span>
+            <span>Client-side &amp; full-stack</span>
           </p>
         </header>
 

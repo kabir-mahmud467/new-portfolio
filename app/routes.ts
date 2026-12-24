@@ -8,6 +8,8 @@ export default [
   route("projects/:slug", "routes/project.tsx"),
   route("skills", "routes/skills.tsx"),
   route("experience", "routes/experience.tsx"),
+  route("tools", "routes/tools.tsx"),
+  route("writing", "routes/writing.tsx"),
   route("contact", "routes/contact.tsx"),
   route("terminal", "routes/terminal.tsx"),
   route("*", "routes/not-found.tsx"),

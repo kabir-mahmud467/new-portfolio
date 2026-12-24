@@ -21,7 +21,7 @@ export default function ExperiencePage() {
         <header className="page-head">
           <p className="eyebrow">{pages.experience.eyebrow}</p>
           <h1 className="title-xl page-head__title">
-            Six years in <span className="grad">orbit</span>
+            From Linux roots to <span className="grad">production platforms</span>
           </h1>
           <p className="lead page-head__intro">{pages.experience.intro}</p>
         </header>

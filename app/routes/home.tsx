@@ -20,6 +20,8 @@ const ORB_COLORS: Record<string, string> = {
   projects: "#5f8cff",
   skills: "#8b5cf6",
   experience: "#28f0ff",
+  tools: "#ffb347",
+  writing: "#c4b5fd",
   contact: "#3ef2a5",
 };
 

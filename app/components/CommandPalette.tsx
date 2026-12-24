@@ -27,6 +27,8 @@ const ROUTE_HINTS: Record<string, string> = {
   "/projects": "Ringed giant · case studies and moons",
   "/skills": "Crystal world · tools of the trade",
   "/experience": "Ocean world · orbit log and roles",
+  "/tools": "Public workshop · 208 free browser tools",
+  "/writing": "Long-form archive · 155 technical guides",
   "/contact": "Relay world · send a signal",
 };
 
@@ -72,6 +74,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         glyph: "✉",
         href: `mailto:${profile.email}`,
         keywords: "contact mail hire",
+      },
+      {
+        id: "link:tools-site",
+        group: "Links",
+        title: "Open the toolbox",
+        hint: "tools.kabirmahmud.xyz · 208 browser tools",
+        glyph: "⚒",
+        to: "/tools",
+        keywords: "tools utilities free browser",
       },
       ...profile.socials.map((social) => ({
         id: `link:${social.label}`,

@@ -18,7 +18,7 @@ import { requestPalette } from "~/lib/terminalBus";
 type LineKind = "in" | "out" | "dim" | "ok" | "err" | "accent" | "head";
 type Line = { id: number; kind: LineKind; text: string };
 
-const ROUTES = ["/", "/about", "/projects", "/skills", "/experience", "/contact", "/terminal"];
+const ROUTES = ["/", "/about", "/projects", "/skills", "/experience", "/tools", "/writing", "/contact", "/terminal"];
 const COMMANDS = [
   "help", "ls", "open", "fly", "cd", "cat", "scan", "explore", "palette", "whoami", "neofetch", "socials",
   "clear", "exit", "pwd", "echo", "date", "sudo",
@@ -296,7 +296,7 @@ export function Terminal({ onClose }: { onClose: () => void }) {
           const info = [
             `${"host".padEnd(10)} ${profile.name} @ portfolio`,
             `${"role".padEnd(10)} ${profile.role}`,
-            `${"uptime".padEnd(10)} 6+ years shipping`,
+            `${"uptime".padEnd(10)} 4+ years building platforms`,
             `${"shell".padEnd(10)} react-router 7 · ssr:false · prerendered`,
             `${"de".padEnd(10)} three.js + custom css`,
             `${"location".padEnd(10)} ${profile.location}`,

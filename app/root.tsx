@@ -17,6 +17,7 @@ import { Footer } from "~/components/Footer";
 import { Terminal } from "~/components/Terminal";
 import { PlanetLabels } from "~/components/PlanetLabels";
 import { ScannerHUD } from "~/components/ScannerHUD";
+import { HomeBrief } from "~/components/HomeBrief";
 import { CommandPalette } from "~/components/CommandPalette";
 import { profile } from "~/data/content";
 import { claimBadgeAnnouncement, markVisited } from "~/lib/explored";
@@ -270,6 +271,7 @@ function SiteShell() {
       {isHome && galaxyOn && mounted ? (
         <ScannerHUD disabled={terminalOpen || paletteOpen} />
       ) : null}
+      {isHome ? <HomeBrief disabled={terminalOpen || paletteOpen} /> : null}
 
       {reducedMotion && mounted && !galaxyOn ? (
         <button type="button" className="enable-3d" onClick={() => setForce3d(true)}>

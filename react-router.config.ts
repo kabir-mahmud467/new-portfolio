@@ -14,6 +14,8 @@ export default {
     ...projectSlugs.map((slug) => `/projects/${slug}`),
     "/skills",
     "/experience",
+    "/tools",
+    "/writing",
     "/contact",
     "/terminal",
   ],

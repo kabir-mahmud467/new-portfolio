@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /terminal
 
-Sitemap: https://kabirmahmud.xyz/sitemap.xml
+Sitemap: https://www.kabirmahmud.xyz/sitemap.xml

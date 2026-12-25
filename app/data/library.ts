@@ -17,112 +17,112 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Word Counter",
-        "href": "/tools/word-counter.html",
+        "href": "/tools/word-counter",
         "icon": "fas fa-calculator"
       },
       {
         "name": "Case Converter",
-        "href": "/tools/case-converter.html",
+        "href": "/tools/case-converter",
         "icon": "fas fa-text-height"
       },
       {
         "name": "Character Counter",
-        "href": "/tools/character-counter.html",
+        "href": "/tools/character-counter",
         "icon": "fas fa-chart-simple"
       },
       {
         "name": "Lorem Ipsum Generator",
-        "href": "/tools/text-generator.html",
+        "href": "/tools/text-generator",
         "icon": "fas fa-paragraph"
       },
       {
         "name": "Text Diff Checker",
-        "href": "/tools/text-diff-checker.html",
+        "href": "/tools/text-diff-checker",
         "icon": "fas fa-not-equal"
       },
       {
         "name": "Text Repeater",
-        "href": "/tools/text-repeater.html",
+        "href": "/tools/text-repeater",
         "icon": "fas fa-repeat"
       },
       {
         "name": "Line Counter",
-        "href": "/tools/line-counter.html",
+        "href": "/tools/line-counter",
         "icon": "fas fa-list-ol"
       },
       {
         "name": "Slug Generator",
-        "href": "/tools/slug-generator.html",
+        "href": "/tools/slug-generator",
         "icon": "fas fa-tag"
       },
       {
         "name": "Reverse Text",
-        "href": "/tools/reverse-text.html",
+        "href": "/tools/reverse-text",
         "icon": "fas fa-arrows-alt-h"
       },
       {
         "name": "Random Word Generator",
-        "href": "/tools/random-word-generator.html",
+        "href": "/tools/random-word-generator",
         "icon": "fas fa-random"
       },
       {
         "name": "Text Sorter",
-        "href": "/tools/text-sorter.html",
+        "href": "/tools/text-sorter",
         "icon": "fas fa-sort"
       },
       {
         "name": "Text Deduplicator",
-        "href": "/tools/text-deduplicate.html",
+        "href": "/tools/text-deduplicate",
         "icon": "fas fa-copy"
       },
       {
         "name": "Find and Replace",
-        "href": "/tools/find-replace.html",
+        "href": "/tools/find-replace",
         "icon": "fas fa-search-plus"
       },
       {
         "name": "Text to ASCII",
-        "href": "/tools/text-to-ascii.html",
+        "href": "/tools/text-to-ascii",
         "icon": "fas fa-font"
       },
       {
         "name": "Palindrome Checker",
-        "href": "/tools/palindrome-checker.html",
+        "href": "/tools/palindrome-checker",
         "icon": "fas fa-arrows-alt-h"
       },
       {
         "name": "NATO Phonetic",
-        "href": "/tools/nato-phonetic.html",
+        "href": "/tools/nato-phonetic",
         "icon": "fas fa-microphone"
       },
       {
         "name": "Braille Converter",
-        "href": "/tools/braille-converter.html",
+        "href": "/tools/braille-converter",
         "icon": "fas fa-blind"
       },
       {
         "name": "Zalgo Text",
-        "href": "/tools/zalgo-text.html",
+        "href": "/tools/zalgo-text",
         "icon": "fas fa-dizzy"
       },
       {
         "name": "Small Caps",
-        "href": "/tools/small-caps.html",
+        "href": "/tools/small-caps",
         "icon": "fas fa-text-height"
       },
       {
         "name": "Pig Latin",
-        "href": "/tools/pig-latin.html",
+        "href": "/tools/pig-latin",
         "icon": "fas fa-language"
       },
       {
         "name": "Leet Speak",
-        "href": "/tools/leet-speak.html",
+        "href": "/tools/leet-speak",
         "icon": "fas fa-bolt"
       },
       {
         "name": "ASCII Art Text",
-        "href": "/tools/ascii-art-text.html",
+        "href": "/tools/ascii-art-text",
         "icon": "fas fa-font"
       }
     ]
@@ -133,182 +133,182 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "JSON Formatter",
-        "href": "/tools/json-formatter.html",
+        "href": "/tools/json-formatter",
         "icon": "fas fa-code"
       },
       {
         "name": "HTML Preview",
-        "href": "/tools/html-preview.html",
+        "href": "/tools/html-preview",
         "icon": "fab fa-html5"
       },
       {
         "name": "Markdown Editor",
-        "href": "/tools/markdown-editor.html",
+        "href": "/tools/markdown-editor",
         "icon": "fab fa-markdown"
       },
       {
         "name": "Regex Tester",
-        "href": "/tools/regex-tester.html",
+        "href": "/tools/regex-tester",
         "icon": "fas fa-code"
       },
       {
         "name": "SQL Formatter",
-        "href": "/tools/sql-formatter.html",
+        "href": "/tools/sql-formatter",
         "icon": "fas fa-database"
       },
       {
         "name": "YAML to JSON",
-        "href": "/tools/yaml-to-json.html",
+        "href": "/tools/yaml-to-json",
         "icon": "fas fa-exchange-alt"
       },
       {
         "name": "Base64 Encoder",
-        "href": "/tools/base64-encoder.html",
+        "href": "/tools/base64-encoder",
         "icon": "fas fa-lock"
       },
       {
         "name": "UUID Generator",
-        "href": "/tools/uuid-generator.html",
+        "href": "/tools/uuid-generator",
         "icon": "fas fa-fingerprint"
       },
       {
         "name": "Binary Converter",
-        "href": "/tools/binary-converter.html",
+        "href": "/tools/binary-converter",
         "icon": "fas fa-arrows-rotate"
       },
       {
         "name": "HTML Encoder",
-        "href": "/tools/html-encoder.html",
+        "href": "/tools/html-encoder",
         "icon": "fas fa-angle-left"
       },
       {
         "name": "URL Encoder",
-        "href": "/tools/url-encoder.html",
+        "href": "/tools/url-encoder",
         "icon": "fas fa-link"
       },
       {
         "name": "JSON to XML",
-        "href": "/tools/json-to-xml.html",
+        "href": "/tools/json-to-xml",
         "icon": "fas fa-exchange-alt"
       },
       {
         "name": "XML to JSON",
-        "href": "/tools/xml-to-json.html",
+        "href": "/tools/xml-to-json",
         "icon": "fas fa-exchange-alt"
       },
       {
         "name": "CSS Inliner",
-        "href": "/tools/css-inline.html",
+        "href": "/tools/css-inline",
         "icon": "fas fa-paint-brush"
       },
       {
         "name": "Markdown to Text",
-        "href": "/tools/markdown-to-text.html",
+        "href": "/tools/markdown-to-text",
         "icon": "fas fa-file-alt"
       },
       {
         "name": "HTML Table Generator",
-        "href": "/tools/html-table-generator.html",
+        "href": "/tools/html-table-generator",
         "icon": "fas fa-table"
       },
       {
         "name": "INI to JSON",
-        "href": "/tools/ini-to-json.html",
+        "href": "/tools/ini-to-json",
         "icon": "fas fa-exchange-alt"
       },
       {
         "name": "JSON to INI",
-        "href": "/tools/json-to-ini.html",
+        "href": "/tools/json-to-ini",
         "icon": "fas fa-exchange-alt"
       },
       {
         "name": "JSON Sorter",
-        "href": "/tools/json-sorter.html",
+        "href": "/tools/json-sorter",
         "icon": "fas fa-sort"
       },
       {
         "name": "HTML Stripper",
-        "href": "/tools/html-stripper.html",
+        "href": "/tools/html-stripper",
         "icon": "fas fa-tag"
       },
       {
         "name": "XML Minifier",
-        "href": "/tools/xml-minifier.html",
+        "href": "/tools/xml-minifier",
         "icon": "fas fa-compress"
       },
       {
         "name": "CSS Validator",
-        "href": "/tools/css-validator.html",
+        "href": "/tools/css-validator",
         "icon": "fas fa-check-double"
       },
       {
         "name": "JS Validator",
-        "href": "/tools/js-validator.html",
+        "href": "/tools/js-validator",
         "icon": "fas fa-check-circle"
       },
       {
         "name": "Link Preview Generator",
-        "href": "/tools/link-preview-generator.html",
+        "href": "/tools/link-preview-generator",
         "icon": "fas fa-link"
       },
       {
         "name": "Base64 Decoder",
-        "href": "/tools/base64-decoder.html",
+        "href": "/tools/base64-decoder",
         "icon": "fas fa-lock"
       },
       {
         "name": "Code Beautifier",
-        "href": "/tools/code-beautifier.html",
+        "href": "/tools/code-beautifier",
         "icon": "fas fa-wand-magic-sparkles"
       },
       {
         "name": "Code Diff Checker",
-        "href": "/tools/code-diff-checker.html",
+        "href": "/tools/code-diff-checker",
         "icon": "fas fa-code-compare"
       },
       {
         "name": "CSS Minifier",
-        "href": "/tools/css-minifier.html",
+        "href": "/tools/css-minifier",
         "icon": "fas fa-compress"
       },
       {
         "name": "CSS to SCSS",
-        "href": "/tools/css-to-scss.html",
+        "href": "/tools/css-to-scss",
         "icon": "fas fa-arrow-right-arrow-left"
       },
       {
         "name": "HTML Minifier",
-        "href": "/tools/html-minifier.html",
+        "href": "/tools/html-minifier",
         "icon": "fas fa-compress"
       },
       {
         "name": "JS Minifier",
-        "href": "/tools/js-minifier.html",
+        "href": "/tools/js-minifier",
         "icon": "fas fa-compress"
       },
       {
         "name": "JS Obfuscator",
-        "href": "/tools/js-obfuscator.html",
+        "href": "/tools/js-obfuscator",
         "icon": "fas fa-eye-slash"
       },
       {
         "name": "JSON Validator",
-        "href": "/tools/json-validator.html",
+        "href": "/tools/json-validator",
         "icon": "fas fa-check-circle"
       },
       {
         "name": "Timestamp Converter",
-        "href": "/tools/timestamp-converter.html",
+        "href": "/tools/timestamp-converter",
         "icon": "fas fa-clock"
       },
       {
         "name": "URL Parser",
-        "href": "/tools/url-parser.html",
+        "href": "/tools/url-parser",
         "icon": "fas fa-link"
       },
       {
         "name": "XML Formatter",
-        "href": "/tools/xml-formatter.html",
+        "href": "/tools/xml-formatter",
         "icon": "fas fa-code"
       }
     ]
@@ -319,67 +319,67 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Color Picker",
-        "href": "/tools/color-picker.html",
+        "href": "/tools/color-picker",
         "icon": "fas fa-palette"
       },
       {
         "name": "CSS Gradient Generator",
-        "href": "/tools/css-gradient-generator.html",
+        "href": "/tools/css-gradient-generator",
         "icon": "fas fa-fill-drip"
       },
       {
         "name": "CSS Box Shadow Generator",
-        "href": "/tools/css-box-shadow-generator.html",
+        "href": "/tools/css-box-shadow-generator",
         "icon": "fas fa-cube"
       },
       {
         "name": "Color Contrast Checker",
-        "href": "/tools/color-contrast-checker.html",
+        "href": "/tools/color-contrast-checker",
         "icon": "fas fa-eye"
       },
       {
         "name": "Aspect Ratio Calculator",
-        "href": "/tools/aspect-ratio-calculator.html",
+        "href": "/tools/aspect-ratio-calculator",
         "icon": "fas fa-expand"
       },
       {
         "name": "Image to Base64",
-        "href": "/tools/image-to-base64.html",
+        "href": "/tools/image-to-base64",
         "icon": "fas fa-image"
       },
       {
         "name": "Color Palette Generator",
-        "href": "/tools/color-palette.html",
+        "href": "/tools/color-palette",
         "icon": "fas fa-swatchbook"
       },
       {
         "name": "Color Scheme Generator",
-        "href": "/tools/color-scheme-generator.html",
+        "href": "/tools/color-scheme-generator",
         "icon": "fas fa-palette"
       },
       {
         "name": "Color Converter",
-        "href": "/tools/color-converter.html",
+        "href": "/tools/color-converter",
         "icon": "fas fa-palette"
       },
       {
         "name": "Gradient Preview",
-        "href": "/tools/gradient-preview.html",
+        "href": "/tools/gradient-preview",
         "icon": "fas fa-palette"
       },
       {
         "name": "Font Preview",
-        "href": "/tools/font-preview.html",
+        "href": "/tools/font-preview",
         "icon": "fas fa-text-height"
       },
       {
         "name": "Palette from Image",
-        "href": "/tools/color-palette-from-image.html",
+        "href": "/tools/color-palette-from-image",
         "icon": "fas fa-image"
       },
       {
         "name": "Hex to RGB Converter",
-        "href": "/tools/color-hex-to-rgb.html",
+        "href": "/tools/color-hex-to-rgb",
         "icon": "fas fa-palette"
       }
     ]
@@ -390,37 +390,37 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Password Generator",
-        "href": "/tools/password-generator.html",
+        "href": "/tools/password-generator",
         "icon": "fas fa-key"
       },
       {
         "name": "Hash Generator",
-        "href": "/tools/hash-generator.html",
+        "href": "/tools/hash-generator",
         "icon": "fas fa-hashtag"
       },
       {
         "name": "Password Strength Checker",
-        "href": "/tools/password-strength-checker.html",
+        "href": "/tools/password-strength-checker",
         "icon": "fas fa-shield"
       },
       {
         "name": "API Key Generator",
-        "href": "/tools/api-key-generator.html",
+        "href": "/tools/api-key-generator",
         "icon": "fas fa-lock"
       },
       {
         "name": "SSL Certificate Checker",
-        "href": "/tools/ssl-checker.html",
+        "href": "/tools/ssl-checker",
         "icon": "fas fa-lock"
       },
       {
         "name": "Password Analyzer",
-        "href": "/tools/password-analyzer.html",
+        "href": "/tools/password-analyzer",
         "icon": "fas fa-shield-alt"
       },
       {
         "name": "Meta Tag Analyzer",
-        "href": "/tools/meta-tag-analyzer.html",
+        "href": "/tools/meta-tag-analyzer",
         "icon": "fas fa-tags"
       }
     ]
@@ -431,117 +431,117 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Age Calculator",
-        "href": "/tools/age-calculator.html",
+        "href": "/tools/age-calculator",
         "icon": "fas fa-cake-candles"
       },
       {
         "name": "BMI Calculator",
-        "href": "/tools/bmi-calculator.html",
+        "href": "/tools/bmi-calculator",
         "icon": "fas fa-weight"
       },
       {
         "name": "Percentage Calculator",
-        "href": "/tools/percentage-calculator.html",
+        "href": "/tools/percentage-calculator",
         "icon": "fas fa-percent"
       },
       {
         "name": "Tip Calculator",
-        "href": "/tools/tip-calculator.html",
+        "href": "/tools/tip-calculator",
         "icon": "fas fa-receipt"
       },
       {
         "name": "Random Number Generator",
-        "href": "/tools/random-number-generator.html",
+        "href": "/tools/random-number-generator",
         "icon": "fas fa-dice"
       },
       {
         "name": "Unit Converter",
-        "href": "/tools/unit-converter.html",
+        "href": "/tools/unit-converter",
         "icon": "fas fa-weight-scale"
       },
       {
         "name": "File Size Converter",
-        "href": "/tools/file-size-converter.html",
+        "href": "/tools/file-size-converter",
         "icon": "fas fa-hard-drive"
       },
       {
         "name": "Number to Words",
-        "href": "/tools/number-to-words.html",
+        "href": "/tools/number-to-words",
         "icon": "fas fa-language"
       },
       {
         "name": "Roman Numeral Converter",
-        "href": "/tools/roman-numeral-converter.html",
+        "href": "/tools/roman-numeral-converter",
         "icon": "fas fa-monument"
       },
       {
         "name": "Mortgage Calculator",
-        "href": "/tools/mortgage-calculator.html",
+        "href": "/tools/mortgage-calculator",
         "icon": "fas fa-home"
       },
       {
         "name": "Loan Calculator",
-        "href": "/tools/loan-calculator.html",
+        "href": "/tools/loan-calculator",
         "icon": "fas fa-coins"
       },
       {
         "name": "Compound Interest Calculator",
-        "href": "/tools/compound-interest-calculator.html",
+        "href": "/tools/compound-interest-calculator",
         "icon": "fas fa-chart-line"
       },
       {
         "name": "Discount Calculator",
-        "href": "/tools/discount-calculator.html",
+        "href": "/tools/discount-calculator",
         "icon": "fas fa-tags"
       },
       {
         "name": "Fuel Cost Calculator",
-        "href": "/tools/fuel-cost-calculator.html",
+        "href": "/tools/fuel-cost-calculator",
         "icon": "fas fa-gas-pump"
       },
       {
         "name": "GPA Calculator",
-        "href": "/tools/gpa-calculator.html",
+        "href": "/tools/gpa-calculator",
         "icon": "fas fa-graduation-cap"
       },
       {
         "name": "VAT Calculator",
-        "href": "/tools/vat-calculator.html",
+        "href": "/tools/vat-calculator",
         "icon": "fas fa-receipt"
       },
       {
         "name": "Salary Converter",
-        "href": "/tools/salary-converter.html",
+        "href": "/tools/salary-converter",
         "icon": "fas fa-money-bill-wave"
       },
       {
         "name": "Pace Calculator",
-        "href": "/tools/pace-calculator.html",
+        "href": "/tools/pace-calculator",
         "icon": "fas fa-person-running"
       },
       {
         "name": "Calorie Calculator",
-        "href": "/tools/calorie-calculator.html",
+        "href": "/tools/calorie-calculator",
         "icon": "fas fa-fire"
       },
       {
         "name": "Currency Converter",
-        "href": "/tools/currency-converter.html",
+        "href": "/tools/currency-converter",
         "icon": "fas fa-dollar-sign"
       },
       {
         "name": "Tip Splitter",
-        "href": "/tools/tip-splitter.html",
+        "href": "/tools/tip-splitter",
         "icon": "fas fa-people-arrows"
       },
       {
         "name": "Time Duration Calculator",
-        "href": "/tools/time-duration-calculator.html",
+        "href": "/tools/time-duration-calculator",
         "icon": "fas fa-hourglass"
       },
       {
         "name": "Number System Converter",
-        "href": "/tools/number-system-converter.html",
+        "href": "/tools/number-system-converter",
         "icon": "fas fa-arrows-rotate"
       }
     ]
@@ -552,67 +552,67 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "PDF Merger",
-        "href": "/tools/pdf-merger.html",
+        "href": "/tools/pdf-merger",
         "icon": "fas fa-file-pdf"
       },
       {
         "name": "PDF Splitter",
-        "href": "/tools/pdf-splitter.html",
+        "href": "/tools/pdf-splitter",
         "icon": "fas fa-scissors"
       },
       {
         "name": "PDF to Text",
-        "href": "/tools/pdf-to-text.html",
+        "href": "/tools/pdf-to-text",
         "icon": "fas fa-file-lines"
       },
       {
         "name": "PDF Metadata",
-        "href": "/tools/pdf-metadata.html",
+        "href": "/tools/pdf-metadata",
         "icon": "fas fa-info-circle"
       },
       {
         "name": "PDF Compressor",
-        "href": "/tools/pdf-compressor.html",
+        "href": "/tools/pdf-compressor",
         "icon": "fas fa-compress"
       },
       {
         "name": "PDF to Word",
-        "href": "/tools/pdf-to-word.html",
+        "href": "/tools/pdf-to-word",
         "icon": "fas fa-file-word"
       },
       {
         "name": "PDF to JPG",
-        "href": "/tools/pdf-to-jpg.html",
+        "href": "/tools/pdf-to-jpg",
         "icon": "fas fa-file-image"
       },
       {
         "name": "PDF to PNG",
-        "href": "/tools/pdf-to-png.html",
+        "href": "/tools/pdf-to-png",
         "icon": "fas fa-file-image"
       },
       {
         "name": "PDF Editor",
-        "href": "/tools/pdf-editor.html",
+        "href": "/tools/pdf-editor",
         "icon": "fas fa-edit"
       },
       {
         "name": "PDF Rotator",
-        "href": "/tools/pdf-rotator.html",
+        "href": "/tools/pdf-rotator",
         "icon": "fas fa-rotate-right"
       },
       {
         "name": "PDF Unlocker",
-        "href": "/tools/pdf-unlocker.html",
+        "href": "/tools/pdf-unlocker",
         "icon": "fas fa-unlock"
       },
       {
         "name": "PDF Protector",
-        "href": "/tools/pdf-protector.html",
+        "href": "/tools/pdf-protector",
         "icon": "fas fa-lock"
       },
       {
         "name": "PDF Signature",
-        "href": "/tools/pdf-signature.html",
+        "href": "/tools/pdf-signature",
         "icon": "fas fa-pen"
       }
     ]
@@ -623,62 +623,62 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Image Resizer",
-        "href": "/tools/image-resizer.html",
+        "href": "/tools/image-resizer",
         "icon": "fas fa-expand-arrows-alt"
       },
       {
         "name": "Image Converter",
-        "href": "/tools/image-converter.html",
+        "href": "/tools/image-converter",
         "icon": "fas fa-exchange-alt"
       },
       {
         "name": "Image Filters",
-        "href": "/tools/image-filter.html",
+        "href": "/tools/image-filter",
         "icon": "fas fa-wand-magic-sparkles"
       },
       {
         "name": "Image Compressor",
-        "href": "/tools/image-compressor.html",
+        "href": "/tools/image-compressor",
         "icon": "fas fa-compress"
       },
       {
         "name": "Image Cropper",
-        "href": "/tools/image-cropper.html",
+        "href": "/tools/image-cropper",
         "icon": "fas fa-crop"
       },
       {
         "name": "Image to PNG",
-        "href": "/tools/image-to-png.html",
+        "href": "/tools/image-to-png",
         "icon": "fas fa-file-image"
       },
       {
         "name": "Image to JPG",
-        "href": "/tools/image-to-jpg.html",
+        "href": "/tools/image-to-jpg",
         "icon": "fas fa-file-image"
       },
       {
         "name": "Image to WebP",
-        "href": "/tools/image-to-webp.html",
+        "href": "/tools/image-to-webp",
         "icon": "fas fa-file-image"
       },
       {
         "name": "Image to SVG",
-        "href": "/tools/image-to-svg.html",
+        "href": "/tools/image-to-svg",
         "icon": "fas fa-file-image"
       },
       {
         "name": "Image to PDF",
-        "href": "/tools/image-to-pdf.html",
+        "href": "/tools/image-to-pdf",
         "icon": "fas fa-file-pdf"
       },
       {
         "name": "Image Blur",
-        "href": "/tools/image-blur.html",
+        "href": "/tools/image-blur",
         "icon": "fas fa-eye-slash"
       },
       {
         "name": "Image Watermark",
-        "href": "/tools/image-watermark.html",
+        "href": "/tools/image-watermark",
         "icon": "fas fa-copyright"
       }
     ]
@@ -689,32 +689,32 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Keyword Density Checker",
-        "href": "/tools/keyword-density-checker.html",
+        "href": "/tools/keyword-density-checker",
         "icon": "fas fa-key"
       },
       {
         "name": "SEO Meta Generator",
-        "href": "/tools/seo-meta-generator.html",
+        "href": "/tools/seo-meta-generator",
         "icon": "fas fa-tags"
       },
       {
         "name": "Robots.txt Generator",
-        "href": "/tools/robots-txt-generator.html",
+        "href": "/tools/robots-txt-generator",
         "icon": "fas fa-robot"
       },
       {
         "name": "Sitemap Generator",
-        "href": "/tools/sitemap-generator.html",
+        "href": "/tools/sitemap-generator",
         "icon": "fas fa-sitemap"
       },
       {
         "name": "Schema Markup Generator",
-        "href": "/tools/schema-markup-generator.html",
+        "href": "/tools/schema-markup-generator",
         "icon": "fas fa-code"
       },
       {
         "name": "SEO Audit Tool",
-        "href": "/tools/seo-audit-tool.html",
+        "href": "/tools/seo-audit-tool",
         "icon": "fas fa-clipboard-check"
       }
     ]
@@ -725,62 +725,62 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "Browser Info",
-        "href": "/tools/browser-info.html",
+        "href": "/tools/browser-info",
         "icon": "fas fa-globe"
       },
       {
         "name": "Email Extractor",
-        "href": "/tools/email-extractor.html",
+        "href": "/tools/email-extractor",
         "icon": "fas fa-envelope"
       },
       {
         "name": "Phone Extractor",
-        "href": "/tools/phone-extractor.html",
+        "href": "/tools/phone-extractor",
         "icon": "fas fa-phone"
       },
       {
         "name": "URL Extractor",
-        "href": "/tools/url-extractor.html",
+        "href": "/tools/url-extractor",
         "icon": "fas fa-link"
       },
       {
         "name": "HTTP Status Codes",
-        "href": "/tools/http-status-codes.html",
+        "href": "/tools/http-status-codes",
         "icon": "fas fa-code"
       },
       {
         "name": "Port Lookup",
-        "href": "/tools/port-lookup.html",
+        "href": "/tools/port-lookup",
         "icon": "fas fa-plug"
       },
       {
         "name": "MIME Type Lookup",
-        "href": "/tools/mime-type-lookup.html",
+        "href": "/tools/mime-type-lookup",
         "icon": "fas fa-file-code"
       },
       {
         "name": "IP Subnet Calculator",
-        "href": "/tools/ip-subnet-calculator.html",
+        "href": "/tools/ip-subnet-calculator",
         "icon": "fas fa-network-wired"
       },
       {
         "name": "MAC Address Generator",
-        "href": "/tools/mac-address-generator.html",
+        "href": "/tools/mac-address-generator",
         "icon": "fas fa-network-wired"
       },
       {
         "name": "DNS Lookup",
-        "href": "/tools/dns-lookup.html",
+        "href": "/tools/dns-lookup",
         "icon": "fas fa-network-wired"
       },
       {
         "name": "HTTP Headers Checker",
-        "href": "/tools/http-headers.html",
+        "href": "/tools/http-headers",
         "icon": "fas fa-server"
       },
       {
         "name": "IP Calculator",
-        "href": "/tools/ip-calculator.html",
+        "href": "/tools/ip-calculator",
         "icon": "fas fa-network-wired"
       }
     ]
@@ -791,32 +791,32 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "CSV Viewer",
-        "href": "/tools/csv-viewer.html",
+        "href": "/tools/csv-viewer",
         "icon": "fas fa-table"
       },
       {
         "name": "CSV to JSON",
-        "href": "/tools/csv-to-json.html",
+        "href": "/tools/csv-to-json",
         "icon": "fas fa-file-csv"
       },
       {
         "name": "JSON to CSV",
-        "href": "/tools/json-to-csv.html",
+        "href": "/tools/json-to-csv",
         "icon": "fas fa-file-code"
       },
       {
         "name": "Excel to CSV",
-        "href": "/tools/excel-to-csv.html",
+        "href": "/tools/excel-to-csv",
         "icon": "fas fa-file-excel"
       },
       {
         "name": "TSV to JSON",
-        "href": "/tools/tsv-to-json.html",
+        "href": "/tools/tsv-to-json",
         "icon": "fas fa-file-csv"
       },
       {
         "name": "JSON to TSV",
-        "href": "/tools/json-to-tsv.html",
+        "href": "/tools/json-to-tsv",
         "icon": "fas fa-file-code"
       }
     ]
@@ -827,52 +827,52 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "DOCX to Text",
-        "href": "/tools/docx-to-text.html",
+        "href": "/tools/docx-to-text",
         "icon": "fas fa-file-word"
       },
       {
         "name": "Text to PDF",
-        "href": "/tools/text-to-pdf.html",
+        "href": "/tools/text-to-pdf",
         "icon": "fas fa-file-export"
       },
       {
         "name": "Word to PDF",
-        "href": "/tools/word-to-pdf.html",
+        "href": "/tools/word-to-pdf",
         "icon": "fas fa-file-word"
       },
       {
         "name": "Word to Text",
-        "href": "/tools/word-to-text.html",
+        "href": "/tools/word-to-text",
         "icon": "fas fa-file-lines"
       },
       {
         "name": "Word to HTML",
-        "href": "/tools/word-to-html.html",
+        "href": "/tools/word-to-html",
         "icon": "fas fa-file-code"
       },
       {
         "name": "Text to Word",
-        "href": "/tools/text-to-word.html",
+        "href": "/tools/text-to-word",
         "icon": "fas fa-file-word"
       },
       {
         "name": "HTML to Text",
-        "href": "/tools/html-to-text.html",
+        "href": "/tools/html-to-text",
         "icon": "fas fa-file-lines"
       },
       {
         "name": "Markdown to HTML",
-        "href": "/tools/markdown-to-html.html",
+        "href": "/tools/markdown-to-html",
         "icon": "fab fa-markdown"
       },
       {
         "name": "CSV to Excel",
-        "href": "/tools/csv-to-excel.html",
+        "href": "/tools/csv-to-excel",
         "icon": "fas fa-file-excel"
       },
       {
         "name": "Document Comparator",
-        "href": "/tools/document-comparator.html",
+        "href": "/tools/document-comparator",
         "icon": "fas fa-not-equal"
       }
     ]
@@ -883,242 +883,242 @@ export const toolCategories: ToolCategory[] = [
     "tools": [
       {
         "name": "QR Code Generator",
-        "href": "/tools/qr-code-generator.html",
+        "href": "/tools/qr-code-generator",
         "icon": "fas fa-qrcode"
       },
       {
         "name": "Time Zone Converter",
-        "href": "/tools/time-zone-converter.html",
+        "href": "/tools/time-zone-converter",
         "icon": "fas fa-globe"
       },
       {
         "name": "List Randomizer",
-        "href": "/tools/list-randomizer.html",
+        "href": "/tools/list-randomizer",
         "icon": "fas fa-shuffle"
       },
       {
         "name": "Emoji Picker",
-        "href": "/tools/emoji-picker.html",
+        "href": "/tools/emoji-picker",
         "icon": "far fa-smile"
       },
       {
         "name": "Morse Code Converter",
-        "href": "/tools/morse-code-converter.html",
+        "href": "/tools/morse-code-converter",
         "icon": "fas fa-circle"
       },
       {
         "name": "Barcode Generator",
-        "href": "/tools/barcode-generator.html",
+        "href": "/tools/barcode-generator",
         "icon": "fas fa-barcode"
       },
       {
         "name": "Adsense Approval Checker",
-        "href": "/tools/adsense-checker.html",
+        "href": "/tools/adsense-checker",
         "icon": "fas fa-dollar-sign"
       },
       {
         "name": "Website Status Checker",
-        "href": "/tools/website-status-checker.html",
+        "href": "/tools/website-status-checker",
         "icon": "fas fa-globe"
       },
       {
         "name": "Open Graph Preview",
-        "href": "/tools/og-preview.html",
+        "href": "/tools/og-preview",
         "icon": "fas fa-share-nodes"
       },
       {
         "name": "Color Name Finder",
-        "href": "/tools/color-name-finder.html",
+        "href": "/tools/color-name-finder",
         "icon": "fas fa-palette"
       },
       {
         "name": "Emoji to Text",
-        "href": "/tools/emoji-to-text.html",
+        "href": "/tools/emoji-to-text",
         "icon": "far fa-smile"
       },
       {
         "name": "Text to Speech",
-        "href": "/tools/text-to-speech.html",
+        "href": "/tools/text-to-speech",
         "icon": "fas fa-volume-high"
       },
       {
         "name": "Coin Flip",
-        "href": "/tools/coin-flip.html",
+        "href": "/tools/coin-flip",
         "icon": "fas fa-coins"
       },
       {
         "name": "Dice Roller",
-        "href": "/tools/dice-roller.html",
+        "href": "/tools/dice-roller",
         "icon": "fas fa-dice-d20"
       },
       {
         "name": "Random PIN Generator",
-        "href": "/tools/random-pin-generator.html",
+        "href": "/tools/random-pin-generator",
         "icon": "fas fa-key"
       },
       {
         "name": "Lottery Generator",
-        "href": "/tools/lottery-number-generator.html",
+        "href": "/tools/lottery-number-generator",
         "icon": "fas fa-ticket"
       },
       {
         "name": "Username Generator",
-        "href": "/tools/username-generator.html",
+        "href": "/tools/username-generator",
         "icon": "fas fa-user"
       },
       {
         "name": "Team Generator",
-        "href": "/tools/team-generator.html",
+        "href": "/tools/team-generator",
         "icon": "fas fa-users"
       },
       {
         "name": "Decision Maker",
-        "href": "/tools/decision-maker.html",
+        "href": "/tools/decision-maker",
         "icon": "fas fa-gavel"
       },
       {
         "name": "Slogan Generator",
-        "href": "/tools/slogan-generator.html",
+        "href": "/tools/slogan-generator",
         "icon": "fas fa-quote-right"
       },
       {
         "name": "Domain Name Generator",
-        "href": "/tools/domain-name-generator.html",
+        "href": "/tools/domain-name-generator",
         "icon": "fas fa-globe"
       },
       {
         "name": "Business Name Generator",
-        "href": "/tools/business-name-generator.html",
+        "href": "/tools/business-name-generator",
         "icon": "fas fa-building"
       },
       {
         "name": "Hashtag Generator",
-        "href": "/tools/hashtag-generator.html",
+        "href": "/tools/hashtag-generator",
         "icon": "fas fa-hashtag"
       },
       {
         "name": "Quote Generator",
-        "href": "/tools/quote-generator.html",
+        "href": "/tools/quote-generator",
         "icon": "fas fa-quote-left"
       },
       {
         "name": "Fact Generator",
-        "href": "/tools/fact-generator.html",
+        "href": "/tools/fact-generator",
         "icon": "fas fa-lightbulb"
       },
       {
         "name": "Dad Joke Generator",
-        "href": "/tools/dad-joke-generator.html",
+        "href": "/tools/dad-joke-generator",
         "icon": "fas fa-laugh"
       },
       {
         "name": "Compliment Generator",
-        "href": "/tools/compliment-generator.html",
+        "href": "/tools/compliment-generator",
         "icon": "fas fa-heart"
       },
       {
         "name": "Fortune Teller",
-        "href": "/tools/fortune-teller.html",
+        "href": "/tools/fortune-teller",
         "icon": "fas fa-crystal-ball"
       },
       {
         "name": "Countdown Timer",
-        "href": "/tools/countdown-timer.html",
+        "href": "/tools/countdown-timer",
         "icon": "fas fa-hourglass-half"
       },
       {
         "name": "Stopwatch",
-        "href": "/tools/stopwatch.html",
+        "href": "/tools/stopwatch",
         "icon": "fas fa-stopwatch"
       },
       {
         "name": "Trivia Quiz",
-        "href": "/tools/trivia-quiz.html",
+        "href": "/tools/trivia-quiz",
         "icon": "fas fa-question-circle"
       },
       {
         "name": "Binary Clock",
-        "href": "/tools/binary-clock.html",
+        "href": "/tools/binary-clock",
         "icon": "fas fa-clock"
       },
       {
         "name": "Screen Res Checker",
-        "href": "/tools/screen-res-checker.html",
+        "href": "/tools/screen-res-checker",
         "icon": "fas fa-desktop"
       },
       {
         "name": "Period Tracker",
-        "href": "/tools/period-tracker.html",
+        "href": "/tools/period-tracker",
         "icon": "fas fa-heart"
       },
       {
         "name": "Pomodoro Timer",
-        "href": "/tools/pomodoro-timer.html",
+        "href": "/tools/pomodoro-timer",
         "icon": "fas fa-clock"
       },
       {
         "name": "Expense Tracker",
-        "href": "/tools/expense-tracker.html",
+        "href": "/tools/expense-tracker",
         "icon": "fas fa-wallet"
       },
       {
         "name": "Typing Speed Test",
-        "href": "/tools/typing-speed-test.html",
+        "href": "/tools/typing-speed-test",
         "icon": "fas fa-keyboard"
       },
       {
         "name": "Bookshelf Organizer",
-        "href": "/tools/bookshelf-organizer.html",
+        "href": "/tools/bookshelf-organizer",
         "icon": "fas fa-book-open"
       },
       {
         "name": "Habit Tracker",
-        "href": "/tools/habit-tracker.html",
+        "href": "/tools/habit-tracker",
         "icon": "fas fa-fire"
       },
       {
         "name": "Calorie Tracker",
-        "href": "/tools/calorie-tracker.html",
+        "href": "/tools/calorie-tracker",
         "icon": "fas fa-fire-flame-curved"
       },
       {
         "name": "Sleep Calculator",
-        "href": "/tools/sleep-calculator.html",
+        "href": "/tools/sleep-calculator",
         "icon": "fas fa-bed"
       },
       {
         "name": "Daily Journal",
-        "href": "/tools/daily-journal.html",
+        "href": "/tools/daily-journal",
         "icon": "fas fa-book"
       },
       {
         "name": "Water Intake Tracker",
-        "href": "/tools/water-intake-tracker.html",
+        "href": "/tools/water-intake-tracker",
         "icon": "fas fa-droplet"
       },
       {
         "name": "Mood Tracker",
-        "href": "/tools/mood-tracker.html",
+        "href": "/tools/mood-tracker",
         "icon": "fas fa-face-smile"
       },
       {
         "name": "Goal Tracker",
-        "href": "/tools/goal-tracker.html",
+        "href": "/tools/goal-tracker",
         "icon": "fas fa-bullseye"
       },
       {
         "name": "Expense Splitter",
-        "href": "/tools/expense-splitter.html",
+        "href": "/tools/expense-splitter",
         "icon": "fas fa-users"
       },
       {
         "name": "Weekly Planner",
-        "href": "/tools/weekly-planner.html",
+        "href": "/tools/weekly-planner",
         "icon": "fas fa-calendar-week"
       },
       {
         "name": "Body Measurement Tracker",
-        "href": "/tools/body-measurement-tracker.html",
+        "href": "/tools/body-measurement-tracker",
         "icon": "fas fa-ruler-horizontal"
       }
     ]

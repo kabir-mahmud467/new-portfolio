@@ -10,3 +10,7 @@ build
 
 # local QA screenshots / puppeteer harnesses
 qa-tmp
+
+# python bytecode
+__pycache__/
+*.pyc

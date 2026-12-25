@@ -1,20 +1,9 @@
-@import "tailwindcss";
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
 
-@theme {
+:root {
   --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --color-void: #05060e;
-  --color-ink: #f2f4ff;
-  --color-muted: #9aa3c7;
-  --color-pink: #ff2d95;
-  --color-cyan: #28f0ff;
-  --color-amber: #ffb347;
-  --color-violet: #8b5cf6;
-}
-
-:root {
   --void: #05060e;
   --ink: #f2f4ff;
   --muted: #9aa3c7;

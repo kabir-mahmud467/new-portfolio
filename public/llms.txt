@@ -1,0 +1,15 @@
+# KABIR.MAHMUD
+
+> Portfolio of Kabir Mahmud — software architect and full-stack engineer.
+> Production web platforms, 208 free client-side browser tools, project case studies and technical writing.
+
+## Core pages
+- [Home](https://www.kabirmahmud.xyz/): overview, featured projects and interactive 3D galaxy.
+- [Projects](https://www.kabirmahmud.xyz/projects): 18 shipped platforms with case studies.
+- [Tools](https://www.kabirmahmud.xyz/tools): 208 free browser-based utilities, privacy-first and offline-capable.
+- [Writing](https://www.kabirmahmud.xyz/writing): technical writing and engineering guides.
+- [About](https://www.kabirmahmud.xyz/about): background, stack and approach.
+- [Experience](https://www.kabirmahmud.xyz/experience): timeline of platform work.
+- [Skills](https://www.kabirmahmud.xyz/skills): languages, frameworks and infrastructure.
+- [Contact](https://www.kabirmahmud.xyz/contact): email and social links.
+- [Sitemap](https://www.kabirmahmud.xyz/sitemap.xml)

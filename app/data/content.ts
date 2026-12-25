@@ -17,7 +17,7 @@ import type { Project } from "./projects.ts";
 export type { Project } from "./projects.ts";
 export { projects, projectSlugs };
 
-export const SITE_URL = "https://kabirmahmud.xyz";
+export const SITE_URL = "https://www.kabirmahmud.xyz";
 
 export type Social = { label: string; handle: string; url: string };
 
@@ -37,19 +37,19 @@ export const profile = {
   bio: [
     "My engineering work started on Linux systems — Kali and Debian environments where every service, script, and permission had to be understood before it could be trusted. That foundation shaped how I build today: deliberate, hardened, and accountable at every layer.",
     "Since then I have designed modular web platforms end to end: Express backends with clean data modeling, admin dashboards that make content operations boring and reliable, React + Vite frontends with creative motion and 3D texture, and publishing systems engineered for discovery — metadata, RSS, sitemaps, and structured content pipelines.",
-    "This site is the working proof. The writing documents what I learn, the projects show what ships, and the 190+ tools on the platform are a public workshop — each one built to be genuinely useful, private by design, and fast on any connection.",
+    "This site is the working proof. The writing documents what I learn, the projects show what ships, and the 208 tools on the platform are a public workshop — each one built to be genuinely useful, private by design, and fast on any connection.",
     "I care about the details other people skip: error handling, security posture, cache behavior, SEO structure, and the long-term maintainability of everything I touch. If you are building something that needs to be durable rather than just demo-ready, we should talk.",
   ],
   stats: [
     { value: "4+", label: "Years building platforms" },
-    { value: "190+", label: "Free browser tools" },
+    { value: "208", label: "Free browser tools" },
     { value: "155", label: "Published guides & docs" },
     { value: "30+", label: "Projects & systems shipped" },
   ],
   socials: [
     { label: "GitHub", handle: "@kabirmahmud", url: "https://github.com/kabirmahmud" },
     { label: "X", handle: "@kabirmahmud", url: "https://x.com/kabirmahmud" },
-    { label: "Tools", handle: "kabirmahmud.xyz/tools", url: "https://kabirmahmud.xyz/tools" },
+    { label: "Tools", handle: "kabirmahmud.xyz/tools", url: "https://www.kabirmahmud.xyz/tools" },
   ] satisfies Social[],
 };
 
@@ -87,7 +87,7 @@ export const pages = {
       { label: "Based in", value: "Remote · Worldwide" },
       { label: "Experience", value: "4+ years building platforms" },
       { label: "Focus", value: "Architecture · Full-stack · Motion & 3D" },
-      { label: "Currently", value: "Building 190+ tools · open to work" },
+      { label: "Currently", value: "Building 208 tools · open to work" },
       { label: "Stack", value: "React · Vite · Node.js · Express · MongoDB" },
     ],
     services: [
@@ -320,9 +320,9 @@ export const experience: Experience[] = [
     org: "Public workshop · Open build log",
     kind: "In progress",
     summary:
-      "Expanding the tools platform beyond 190 utilities, pushing the 3D and motion work further, and writing more openly about the architecture behind each build.",
+      "Expanding the tools platform beyond 208 utilities, pushing the 3D and motion work further, and writing more openly about the architecture behind each build.",
     highlights: [
-      "Growing the client-side toolbox beyond 190 free utilities.",
+      "Growing the client-side toolbox beyond 208 free utilities.",
       "Pushing interactive 3D and motion experiments further.",
       "Publishing more long-form technical writing about the architecture.",
     ],
@@ -337,16 +337,16 @@ export type MetaSpec = { title: string; description: string; ogTitle?: string; o
 export const metaSpecs: Record<RouteKey, MetaSpec> = {
   home: {
     title: `${profile.name} — ${profile.role}`,
-    description: `${profile.name} is a software architect and full-stack engineer building production-ready web platforms, 190+ browser tools, and technical content systems. Explore projects, skills, tools and writing.`,
+    description: `${profile.name} is a software architect and full-stack engineer building production-ready web platforms, 208 free browser tools, and technical content systems. Explore projects, skills, tools and writing.`,
     ogKicker: "Developer Portfolio",
   },
   about: {
-    title: `About — ${profile.name}`,
+    title: `About ${profile.name} — Full-Stack Engineer & Architect`,
     description: `Who ${profile.name} is: a full-stack engineer and software architect building durable platforms, developer tools, and search-friendly publishing systems.`,
     ogKicker: "About",
   },
   projects: {
-    title: `Projects — ${profile.name}`,
+    title: `Projects & Case Studies — ${profile.name}`,
     description: `Selected work by ${profile.name}: production full-stack platforms, developer tools, privacy-first browser apps, and admin systems — with honest case studies.`,
     ogKicker: "Projects",
   },
@@ -357,21 +357,21 @@ export const metaSpecs: Record<RouteKey, MetaSpec> = {
   },
   experience: {
     title: `Experience — ${profile.name}`,
-    description: `A year-by-year log of ${profile.name}'s platform work — from Linux systems and interactive web apps to the React + Vercel stack and 190+ tools.`,
+    description: `A year-by-year log of ${profile.name}'s platform work — from Linux systems and interactive web apps to the React + Vercel stack and 208 tools.`,
     ogKicker: "Experience",
   },
   tools: {
-    title: `Free Browser Tools — ${profile.name}`,
-    description: `Explore ${profile.name}'s public workshop: 190+ free, private, client-side utilities for text, code, design, security, PDFs, images, SEO, networks and data.`,
+    title: `208 Free Browser Tools — ${profile.name}`,
+    description: `Explore ${profile.name}'s public workshop: 208 free, private, client-side utilities for text, code, design, security, PDFs, images, SEO, networks and data.`,
     ogKicker: "Tools",
   },
   writing: {
-    title: `Writing — ${profile.name}`,
+    title: `Technical Writing & Engineering Guides — ${profile.name}`,
     description: `Long-form technical writing by ${profile.name} on architecture, Node.js, MongoDB, security, SEO, Linux, Termux and developer tooling.`,
     ogKicker: "Writing",
   },
   contact: {
-    title: `Contact — ${profile.name}`,
+    title: `Contact ${profile.name} — Full-Stack Engineer`,
     description: `Get in touch with ${profile.name} about platform architecture, full-stack engineering, content systems and collaborations.`,
     ogKicker: "Contact",
   },

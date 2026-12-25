@@ -30,7 +30,7 @@ export const projects: Project[] = [
     "slug": "kabir-mahmud-portfolio",
     "categories": ["Web Development","Full Stack"],
     "title": "Kabir Mahmud Portfolio",
-    "tagline": "A full-stack personal brand platform with server-rendered pages, admin panel, blog, and 190+ client-side tools — all deployed on Vercel.",
+    "tagline": "A full-stack personal brand platform with server-rendered pages, admin panel, blog, and 208 client-side tools — all deployed on Vercel.",
     "year": "2025",
     "role": "Creator · design, engineering & content",
     "team": "Solo",
@@ -43,13 +43,13 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Vercel"
     ],
-    "summary": "This portfolio website is a production-grade personal brand platform built with Express.js, EJS templating, MongoDB, and Tailwind CSS. It serves as the central hub for technical writing, project showcase, and a suite of 190+ browser-based developer tools.",
-    "problem": "This portfolio website is a production-grade personal brand platform built with Express.js, EJS templating, MongoDB, and Tailwind CSS. It serves as the central hub for technical writing, project showcase, and a suite of 190+ browser-based developer tools. The platform is designed for performance, SEO, and developer experience. Every page is server-rendered with intelligent caching, structured data for search engines, and a responsive design that works across all devices.",
+    "summary": "This portfolio website is a production-grade personal brand platform built with Express.js, EJS templating, MongoDB, and Tailwind CSS. It serves as the central hub for technical writing, project showcase, and a suite of 208 browser-based developer tools.",
+    "problem": "This portfolio website is a production-grade personal brand platform built with Express.js, EJS templating, MongoDB, and Tailwind CSS. It serves as the central hub for technical writing, project showcase, and a suite of 208 browser-based developer tools. The platform is designed for performance, SEO, and developer experience. Every page is server-rendered with intelligent caching, structured data for search engines, and a responsive design that works across all devices.",
     "approach": [
       "Server-side rendered pages with Express.js and EJS layouts",
       "Full admin panel with authentication, CRUD for posts/projects/media/settings",
       "Blog with categories, tags, RSS feed, and sitemap generation",
-      "190+ static tool pages (word counter, PDF tools, generators, converters)"
+      "208 static tool pages (word counter, PDF tools, generators, converters)"
     ],
     "outcome": [
       "Sub-100ms page loads with in-memory caching",

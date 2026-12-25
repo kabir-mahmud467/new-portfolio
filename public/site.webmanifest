@@ -1,13 +1,43 @@
 {
-  "name": "Kabir Mahmud — Creative Developer",
-  "short_name": "Kabir",
-  "description": "Portfolio of Kabir Mahmud — creative developer building fast, expressive, interactive web experiences.",
+  "id": "/",
+  "name": "Kabir Mahmud \u2014 Software Architect & Full-Stack Engineer",
+  "short_name": "Kabir Mahmud",
+  "description": "Portfolio of Kabir Mahmud \u2014 software architect and full-stack engineer. Interactive 3D galaxy, case studies, 208 free browser tools and engineering writing.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#05060e",
   "theme_color": "#05060e",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "portfolio",
+    "developer",
+    "productivity"
+  ],
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }

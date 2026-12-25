@@ -12,6 +12,8 @@ import {
   useRouteError,
 } from "react-router";
 import stylesheet from "./app.css?url";
+import spaceGroteskLatin from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import jetbrainsMonoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { Terminal } from "~/components/Terminal";
@@ -26,6 +28,8 @@ import { cn, normalizePath, prefersReducedMotion, supportsWebGL, useMounted } fr
 import { PALETTE_OPEN_EVENT, TERMINAL_OPEN_EVENT, requestTerminal } from "~/lib/terminalBus";
 
 export const links: LinksFunction = () => [
+  { rel: "preload", as: "font", type: "font/woff2", href: spaceGroteskLatin, crossOrigin: "anonymous" },
+  { rel: "preload", as: "font", type: "font/woff2", href: jetbrainsMonoLatin, crossOrigin: "anonymous" },
   { rel: "stylesheet", href: stylesheet },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
@@ -33,8 +37,6 @@ export const links: LinksFunction = () => [
 ];
 
 export const meta: MetaFunction = () => [
-  { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-  { name: "theme-color", content: "#05060e" },
   { name: "color-scheme", content: "dark" },
   { name: "generator", content: "React Router + Three.js" },
   { title: `${profile.name} — ${profile.role}` },
@@ -98,30 +100,21 @@ function SiteShell() {
     }
     setNo3d(false);
     let cancelled = false;
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
-    const start = () => {
-      import("~/three/GalaxyCanvas")
-        .then((module) => {
-          if (!cancelled) setGalaxy(() => module.default);
-        })
-        .catch(() => {
-          /* No 3D for this visit — the static poster and content remain. */
-          if (!cancelled) setNo3d(true);
-        });
-    };
-
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(start, { timeout: 1200 });
-    } else {
-      timeoutId = setTimeout(start, 250);
-    }
+    // Start the deferred 3D chunk as soon as hydration finishes: the import
+    // is async and never blocks first paint, but the scene appears noticeably
+    // sooner than waiting for idle on slower connections.
+    import("~/three/GalaxyCanvas")
+      .then((module) => {
+        if (!cancelled) setGalaxy(() => module.default);
+      })
+      .catch(() => {
+        /* No 3D for this visit — the static poster and content remain. */
+        if (!cancelled) setNo3d(true);
+      });
 
     return () => {
       cancelled = true;
-      if (idleId !== undefined) window.cancelIdleCallback(idleId);
-      if (timeoutId !== undefined) clearTimeout(timeoutId);
     };
   }, []);
 

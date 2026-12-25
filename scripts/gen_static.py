@@ -2,9 +2,10 @@
 """Generates static marketing assets from scripts/.content.json:
 
   public/og/*.png         1200x630 social cards (one per page / project)
-  public/apple-touch-icon.png
+  public/apple-touch-icon.png, icon-192.png, icon-512.png, favicon.ico
   public/sitemap.xml
   public/robots.txt
+  public/llms.txt
 
 Run via `npm run static` (which first exports the content module to JSON).
 Requires Pillow (`pip install pillow`).
@@ -232,8 +233,27 @@ def make_touch_icon(out_path: Path, initials: str) -> None:
     img.convert("RGB").save(out_path, "PNG", optimize=True)
 
 
+def make_icons(touch_path: Path, initials: str) -> None:
+    make_touch_icon(touch_path, initials)
+    img = Image.open(touch_path).convert("RGB")
+    for size in (192, 512):
+        img.resize((size, size), Image.Resampling.LANCZOS).save(PUBLIC / f"icon-{size}.png", "PNG", optimize=True)
+    img.resize((48, 48), Image.Resampling.LANCZOS).save(
+        PUBLIC / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)]
+    )
+
+
 def make_sitemap(paths: list[str], site_url: str, generated_at: str) -> None:
-    priorities = {"/": "1.0", "/projects": "0.9", "/about": "0.8", "/contact": "0.8", "/experience": "0.7", "/skills": "0.7"}
+    priorities = {
+        "/": "1.0",
+        "/projects": "0.9",
+        "/tools": "0.8",
+        "/about": "0.8",
+        "/contact": "0.8",
+        "/writing": "0.7",
+        "/experience": "0.7",
+        "/skills": "0.7",
+    }
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in paths:
         loc = f"{site_url}{'/' if path == '/' else path}"
@@ -261,14 +281,39 @@ def main() -> None:
     initials = MANIFEST["initials"]
     for entry in MANIFEST["og"]:
         make_og(entry, PUBLIC / "og" / entry["file"], initials, MANIFEST["brand"], site_url)
-    make_touch_icon(PUBLIC / "apple-touch-icon.png", initials)
+    make_icons(PUBLIC / "apple-touch-icon.png", initials)
+    # Vercel cleanUrls serves these as /tools/<name>; keep canonicals + sitemap aligned.
     tool_paths = sorted(
-        f"/tools/{p.name}" for p in (PUBLIC / "tools").glob("*.html") if p.name != "index.html"
+        f"/tools/{p.stem}" for p in (PUBLIC / "tools").glob("*.html") if p.name != "index.html"
     )
     paths = list(MANIFEST["paths"]) + tool_paths
     make_sitemap(paths, site_url, MANIFEST["generatedAt"])
     make_robots(site_url)
-    print(f"[static] wrote {len(MANIFEST['og'])} OG cards, touch icon, sitemap.xml ({len(paths)} URLs), robots.txt")
+    (PUBLIC / "llms.txt").write_text(
+        "\n".join(
+            [
+                f"# {MANIFEST['brand']}",
+                "",
+                "> Portfolio of Kabir Mahmud — software architect and full-stack engineer.",
+                "> Production web platforms, 208 free client-side browser tools, project case studies and technical writing.",
+                "",
+                "## Core pages",
+                f"- [Home]({site_url}/): overview, featured projects and interactive 3D galaxy.",
+                f"- [Projects]({site_url}/projects): 18 shipped platforms with case studies.",
+                f"- [Tools]({site_url}/tools): 208 free browser-based utilities, privacy-first and offline-capable.",
+                f"- [Writing]({site_url}/writing): technical writing and engineering guides.",
+                f"- [About]({site_url}/about): background, stack and approach.",
+                f"- [Experience]({site_url}/experience): timeline of platform work.",
+                f"- [Skills]({site_url}/skills): languages, frameworks and infrastructure.",
+                f"- [Contact]({site_url}/contact): email and social links.",
+                f"- [Sitemap]({site_url}/sitemap.xml)",
+                "",
+            ]
+        )
+    )
+    print(
+        f"[static] wrote {len(MANIFEST['og'])} OG cards, icons, sitemap.xml ({len(paths)} URLs), robots.txt, llms.txt"
+    )
 
 
 if __name__ == "__main__":

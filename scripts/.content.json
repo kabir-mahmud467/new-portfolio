@@ -1,5 +1,5 @@
 {
-  "siteUrl": "https://kabirmahmud.xyz",
+  "siteUrl": "https://www.kabirmahmud.xyz",
   "generatedAt": "2026-12-24",
   "paths": [
     "/",
@@ -58,7 +58,7 @@
       "file": "projects-kabir-mahmud-portfolio.png",
       "label": "CASE STUDY · 2025",
       "headline": "Kabir Mahmud Portfolio",
-      "sub": "A full-stack personal brand platform with server-rendered pages, admin panel, blog, and 190+ client-side tools — all deployed on Vercel.",
+      "sub": "A full-stack personal brand platform with server-rendered pages, admin panel, blog, and 208 client-side tools — all deployed on Vercel.",
       "accent": "#ff2d95",
       "accent2": "#28f0ff"
     },
@@ -244,13 +244,13 @@
   "initials": "KM",
   "titles": {
     "home": "Kabir Mahmud — Software Architect & Full-Stack Engineer",
-    "about": "About — Kabir Mahmud",
-    "projects": "Projects — Kabir Mahmud",
+    "about": "About Kabir Mahmud — Full-Stack Engineer & Architect",
+    "projects": "Projects & Case Studies — Kabir Mahmud",
     "skills": "Skills & Stack — Kabir Mahmud",
     "experience": "Experience — Kabir Mahmud",
-    "tools": "Free Browser Tools — Kabir Mahmud",
-    "writing": "Writing — Kabir Mahmud",
-    "contact": "Contact — Kabir Mahmud"
+    "tools": "208 Free Browser Tools — Kabir Mahmud",
+    "writing": "Technical Writing & Engineering Guides — Kabir Mahmud",
+    "contact": "Contact Kabir Mahmud — Full-Stack Engineer"
   },
   "aboutEyebrow": "Planet 01 · Biosphere"
 }

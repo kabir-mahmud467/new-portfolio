@@ -1,6 +1,8 @@
 import type { MetaDescriptor } from "react-router";
 import { SITE_URL, profile } from "~/data/content";
 
+const X_HANDLE = profile.socials.find((social) => social.label === "X")?.handle ?? "";
+
 /** Canonical origin for absolute URLs in meta tags. Override with VITE_SITE_URL at build time. */
 export const siteOrigin = (
   (import.meta.env.VITE_SITE_URL as string | undefined) || SITE_URL
@@ -33,8 +35,9 @@ export function pageMeta({
   return [
     { title },
     { name: "description", content: description },
-    { name: "robots", content: noindex ? "noindex, follow" : "index, follow, max-image-preview:large" },
+    { name: "robots", content: noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
     { name: "author", content: profile.name },
+    { name: "application-name", content: profile.name },
     { property: "og:type", content: type },
     { property: "og:site_name", content: `${profile.name} — Portfolio` },
     { property: "og:locale", content: "en_US" },
@@ -42,13 +45,17 @@ export function pageMeta({
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: imageUrl },
+    { property: "og:image:secure_url", content: imageUrl },
+    { property: "og:image:type", content: imageUrl.endsWith(".png") ? "image/png" : "image/jpeg" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: title },
     { name: "twitter:card", content: "summary_large_image" },
+    ...(X_HANDLE ? [{ name: "twitter:site", content: X_HANDLE }, { name: "twitter:creator", content: X_HANDLE }] : []),
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: imageUrl },
+    { name: "twitter:image:alt", content: title },
     // React Router calls route `links()` without args on client navigations, so
     // dynamic routes emit their canonical URL through meta descriptors instead.
     { tagName: "link", rel: "canonical", href: url },
@@ -59,11 +66,14 @@ export function pageMeta({
 export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${siteOrigin}/#person`,
   name: profile.name,
   url: `${siteOrigin}/`,
+  image: absoluteUrl("/apple-touch-icon.png"),
   jobTitle: profile.role,
   description: profile.tagline,
   email: `mailto:${profile.email}`,
+  homeLocation: { "@type": "Place", name: profile.location },
   knowsAbout: [
     "Software Architecture",
     "Backend Engineering",
@@ -86,9 +96,12 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteOrigin}/#website`,
     name: `${profile.name} — Portfolio`,
     url: `${siteOrigin}/`,
-    author: { "@type": "Person", name: profile.name },
+    description: `${profile.name} — ${profile.role}. ${profile.tagline}`,
+    inLanguage: "en",
+    author: { "@type": "Person", "@id": `${siteOrigin}/#person`, name: profile.name },
   };
 }
 
